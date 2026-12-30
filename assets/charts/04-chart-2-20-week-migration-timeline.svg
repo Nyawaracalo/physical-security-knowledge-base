@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="835.2pt" height="561.6pt" viewBox="0 0 835.2 561.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-29T07:36:32.272705</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 561.6 
+L 835.2 561.6 
+L 835.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 112.752 297.648 
+L 797.616 297.648 
+L 797.616 131.976 
+L 112.752 131.976 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 124.919635 125.34912 
+L 208.354843 125.34912 
+L 208.354843 97.18488 
+L 124.919635 97.18488 
+z
+" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 211.83131 125.34912 
+L 382.178193 125.34912 
+L 382.178193 97.18488 
+L 211.83131 97.18488 
+z
+" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 385.65466 125.34912 
+L 660.295553 125.34912 
+L 660.295553 97.18488 
+L 385.65466 97.18488 
+z
+" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 663.77202 125.34912 
+L 781.971898 125.34912 
+L 781.971898 97.18488 
+L 663.77202 97.18488 
+z
+" style="fill: #f1f5f9"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m0f2970b108" d="M 0 0 
+L 0 3 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m0f2970b108" x="124.919635" y="297.648" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="124.919635" y="312.9544" transform="rotate(-0 124.919635 312.9544)">1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m0f2970b108" x="194.448975" y="297.648" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="194.448975" y="312.9544" transform="rotate(-0 194.448975 312.9544)">3</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m0f2970b108" x="298.742985" y="297.648" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="298.742985" y="312.9544" transform="rotate(-0 298.742985 312.9544)">6</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m0f2970b108" x="368.272325" y="297.648" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="368.272325" y="312.9544" transform="rotate(-0 368.272325 312.9544)">8</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m0f2970b108" x="437.801665" y="297.648" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="437.801665" y="312.9544" transform="rotate(-0 437.801665 312.9544)">10</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m0f2970b108" x="507.331005" y="297.648" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="507.331005" y="312.9544" transform="rotate(-0 507.331005 312.9544)">12</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m0f2970b108" x="576.860345" y="297.648" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="576.860345" y="312.9544" transform="rotate(-0 576.860345 312.9544)">14</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m0f2970b108" x="646.389685" y="297.648" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="646.389685" y="312.9544" transform="rotate(-0 646.389685 312.9544)">16</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m0f2970b108" x="681.154355" y="297.648" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="681.154355" y="312.9544" transform="rotate(-0 681.154355 312.9544)">17</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m0f2970b108" x="785.448365" y="297.648" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="785.448365" y="312.9544" transform="rotate(-0 785.448365 312.9544)">20</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11">
+      <defs>
+       <path id="mdf600eb259" d="M 0 0 
+L -3.5 0 
+" style="stroke: #1e293b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mdf600eb259" x="112.752" y="297.648" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="105.752" y="302.0512" transform="rotate(-0 105.752 302.0512)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mdf600eb259" x="112.752" y="256.23" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="105.752" y="260.6332" transform="rotate(-0 105.752 260.6332)">25%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mdf600eb259" x="112.752" y="214.812" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="105.752" y="219.2152" transform="rotate(-0 105.752 219.2152)">50%</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mdf600eb259" x="112.752" y="173.394" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="105.752" y="177.7972" transform="rotate(-0 105.752 177.7972)">75%</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mdf600eb259" x="112.752" y="131.976" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="105.752" y="136.3792" transform="rotate(-0 105.752 136.3792)">100%</text>
+     </g>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 9.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="73.153594" y="214.812" transform="rotate(-90 73.153594 214.812)">Percentage of Daily Door Swipes (%)</text>
+    </g>
+   </g>
+   <g id="FillBetweenPolyCollection_1">
+    <defs>
+     <path id="m13f704a5b9" d="M 124.919635 -429.624 
+L 124.919635 -263.952 
+L 194.448975 -263.952 
+L 298.742985 -263.952 
+L 368.272325 -263.952 
+L 437.801665 -263.952 
+L 507.331005 -263.952 
+L 576.860345 -263.952 
+L 646.389685 -263.952 
+L 681.154355 -263.952 
+L 785.448365 -263.952 
+L 785.448365 -263.952 
+L 785.448365 -263.952 
+L 681.154355 -263.952 
+L 646.389685 -265.277376 
+L 576.860345 -283.83264 
+L 507.331005 -333.53424 
+L 437.801665 -388.206 
+L 368.272325 -426.31056 
+L 298.742985 -429.624 
+L 194.448975 -429.624 
+L 124.919635 -429.624 
+z
+" style="stroke: #e07a5f"/>
+    </defs>
+    <g clip-path="url(#pa4a01b2ec8)">
+     <use xlink:href="#m13f704a5b9" x="0" y="561.6" style="fill: #e07a5f; stroke: #e07a5f"/>
+    </g>
+   </g>
+   <g id="FillBetweenPolyCollection_2">
+    <defs>
+     <path id="m3f28c4969a" d="M 124.919635 -429.624 
+L 124.919635 -429.624 
+L 194.448975 -429.624 
+L 298.742985 -429.624 
+L 368.272325 -426.31056 
+L 437.801665 -388.206 
+L 507.331005 -333.53424 
+L 576.860345 -283.83264 
+L 646.389685 -265.277376 
+L 681.154355 -263.952 
+L 785.448365 -263.952 
+L 785.448365 -429.624 
+L 785.448365 -429.624 
+L 681.154355 -429.624 
+L 646.389685 -429.624 
+L 576.860345 -429.624 
+L 507.331005 -429.624 
+L 437.801665 -429.624 
+L 368.272325 -429.624 
+L 298.742985 -429.624 
+L 194.448975 -429.624 
+L 124.919635 -429.624 
+z
+" style="stroke: #0d9488"/>
+    </defs>
+    <g clip-path="url(#pa4a01b2ec8)">
+     <use xlink:href="#m3f28c4969a" x="0" y="561.6" style="fill: #0d9488; stroke: #0d9488"/>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 112.752 297.648 
+L 112.752 131.976 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 112.752 297.648 
+L 797.616 297.648 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 124.919635 131.976 
+L 194.448975 131.976 
+L 298.742985 131.976 
+L 368.272325 135.28944 
+L 437.801665 173.394 
+L 507.331005 228.06576 
+L 576.860345 277.76736 
+L 646.389685 296.322624 
+L 681.154355 297.648 
+L 785.448365 297.648 
+" clip-path="url(#pa4a01b2ec8)" style="fill: none; stroke: #ffffff; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e3a5f" transform="translate(142.541628 107.479856)">Phase 1: Audit</text>
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e3a5f" transform="translate(149.515472 120.797988)">Weeks 1–3</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e3a5f" transform="translate(268.017969 107.369668)">Phase 2: Readers</text>
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e3a5f" transform="translate(279.882985 120.797988)">Weeks 4–8</text>
+   </g>
+   <g id="line2d_17">
+    <path d="M 211.83131 297.648 
+L 211.83131 131.976 
+" clip-path="url(#pa4a01b2ec8)" style="fill: none; stroke-dasharray: 2.55,2.55; stroke-dashoffset: 0; stroke: #1e3a5f; stroke-opacity: 0.65; stroke-width: 0.85"/>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f766e" transform="translate(495.308012 107.369668)">Phase 3: Rollout</text>
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f766e" transform="translate(503.672012 120.797988)">Weeks 9–16</text>
+   </g>
+   <g id="line2d_18">
+    <path d="M 385.65466 297.648 
+L 385.65466 131.976 
+" clip-path="url(#pa4a01b2ec8)" style="fill: none; stroke-dasharray: 2.55,2.55; stroke-dashoffset: 0; stroke: #1e3a5f; stroke-opacity: 0.65; stroke-width: 0.85"/>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e3a5f" transform="translate(689.457177 106.672028)">Phase 4: Hardening</text>
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e3a5f" transform="translate(701.387537 120.797988)">Weeks 17–20</text>
+   </g>
+   <g id="line2d_19">
+    <path d="M 663.77202 297.648 
+L 663.77202 131.976 
+" clip-path="url(#pa4a01b2ec8)" style="fill: none; stroke-dasharray: 2.55,2.55; stroke-dashoffset: 0; stroke: #1e3a5f; stroke-opacity: 0.65; stroke-width: 0.85"/>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #0f172a" x="92.752" y="312.9312" transform="rotate(-0 92.752 312.9312)">Week</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #9a4b32" x="104.533632" y="341.718" transform="rotate(-0 104.533632 341.718)">Legacy</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="124.919635" y="341.6556" transform="rotate(-0 124.919635 341.6556)">100%</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="194.448975" y="341.6556" transform="rotate(-0 194.448975 341.6556)">100%</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="298.742985" y="341.6556" transform="rotate(-0 298.742985 341.6556)">100%</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="368.272325" y="341.6556" transform="rotate(-0 368.272325 341.6556)">98%</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="437.801665" y="341.6556" transform="rotate(-0 437.801665 341.6556)">75%</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="507.331005" y="341.6556" transform="rotate(-0 507.331005 341.6556)">42%</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="576.860345" y="341.6556" transform="rotate(-0 576.860345 341.6556)">12%</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="646.389685" y="341.6556" transform="rotate(-0 646.389685 341.6556)">0.8%</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="681.154355" y="341.6556" transform="rotate(-0 681.154355 341.6556)">0%</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="785.448365" y="341.6556" transform="rotate(-0 785.448365 341.6556)">0%</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #0f766e" x="104.533632" y="359.94192" transform="rotate(-0 104.533632 359.94192)">Encrypted</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="124.919635" y="359.87952" transform="rotate(-0 124.919635 359.87952)">0%</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="194.448975" y="359.87952" transform="rotate(-0 194.448975 359.87952)">0%</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="298.742985" y="359.87952" transform="rotate(-0 298.742985 359.87952)">0%</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="368.272325" y="359.87952" transform="rotate(-0 368.272325 359.87952)">2%</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="437.801665" y="359.87952" transform="rotate(-0 437.801665 359.87952)">25%</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="507.331005" y="359.87952" transform="rotate(-0 507.331005 359.87952)">58%</text>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="576.860345" y="359.87952" transform="rotate(-0 576.860345 359.87952)">88%</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="646.389685" y="359.87952" transform="rotate(-0 646.389685 359.87952)">99.2%</text>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="681.154355" y="359.87952" transform="rotate(-0 681.154355 359.87952)">100%</text>
+   </g>
+   <g id="text_43">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="785.448365" y="359.87952" transform="rotate(-0 785.448365 359.87952)">100%</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="me2076ada82" d="M 0 2.179449 
+C 0.577997 2.179449 1.132398 1.949809 1.541104 1.541104 
+C 1.949809 1.132398 2.179449 0.577997 2.179449 0 
+C 2.179449 -0.577997 1.949809 -1.132398 1.541104 -1.541104 
+C 1.132398 -1.949809 0.577997 -2.179449 0 -2.179449 
+C -0.577997 -2.179449 -1.132398 -1.949809 -1.541104 -1.541104 
+C -1.949809 -1.132398 -2.179449 -0.577997 -2.179449 0 
+C -2.179449 0.577997 -1.949809 1.132398 -1.541104 1.541104 
+C -1.132398 1.949809 -0.577997 2.179449 0 2.179449 
+z
+" style="stroke: #1e3a5f; stroke-width: 0.9"/>
+    </defs>
+    <g>
+     <use xlink:href="#me2076ada82" x="124.919635" y="131.976" style="fill: #ffffff; stroke: #1e3a5f; stroke-width: 0.9"/>
+     <use xlink:href="#me2076ada82" x="194.448975" y="131.976" style="fill: #ffffff; stroke: #1e3a5f; stroke-width: 0.9"/>
+     <use xlink:href="#me2076ada82" x="298.742985" y="131.976" style="fill: #ffffff; stroke: #1e3a5f; stroke-width: 0.9"/>
+     <use xlink:href="#me2076ada82" x="368.272325" y="135.28944" style="fill: #ffffff; stroke: #1e3a5f; stroke-width: 0.9"/>
+     <use xlink:href="#me2076ada82" x="437.801665" y="173.394" style="fill: #ffffff; stroke: #1e3a5f; stroke-width: 0.9"/>
+     <use xlink:href="#me2076ada82" x="507.331005" y="228.06576" style="fill: #ffffff; stroke: #1e3a5f; stroke-width: 0.9"/>
+     <use xlink:href="#me2076ada82" x="576.860345" y="277.76736" style="fill: #ffffff; stroke: #1e3a5f; stroke-width: 0.9"/>
+     <use xlink:href="#me2076ada82" x="646.389685" y="296.322624" style="fill: #ffffff; stroke: #1e3a5f; stroke-width: 0.9"/>
+     <use xlink:href="#me2076ada82" x="681.154355" y="297.648" style="fill: #ffffff; stroke: #1e3a5f; stroke-width: 0.9"/>
+     <use xlink:href="#me2076ada82" x="785.448365" y="297.648" style="fill: #ffffff; stroke: #1e3a5f; stroke-width: 0.9"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_9">
+    <path d="M 37.584 525.096 
+L 180.454815 525.096 
+L 180.454815 381.888 
+L 37.584 381.888 
+z
+" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 37.584 386.18424 
+L 180.454815 386.18424 
+L 180.454815 381.888 
+L 37.584 381.888 
+z
+" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 189.575199 525.096 
+L 376.406266 525.096 
+L 376.406266 381.888 
+L 189.575199 381.888 
+z
+" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 189.575199 386.18424 
+L 376.406266 386.18424 
+L 376.406266 381.888 
+L 189.575199 381.888 
+z
+" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 385.52665 525.096 
+L 601.66455 525.096 
+L 601.66455 381.888 
+L 385.52665 381.888 
+z
+" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 385.52665 386.18424 
+L 601.66455 386.18424 
+L 601.66455 381.888 
+L 385.52665 381.888 
+z
+" style="fill: #0f766e"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 610.784934 525.096 
+L 797.616 525.096 
+L 797.616 381.888 
+L 610.784934 381.888 
+z
+" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 610.784934 386.18424 
+L 797.616 386.18424 
+L 797.616 381.888 
+L 610.784934 381.888 
+z
+" style="fill: #1e3a5f"/>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e3a5f" x="46.704384" y="402.3786" transform="rotate(-0 46.704384 402.3786)">Phase 1: Audit (Weeks 1–3)</text>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="46.704384" y="440.23512" transform="rotate(-0 46.704384 440.23512)">Wk 1</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(83.945952 434.1596)">Controller &amp; cable</text>
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(83.945952 446.070515)">audit begins</text>
+   </g>
+   <g id="text_47">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="46.704384" y="498.9504" transform="rotate(-0 46.704384 498.9504)">Wk 3</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(83.945952 491.850505)">Key governance &amp;</text>
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(83.945952 504.862045)">reader BOM approved</text>
+   </g>
+   <g id="text_49">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e3a5f" x="198.695583" y="402.3786" transform="rotate(-0 198.695583 402.3786)">Phase 2: Readers (Weeks 4–8)</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="198.695583" y="440.23512" transform="rotate(-0 198.695583 440.23512)">Wk 6</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(235.937151 434.207725)">50% of multi-tech readers</text>
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(235.937151 446.91864)">on OSDP Secure Channel</text>
+   </g>
+   <g id="text_52">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="198.695583" y="498.9504" transform="rotate(-0 198.695583 498.9504)">Wk 8</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(235.937151 492.299255)">100% readers live (dual-read);</text>
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(235.937151 504.785795)">IT pilot group active</text>
+   </g>
+   <g id="text_54">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f766e" x="394.647034" y="402.3786" transform="rotate(-0 394.647034 402.3786)">Phase 3: Rollout (Weeks 9–16)</text>
+   </g>
+   <g id="text_55">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="394.647034" y="424.48224" transform="rotate(-0 394.647034 424.48224)">Wk 10</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(431.888602 417.634845)">Wave 1 departments &amp; mobile</text>
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(431.888602 430.393885)">wallet provisioned</text>
+   </g>
+   <g id="text_57">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="394.647034" y="453.12384" transform="rotate(-0 394.647034 453.12384)">Wk 12</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="431.888602" y="452.579715" transform="rotate(-0 431.888602 452.579715)">Wave 2 departments re-badged</text>
+   </g>
+   <g id="text_59">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="394.647034" y="478.90128" transform="rotate(-0 394.647034 478.90128)">Wk 14</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="431.888602" y="478.357155" transform="rotate(-0 431.888602 478.357155)">Wave 3 &amp; contractor re-badging</text>
+   </g>
+   <g id="text_61">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="394.647034" y="508.97496" transform="rotate(-0 394.647034 508.97496)">Wk 16</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(431.888602 502.131315)">Straggler threshold (&lt;1%)</text>
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(431.888602 514.91848)">met for 14 days</text>
+   </g>
+   <g id="text_63">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e3a5f" x="619.905318" y="402.3786" transform="rotate(-0 619.905318 402.3786)">Phase 4: Hardening (Weeks 17–20)</text>
+   </g>
+   <g id="text_64">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="619.905318" y="440.23512" transform="rotate(-0 619.905318 440.23512)">Wk 17</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(657.146886 434.1596)">125 kHz Prox &amp; CSN reads</text>
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(657.146886 446.91864)">disabled on all readers</text>
+   </g>
+   <g id="text_66">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="619.905318" y="498.9504" transform="rotate(-0 619.905318 498.9504)">Wk 20</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(657.146886 492.026755)">Legacy IDs purged; pentest</text>
+    <text style="font-size: 8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(657.146886 504.83392)">sign-off complete</text>
+   </g>
+  </g>
+  <g id="text_68">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="37.584" y="35.0048" transform="rotate(-0 37.584 35.0048)">20-Week Zero-Downtime Migration Timeline &amp; Legacy Swipe Decay Curve</text>
+  </g>
+  <g id="text_69">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="37.584" y="52.72" transform="rotate(-0 37.584 52.72)">Percentage of daily door swipes by credential type across four migration phases (Weeks 1–20).</text>
+  </g>
+  <g id="text_70">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="37.584" y="546.84" transform="rotate(-0 37.584 546.84)">Source: Physical Security Knowledge Engine Illustrative 4-Phase Cutover Model (2026).</text>
+  </g>
+  <g id="legend_1">
+   <g id="patch_17">
+    <path d="M 41.238 80.0988 
+L 53.418 80.0988 
+L 53.418 74.0088 
+L 41.238 74.0088 
+z
+" style="fill: #e07a5f"/>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="60.378" y="80.0988" transform="rotate(-0 60.378 80.0988)">Legacy 125 kHz Prox Swipes (%)</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 189.356859 80.0988 
+L 201.536859 80.0988 
+L 201.536859 74.0088 
+L 189.356859 74.0088 
+z
+" style="fill: #0d9488"/>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="208.496859" y="80.0988" transform="rotate(-0 208.496859 80.0988)">Encrypted DESFire EV3 / Seos / Mobile Wallet Swipes (%)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa4a01b2ec8">
+   <rect x="112.752" y="131.976" width="684.864" height="165.672"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="820.8pt" height="468pt" viewBox="0 0 820.8 468" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-29T07:36:34.231035</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 468 
+L 820.8 468 
+L 820.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 86.184 367.38 
+L 783.864 367.38 
+L 783.864 109.98 
+L 86.184 109.98 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-weight: 700; font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="264.024" y="385.62" transform="rotate(-0 264.024 385.62)">32-Camera Single Site</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-weight: 700; font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="606.024" y="385.62" transform="rotate(-0 606.024 385.62)">100-Camera Multi-Site</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_3">
+      <path d="M 86.184 367.38 
+L 783.864 367.38 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <defs>
+       <path id="m555c8e67bd" d="M 0 0 
+L -3.5 0 
+" style="stroke: #1e293b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="367.38" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="371.7832" transform="rotate(-0 79.184 371.7832)">$0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5">
+      <path d="M 86.184 324.48 
+L 783.864 324.48 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="324.48" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="328.8832" transform="rotate(-0 79.184 328.8832)">$50,000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <path d="M 86.184 281.58 
+L 783.864 281.58 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="281.58" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="285.9832" transform="rotate(-0 79.184 285.9832)">$100,000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9">
+      <path d="M 86.184 238.68 
+L 783.864 238.68 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="238.68" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="243.0832" transform="rotate(-0 79.184 243.0832)">$150,000</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <path d="M 86.184 195.78 
+L 783.864 195.78 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="195.78" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="200.1832" transform="rotate(-0 79.184 200.1832)">$200,000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_13">
+      <path d="M 86.184 152.88 
+L 783.864 152.88 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="152.88" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="157.2832" transform="rotate(-0 79.184 157.2832)">$250,000</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_15">
+      <path d="M 86.184 109.98 
+L 783.864 109.98 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="109.98" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="114.3832" transform="rotate(-0 79.184 114.3832)">$300,000</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 9.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="33.432719" y="238.68" transform="rotate(-90 33.432719 238.68)">Total Remediation Outlay (USD)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 86.184 367.38 
+L 86.184 109.98 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 86.184 367.38 
+L 783.864 367.38 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 139.878 367.38 
+L 218.538 367.38 
+L 218.538 334.53576 
+L 139.878 334.53576 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 481.878 367.38 
+L 560.538 367.38 
+L 560.538 264.859296 
+L 481.878 264.859296 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 224.694 367.38 
+L 303.354 367.38 
+L 303.354 304.71168 
+L 224.694 304.71168 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 566.694 367.38 
+L 645.354 367.38 
+L 645.354 170.1258 
+L 566.694 170.1258 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 309.51 367.38 
+L 388.17 367.38 
+L 388.17 291.822804 
+L 309.51 291.822804 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 651.51 367.38 
+L 730.17 367.38 
+L 730.17 131.38281 
+L 651.51 131.38281 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #d97706"/>
+   </g>
+   <g id="text_11">
+    <g id="patch_11">
+     <path d="M 163.745297 420.8082 
+L 364.302703 420.8082 
+Q 368.487703 420.8082 368.487703 416.6232 
+L 368.487703 403.38 
+Q 368.487703 399.195 364.302703 399.195 
+L 163.745297 399.195 
+Q 159.560297 399.195 159.560297 403.38 
+L 159.560297 416.6232 
+Q 159.560297 420.8082 163.745297 420.8082 
+z
+" style="fill: #f0fdfa; stroke: #99f6e4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f766e" x="264.024" y="412.9032" transform="rotate(-0 264.024 412.9032)">Savings from Reuse (B minus A): $34,760 (47.6%)</text>
+   </g>
+   <g id="text_12">
+    <g id="patch_12">
+     <path d="M 503.271352 420.8082 
+L 708.776648 420.8082 
+Q 712.961648 420.8082 712.961648 416.6232 
+L 712.961648 403.38 
+Q 712.961648 399.195 708.776648 399.195 
+L 503.271352 399.195 
+Q 499.086352 399.195 499.086352 403.38 
+L 499.086352 416.6232 
+Q 499.086352 420.8082 503.271352 420.8082 
+z
+" style="fill: #f0fdfa; stroke: #99f6e4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f766e" x="606.024" y="412.9032" transform="rotate(-0 606.024 412.9032)">Savings from Reuse (B minus A): $110,412 (48.0%)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f766e" x="179.208" y="327.03476" transform="rotate(-0 179.208 327.03476)">$38,280</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f766e" x="521.208" y="257.358296" transform="rotate(-0 521.208 257.358296)">$119,488</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e3a5f" x="264.024" y="297.21068" transform="rotate(-0 264.024 297.21068)">$73,040</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e3a5f" x="606.024" y="162.6248" transform="rotate(-0 606.024 162.6248)">$229,900</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #92400e" x="348.84" y="284.321804" transform="rotate(-0 348.84 284.321804)">$88,062</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #92400e" x="690.84" y="123.88181" transform="rotate(-0 690.84 123.88181)">$275,055</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_13">
+     <path d="M 162.4629 84.5728 
+L 173.1229 84.5728 
+L 173.1229 78.8328 
+L 162.4629 78.8328 
+z
+" style="fill: #0d9488"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="179.6829" y="84.5728" transform="rotate(-0 179.6829 84.5728)">Scenario A: Reuse Cabling &amp; Open VMS</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 320.676775 84.5728 
+L 331.336775 84.5728 
+L 331.336775 78.8328 
+L 320.676775 78.8328 
+z
+" style="fill: #1e3a5f"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="337.896775" y="84.5728" transform="rotate(-0 337.896775 84.5728)">Scenario B: Full Overhaul (NVR/VMS + 50% Recable)</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 522.702994 84.5728 
+L 533.362994 84.5728 
+L 533.362994 78.8328 
+L 522.702994 78.8328 
+z
+" style="fill: #d97706"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="539.922994" y="84.5728" transform="rotate(-0 539.922994 84.5728)">Scenario C: Cloud VSaaS (w/ 5-Yr License)</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="36.936" y="35.0048" transform="rotate(-0 36.936 35.0048)">100-Camera Multi-Site Remediation Budget Sensitivity: Cabling &amp; VMS Reuse</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="36.936" y="52.72" transform="rotate(-0 36.936 52.72)">Illustrative total NDAA Section 889 remediation outlay (USD) — 32-Camera Single Site vs. 100-Camera Multi-Site.</text>
+  </g>
+  <g id="text_24">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="36.936" y="453.24" transform="rotate(-0 36.936 453.24)">Source: Physical Security Knowledge Base Illustrative 2026 Remediation Model.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfbf0a4fc21">
+   <rect x="86.184" y="109.98" width="697.68" height="257.4"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="446.4pt" viewBox="0 0 792 446.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T15:57:12.478925</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 446.4 
+L 792 446.4 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 87.12 374.976 
+L 752.4 374.976 
+L 752.4 102.672 
+L 87.12 102.672 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="me9caed3ae0" d="M 0 0 
+L 0 3.5 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#me9caed3ae0" x="173.906341" y="374.976" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-weight: 700; font-size: 9.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="173.906341" y="392.0112" transform="rotate(-0 173.906341 392.0112)">Proprietary Cloud</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#me9caed3ae0" x="419.76" y="374.976" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-weight: 700; font-size: 9.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="419.76" y="392.0112" transform="rotate(-0 419.76 392.0112)">Hybrid Exit-Capable</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#me9caed3ae0" x="665.613659" y="374.976" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-weight: 700; font-size: 9.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(633.165705 392.0112)">Open-Platform</text>
+      <text style="font-weight: 700; font-size: 9.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(626.222252 405.9664)">(ONVIF + Mercury)</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 87.12 374.976 
+L 752.4 374.976 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="mc02e9d7b18" d="M 0 0 
+L -3.5 0 
+" style="stroke: #1e293b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="374.976" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="380.096" transform="rotate(-0 80.12 380.096)">$0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 87.12 326.350286 
+L 752.4 326.350286 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="326.350286" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="331.470286" transform="rotate(-0 80.12 331.470286)">$20,000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 87.12 277.724571 
+L 752.4 277.724571 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="277.724571" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="282.844571" transform="rotate(-0 80.12 282.844571)">$40,000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 87.12 229.098857 
+L 752.4 229.098857 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="229.098857" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="234.218857" transform="rotate(-0 80.12 234.218857)">$60,000</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 87.12 180.473143 
+L 752.4 180.473143 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="180.473143" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="185.593143" transform="rotate(-0 80.12 185.593143)">$80,000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 87.12 131.847429 
+L 752.4 131.847429 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="131.847429" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="136.967429" transform="rotate(-0 80.12 136.967429)">$100,000</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="29.107812" y="238.824" transform="rotate(-90 29.107812 238.824)">Year-5 Switching Cost (USD)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 87.12 374.976 
+L 87.12 102.672 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 87.12 374.976 
+L 752.4 374.976 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 117.36 374.976 
+L 230.452683 374.976 
+L 230.452683 253.411714 
+L 117.36 253.411714 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #b8332a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 363.213659 374.976 
+L 476.306341 374.976 
+L 476.306341 374.976 
+L 363.213659 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #b8332a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 609.067317 374.976 
+L 722.16 374.976 
+L 722.16 374.976 
+L 609.067317 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #b8332a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 117.36 253.411714 
+L 230.452683 253.411714 
+L 230.452683 199.923429 
+L 117.36 199.923429 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #e07a5f; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 363.213659 374.976 
+L 476.306341 374.976 
+L 476.306341 374.976 
+L 363.213659 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #e07a5f; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 609.067317 374.976 
+L 722.16 374.976 
+L 722.16 374.976 
+L 609.067317 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #e07a5f; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 117.36 199.923429 
+L 230.452683 199.923429 
+L 230.452683 145.2195 
+L 117.36 145.2195 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #d97706; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 363.213659 374.976 
+L 476.306341 374.976 
+L 476.306341 374.976 
+L 363.213659 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #d97706; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 609.067317 374.976 
+L 722.16 374.976 
+L 722.16 374.976 
+L 609.067317 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #d97706; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 117.36 145.2195 
+L 230.452683 145.2195 
+L 230.452683 135.494357 
+L 117.36 135.494357 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #0d9488; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 363.213659 374.976 
+L 476.306341 374.976 
+L 476.306341 345.19275 
+L 363.213659 345.19275 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #0d9488; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 609.067317 374.976 
+L 722.16 374.976 
+L 722.16 354.310071 
+L 609.067317 354.310071 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #0d9488; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 273.164584 140.356929 
+Q 252.80839 140.356929 232.452196 140.356929 
+" style="fill: none; stroke: #0d9488; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0d9488" x="277.164878" y="142.946529" transform="rotate(-0 277.164878 142.946529)">$4,000 migration</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b8332a" x="173.906341" y="125.416143" transform="rotate(-0 173.906341 125.416143)">Total: $98,500</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="419.76" y="335.114536" transform="rotate(-0 419.76 335.114536)">Total: $12,250</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="665.613659" y="344.231857" transform="rotate(-0 665.613659 344.231857)">Total: $8,500</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="173.906341" y="317.001857" transform="rotate(-0 173.906341 317.001857)">$50,000</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="173.906341" y="229.475571" transform="rotate(-0 173.906341 229.475571)">$22,000</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="173.906341" y="175.379464" transform="rotate(-0 173.906341 175.379464)">$22,500</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="419.76" y="362.892375" transform="rotate(-0 419.76 362.892375)">$12,250</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 513.737752 243.674071 
+Q 527.906173 287.707733 541.629407 330.357809 
+" style="fill: none; stroke: #0d9488; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 542.213071 326.556318 
+L 541.629407 330.357809 
+L 538.938413 327.609983 
+" style="fill: none; stroke: #0d9488; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_19">
+    <g id="patch_19">
+     <path d="M 453.266812 241.271429 
+L 558.350749 241.271429 
+Q 562.220749 241.271429 562.220749 237.401429 
+L 562.220749 200.662229 
+Q 562.220749 196.792229 558.350749 196.792229 
+L 453.266812 196.792229 
+Q 449.396812 196.792229 449.396812 200.662229 
+L 449.396812 237.401429 
+Q 449.396812 241.271429 453.266812 241.271429 
+z
+" style="fill: #f0fdfa; stroke: #99f6e4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f766e" transform="translate(466.489312 209.468629)">87.6% – 91.4% lower</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f766e" transform="translate(459.042249 221.715029)">Year-5 switching penalty</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f766e" transform="translate(453.266812 233.961429)">with open/hybrid hardware</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_20">
+     <path d="M 219.897297 77.7956 
+L 236.497297 77.7956 
+L 236.497297 71.9856 
+L 219.897297 71.9856 
+z
+" style="fill: #b8332a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="243.137297" y="77.7956" transform="rotate(-0 243.137297 77.7956)">Replacement Camera Hardware (50 units)</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 219.897297 93.7648 
+L 236.497297 93.7648 
+L 236.497297 87.9548 
+L 219.897297 87.9548 
+z
+" style="fill: #e07a5f; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="243.137297" y="93.7648" transform="rotate(-0 243.137297 93.7648)">Replacement Access Panels &amp; Locked Readers</text>
+    </g>
+    <g id="patch_22">
+     <path d="M 413.079797 77.7956 
+L 429.679797 77.7956 
+L 429.679797 71.9856 
+L 413.079797 71.9856 
+z
+" style="fill: #d97706; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="436.319797" y="77.7956" transform="rotate(-0 436.319797 77.7956)">Physical Re-Installation &amp; Termination Labor</text>
+    </g>
+    <g id="patch_23">
+     <path d="M 413.079797 93.7648 
+L 429.679797 93.7648 
+L 429.679797 87.9548 
+L 413.079797 87.9548 
+z
+" style="fill: #0d9488; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="436.319797" y="93.7648" transform="rotate(-0 436.319797 93.7648)">Firmware Flash / Provisioning &amp; Data Migration Labor</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_24">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="35.64" y="33.4208" transform="rotate(-0 35.64 33.4208)">Year-5 Vendor Switching Cost Breakdown</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="35.64" y="52.648" transform="rotate(-0 35.64 52.648)">Estimated Year-5 Switching Penalty (USD) — 50-Camera / 20-Door Commercial Facility</text>
+  </g>
+  <g id="text_26">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="35.64" y="432" transform="rotate(-0 35.64 432)">Source: Physical Security Knowledge Base 50-Camera / 20-Door Benchmark Model (2026 US commercial averages).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2db4ac904b">
+   <rect x="87.12" y="102.672" width="665.28" height="272.304"/>
+  </clipPath>
+ </defs>
+</svg>

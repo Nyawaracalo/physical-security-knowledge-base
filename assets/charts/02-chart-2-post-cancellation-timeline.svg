@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="835.2pt" height="460.8pt" viewBox="0 0 835.2 460.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T15:57:12.135294</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 460.8 
+L 835.2 460.8 
+L 835.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 175.392 387.072 
+L 801.792 387.072 
+L 801.792 101.376 
+L 175.392 101.376 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 194.373818 387.072 
+L 194.373818 101.376 
+" clip-path="url(#p92c7781159)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 336.737455 387.072 
+L 336.737455 101.376 
+" clip-path="url(#p92c7781159)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #dc2626; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 403.173818 387.072 
+L 403.173818 101.376 
+" clip-path="url(#p92c7781159)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 479.101091 387.072 
+L 479.101091 101.376 
+" clip-path="url(#p92c7781159)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 763.828364 387.072 
+L 763.828364 101.376 
+" clip-path="url(#p92c7781159)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.9"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_6">
+      <defs>
+       <path id="m27113c4e3f" d="M 0 0 
+L 0 3.5 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m27113c4e3f" x="194.373818" y="387.072" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="194.373818" y="403.1856" transform="rotate(-0 194.373818 403.1856)">Day -30</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m27113c4e3f" x="336.737455" y="387.072" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(325.937165 403.1856)">Day 0</text>
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(304.727353 415.8592)">(Expiry / Cancel)</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m27113c4e3f" x="403.173818" y="387.072" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="403.173818" y="403.1856" transform="rotate(-0 403.173818 403.1856)">Day +14</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m27113c4e3f" x="479.101091" y="387.072" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="479.101091" y="403.1856" transform="rotate(-0 479.101091 403.1856)">Day +30</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m27113c4e3f" x="763.828364" y="387.072" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="763.828364" y="403.1856" transform="rotate(-0 763.828364 403.1856)">Day +90</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_6">
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(109.644906 355.261943)">Open-Platform</text>
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(92.498719 368.647543)">(On-Prem / Hybrid)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(119.882094 300.843657)">Cisco Meraki</text>
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(112.247531 314.229257)">(Subscription)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(137.620187 246.425371)">Verkada</text>
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(129.198375 259.810971)">Command</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(132.375281 192.007086)">Rhombus</text>
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(137.040031 205.392686)">Systems</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(149.622812 137.5888)">Brivo</text>
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(144.914 150.9744)">Access</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 194.373818 366.393051 
+L 787.555636 366.393051 
+L 787.555636 347.890834 
+L 194.373818 347.890834 
+z
+" clip-path="url(#p92c7781159)" style="fill: #ccfbf1; stroke: #0d9488; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 194.373818 311.974766 
+L 336.737455 311.974766 
+L 336.737455 293.472549 
+L 194.373818 293.472549 
+z
+" clip-path="url(#p92c7781159)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 336.737455 311.974766 
+L 479.101091 311.974766 
+L 479.101091 293.472549 
+L 336.737455 293.472549 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 479.101091 311.974766 
+L 787.555636 311.974766 
+L 787.555636 293.472549 
+L 479.101091 293.472549 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fee2e2; stroke: #dc2626; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 194.373818 257.55648 
+L 336.737455 257.55648 
+L 336.737455 239.054263 
+L 194.373818 239.054263 
+z
+" clip-path="url(#p92c7781159)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 336.737455 257.55648 
+L 479.101091 257.55648 
+L 479.101091 239.054263 
+L 336.737455 239.054263 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 479.101091 257.55648 
+L 763.828364 257.55648 
+L 763.828364 239.054263 
+L 479.101091 239.054263 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fee2e2; stroke: #dc2626; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 194.373818 203.138194 
+L 336.737455 203.138194 
+L 336.737455 184.635977 
+L 194.373818 184.635977 
+z
+" clip-path="url(#p92c7781159)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 336.737455 203.138194 
+L 479.101091 203.138194 
+L 479.101091 184.635977 
+L 336.737455 184.635977 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fee2e2; stroke: #dc2626; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 194.373818 148.719909 
+L 336.737455 148.719909 
+L 336.737455 130.217691 
+L 194.373818 130.217691 
+z
+" clip-path="url(#p92c7781159)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 336.737455 148.719909 
+L 403.173818 148.719909 
+L 403.173818 130.217691 
+L 336.737455 130.217691 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fee2e2; stroke: #dc2626; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 175.392 387.072 
+L 801.792 387.072 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="203.864727" y="340.497371" transform="rotate(-0 203.864727 340.497371)">SMA renewal notice</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="251.319273" y="286.623269" transform="rotate(-0 251.319273 286.623269)">Email compliance alert</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8332a" x="486.219273" y="286.503269" transform="rotate(-0 486.219273 286.503269)">Day +30: LIFO management disabled</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="203.864727" y="232.204983" transform="rotate(-0 203.864727 232.204983)">Day -30: Email &amp; banner</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8332a" x="486.219273" y="232.084983" transform="rotate(-0 486.219273 232.084983)">Day +30: Command access revoked</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(705.428301 221.382583)">Day +90: Overcap</text>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(724.049489 232.204983)">grace cutoff</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(343.855636 166.964297)">Day 0: Service rights end (EULA 10.4);</text>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(343.855636 177.786697)">hardware encrypted</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f766e" x="488.592" y="359.731543" transform="rotate(-0 488.592 359.731543)">Local recording &amp; badge access continue past Day +90 (no software upgrades)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #92400e" x="407.919273" y="305.188457" transform="rotate(-0 407.919273 305.188457)">30-day grace</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b8332a" x="630.955636" y="305.188457" transform="rotate(-0 630.955636 305.188457)">Disabled until renewed</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #92400e" x="407.919273" y="250.770171" transform="rotate(-0 407.919273 250.770171)">30-day grace</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="265.555636" y="196.320686" transform="rotate(-0 265.555636 196.320686)">Per MSA</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="488.592" y="196.289486" transform="rotate(-0 488.592 196.289486)">Day +14: Decryption key fee  |  Day +30: Cloud data purged per policy</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="265.555636" y="141.9024" transform="rotate(-0 265.555636 141.9024)">Reseller-managed</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8332a" x="412.664727" y="142.0272" transform="rotate(-0 412.664727 142.0272)">Day 0: Access terminates  →  Day +14: Data permanently deleted</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m510aa1ec0f" d="M 0 3.535534 
+C 0.937635 3.535534 1.836992 3.163008 2.5 2.5 
+C 3.163008 1.836992 3.535534 0.937635 3.535534 0 
+C 3.535534 -0.937635 3.163008 -1.836992 2.5 -2.5 
+C 1.836992 -3.163008 0.937635 -3.535534 0 -3.535534 
+C -0.937635 -3.535534 -1.836992 -3.163008 -2.5 -2.5 
+C -3.163008 -1.836992 -3.535534 -0.937635 -3.535534 0 
+C -3.535534 0.937635 -3.163008 1.836992 -2.5 2.5 
+C -1.836992 3.163008 -0.937635 3.535534 0 3.535534 
+z
+" style="stroke: #0d9488"/>
+    </defs>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#m510aa1ec0f" x="194.373818" y="357.141943" style="fill: #0d9488; stroke: #0d9488"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="C0_0_e039dc0646" d="M 0 3.708099 
+C 0.983399 3.708099 1.926654 3.317391 2.622022 2.622022 
+C 3.317391 1.926654 3.708099 0.983399 3.708099 -0 
+C 3.708099 -0.983399 3.317391 -1.926654 2.622022 -2.622022 
+C 1.926654 -3.317391 0.983399 -3.708099 0 -3.708099 
+C -0.983399 -3.708099 -1.926654 -3.317391 -2.622022 -2.622022 
+C -3.317391 -1.926654 -3.708099 -0.983399 -3.708099 0 
+C -3.708099 0.983399 -3.317391 1.926654 -2.622022 2.622022 
+C -1.926654 3.317391 -0.983399 3.708099 0 3.708099 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C0_0_e039dc0646" x="251.319273" y="302.723657" style="fill: #64748b; stroke: #64748b"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C0_0_e039dc0646" x="336.737455" y="302.723657" style="fill: #d97706; stroke: #d97706"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C0_0_e039dc0646" x="479.101091" y="302.723657" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="C1_0_23f8251377" d="M 0 3.708099 
+C 0.983399 3.708099 1.926654 3.317391 2.622022 2.622022 
+C 3.317391 1.926654 3.708099 0.983399 3.708099 -0 
+C 3.708099 -0.983399 3.317391 -1.926654 2.622022 -2.622022 
+C 1.926654 -3.317391 0.983399 -3.708099 0 -3.708099 
+C -0.983399 -3.708099 -1.926654 -3.317391 -2.622022 -2.622022 
+C -3.317391 -1.926654 -3.708099 -0.983399 -3.708099 0 
+C -3.708099 0.983399 -3.317391 1.926654 -2.622022 2.622022 
+C -1.926654 3.317391 -0.983399 3.708099 0 3.708099 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C1_0_23f8251377" x="194.373818" y="248.305371" style="fill: #64748b; stroke: #64748b"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C1_0_23f8251377" x="336.737455" y="248.305371" style="fill: #d97706; stroke: #d97706"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C1_0_23f8251377" x="479.101091" y="248.305371" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C1_0_23f8251377" x="763.828364" y="248.305371" style="fill: #b8332a; stroke: #b8332a"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="C2_0_1c0a4c3612" d="M 0 3.708099 
+C 0.983399 3.708099 1.926654 3.317391 2.622022 2.622022 
+C 3.317391 1.926654 3.708099 0.983399 3.708099 -0 
+C 3.708099 -0.983399 3.317391 -1.926654 2.622022 -2.622022 
+C 1.926654 -3.317391 0.983399 -3.708099 0 -3.708099 
+C -0.983399 -3.708099 -1.926654 -3.317391 -2.622022 -2.622022 
+C -3.317391 -1.926654 -3.708099 -0.983399 -3.708099 0 
+C -3.708099 0.983399 -3.317391 1.926654 -2.622022 2.622022 
+C -1.926654 3.317391 -0.983399 3.708099 0 3.708099 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C2_0_1c0a4c3612" x="336.737455" y="193.887086" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C2_0_1c0a4c3612" x="403.173818" y="193.887086" style="fill: #d97706; stroke: #d97706"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C2_0_1c0a4c3612" x="479.101091" y="193.887086" style="fill: #b8332a; stroke: #b8332a"/>
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <defs>
+     <path id="C3_0_89c2449858" d="M -2.015564 4.031129 
+L 0 2.015564 
+L 2.015564 4.031129 
+L 4.031129 2.015564 
+L 2.015564 -0 
+L 4.031129 -2.015564 
+L 2.015564 -4.031129 
+L 0 -2.015564 
+L -2.015564 -4.031129 
+L -4.031129 -2.015564 
+L -2.015564 0 
+L -4.031129 2.015564 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C3_0_89c2449858" x="336.737455" y="139.4688" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C3_0_89c2449858" x="403.173818" y="139.4688" style="fill: #b8332a; stroke: #b8332a"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="patch_15">
+     <path d="M 226.109422 80.01232 
+L 242.509422 80.01232 
+L 242.509422 74.27232 
+L 226.109422 74.27232 
+z
+" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="249.069422" y="80.01232" transform="rotate(-0 249.069422 80.01232)">Pre-Expiry Notice Window</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 353.921797 80.01232 
+L 370.321797 80.01232 
+L 370.321797 74.27232 
+L 353.921797 74.27232 
+z
+" style="fill: #fef3c7; stroke: #d97706; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_27">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="376.881797" y="80.01232" transform="rotate(-0 376.881797 80.01232)">Active Grace Period</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 459.232859 80.01232 
+L 475.632859 80.01232 
+L 475.632859 74.27232 
+L 459.232859 74.27232 
+z
+" style="fill: #fee2e2; stroke: #dc2626; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_28">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="482.192859" y="80.01232" transform="rotate(-0 482.192859 80.01232)">Revoked / Disabled / Purge Risk</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 606.078203 80.01232 
+L 622.478203 80.01232 
+L 622.478203 74.27232 
+L 606.078203 74.27232 
+z
+" style="fill: #ccfbf1; stroke: #0d9488; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="629.038203" y="80.01232" transform="rotate(-0 629.038203 80.01232)">Local Operations Unaffected</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_30">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="37.584" y="33.9968" transform="rotate(-0 37.584 33.9968)">Post-Cancellation Grace &amp; Data Survival Timeline</text>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="37.584" y="54.016" transform="rotate(-0 37.584 54.016)">Documented Post-Expiration &amp; Cancellation Cutoffs Relative to Day 0 (Day -30 to Day +90)</text>
+  </g>
+  <g id="text_32">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="37.584" y="446.04" transform="rotate(-0 37.584 446.04)">Source: Verified vendor help centers and EULAs as of December 28, 2026 (Verkada, Cisco Meraki, Brivo, Rhombus).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p92c7781159">
+   <rect x="175.392" y="101.376" width="626.4" height="285.696"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="820.8pt" height="460.8pt" viewBox="0 0 820.8 460.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T15:57:10.965368</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 460.8 
+L 820.8 460.8 
+L 820.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 82.08 391.68 
+L 632.016 391.68 
+L 632.016 92.16 
+L 82.08 92.16 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 557.024727 391.68 
+L 637.015418 391.68 
+L 637.015418 92.16 
+L 557.024727 92.16 
+z
+" clip-path="url(#p4834bdb558)" style="fill: #fef2f2; opacity: 0.6; stroke: #fef2f2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mc1019588d3" d="M 0 0 
+L 0 3.5 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc1019588d3" x="107.077091" y="391.68" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="107.077091" y="407.896" transform="rotate(-0 107.077091 407.896)">Year 1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mc1019588d3" x="207.065455" y="391.68" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="207.065455" y="407.896" transform="rotate(-0 207.065455 407.896)">Year 2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mc1019588d3" x="307.053818" y="391.68" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="307.053818" y="407.896" transform="rotate(-0 307.053818 407.896)">Year 3</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mc1019588d3" x="407.042182" y="391.68" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="407.042182" y="407.896" transform="rotate(-0 407.042182 407.896)">Year 4</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mc1019588d3" x="507.030545" y="391.68" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(495.100624 407.896)">Year 5</text>
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(489.85742 420.712)">(No Exit)</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mc1019588d3" x="607.018909" y="391.68" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(591.794847 407.896)">Year 5 +</text>
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(589.72555 420.712)">Exit Cost</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <path d="M 82.08 391.68 
+L 632.016 391.68 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <defs>
+       <path id="mb23323756b" d="M 0 0 
+L -3.5 0 
+" style="stroke: #1e293b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb23323756b" x="82.08" y="391.68" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="75.08" y="396.8" transform="rotate(-0 75.08 396.8)">$0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <path d="M 82.08 352.527059 
+L 632.016 352.527059 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mb23323756b" x="82.08" y="352.527059" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="75.08" y="357.647059" transform="rotate(-0 75.08 357.647059)">$100,000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <path d="M 82.08 313.374118 
+L 632.016 313.374118 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mb23323756b" x="82.08" y="313.374118" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="75.08" y="318.494118" transform="rotate(-0 75.08 318.494118)">$200,000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <path d="M 82.08 274.221176 
+L 632.016 274.221176 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mb23323756b" x="82.08" y="274.221176" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="75.08" y="279.341176" transform="rotate(-0 75.08 279.341176)">$300,000</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15">
+      <path d="M 82.08 235.068235 
+L 632.016 235.068235 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mb23323756b" x="82.08" y="235.068235" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="75.08" y="240.188235" transform="rotate(-0 75.08 240.188235)">$400,000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_17">
+      <path d="M 82.08 195.915294 
+L 632.016 195.915294 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mb23323756b" x="82.08" y="195.915294" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="75.08" y="201.035294" transform="rotate(-0 75.08 201.035294)">$500,000</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19">
+      <path d="M 82.08 156.762353 
+L 632.016 156.762353 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#mb23323756b" x="82.08" y="156.762353" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="75.08" y="161.882353" transform="rotate(-0 75.08 161.882353)">$600,000</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_21">
+      <path d="M 82.08 117.609412 
+L 632.016 117.609412 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#mb23323756b" x="82.08" y="117.609412" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="75.08" y="122.729412" transform="rotate(-0 75.08 122.729412)">$700,000</text>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="24.067813" y="241.92" transform="rotate(-90 24.067813 241.92)">Cumulative Fully Burdened Spend (USD)</text>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <path d="M 557.024727 391.68 
+L 557.024727 92.16 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #fca5a5; stroke-width: 1.2"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 82.08 391.68 
+L 82.08 92.16 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 82.08 391.68 
+L 632.016 391.68 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(577.489416 341.336471)">Year-5 Exit</text>
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(572.693541 353.298071)">Penalty Zone</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #dc2626" transform="translate(623.017047 110.254901)">Proprietary Cloud</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #dc2626" transform="translate(623.017047 122.501301)">$709,998 (+$155k exit)</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e3a5f" transform="translate(623.017047 163.982133)">On-Premises Enterprise</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e3a5f" transform="translate(623.017047 176.228533)">$554,774 (+$30k exit)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0d9488" transform="translate(623.017047 198.113318)">Open-Hardware Hybrid</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0d9488" transform="translate(623.017047 210.359718)">$511,600 (+$37k exit)</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #dc2626" x="507.030545" y="164.985254" transform="rotate(-0 507.030545 164.985254)">$554,998</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e3a5f" x="491.032407" y="196.00378" transform="rotate(-0 491.032407 196.00378)">$524,774</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0d9488" x="507.030545" y="219.172141" transform="rotate(-0 507.030545 219.172141)">$474,600</text>
+   </g>
+   <g id="line2d_24">
+    <path d="M 107.077091 254.300943 
+L 207.065455 234.321197 
+L 307.053818 214.341451 
+L 407.042182 194.361705 
+L 507.030545 174.38196 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #dc2626; stroke-width: 2.6; stroke-linecap: square"/>
+    <defs>
+     <path id="m0df2b4adbc" d="M 0 3.25 
+C 0.86191 3.25 1.688635 2.907559 2.298097 2.298097 
+C 2.907559 1.688635 3.25 0.86191 3.25 0 
+C 3.25 -0.86191 2.907559 -1.688635 2.298097 -2.298097 
+C 1.688635 -2.907559 0.86191 -3.25 0 -3.25 
+C -0.86191 -3.25 -1.688635 -2.907559 -2.298097 -2.298097 
+C -2.907559 -1.688635 -3.25 -0.86191 -3.25 0 
+C -3.25 0.86191 -2.907559 1.688635 -2.298097 2.298097 
+C -1.688635 2.907559 -0.86191 3.25 0 3.25 
+z
+" style="stroke: #dc2626"/>
+    </defs>
+    <g clip-path="url(#p4834bdb558)">
+     <use xlink:href="#m0df2b4adbc" x="107.077091" y="254.300943" style="fill: #dc2626; stroke: #dc2626"/>
+     <use xlink:href="#m0df2b4adbc" x="207.065455" y="234.321197" style="fill: #dc2626; stroke: #dc2626"/>
+     <use xlink:href="#m0df2b4adbc" x="307.053818" y="214.341451" style="fill: #dc2626; stroke: #dc2626"/>
+     <use xlink:href="#m0df2b4adbc" x="407.042182" y="194.361705" style="fill: #dc2626; stroke: #dc2626"/>
+     <use xlink:href="#m0df2b4adbc" x="507.030545" y="174.38196" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <path d="M 507.030545 174.38196 
+L 607.018909 113.694901 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke-dasharray: 8.88,3.84; stroke-dashoffset: 0; stroke: #dc2626; stroke-width: 2.4"/>
+    <defs>
+     <path id="mc4c8ac141f" d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" style="stroke: #dc2626"/>
+    </defs>
+    <g clip-path="url(#p4834bdb558)">
+     <use xlink:href="#mc4c8ac141f" x="507.030545" y="174.38196" style="fill: #dc2626; stroke: #dc2626"/>
+     <use xlink:href="#mc4c8ac141f" x="607.018909" y="113.694901" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+   </g>
+   <g id="line2d_26">
+    <path d="M 107.077091 249.940872 
+L 207.065455 234.988363 
+L 307.053818 220.035855 
+L 407.042182 201.168053 
+L 507.030545 186.215544 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #1e3a5f; stroke-width: 2.6; stroke-linecap: square"/>
+    <defs>
+     <path id="m7ecffb303c" d="M -3.25 3.25 
+L 3.25 3.25 
+L 3.25 -3.25 
+L -3.25 -3.25 
+z
+" style="stroke: #1e3a5f; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p4834bdb558)">
+     <use xlink:href="#m7ecffb303c" x="107.077091" y="249.940872" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-linejoin: miter"/>
+     <use xlink:href="#m7ecffb303c" x="207.065455" y="234.988363" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-linejoin: miter"/>
+     <use xlink:href="#m7ecffb303c" x="307.053818" y="220.035855" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-linejoin: miter"/>
+     <use xlink:href="#m7ecffb303c" x="407.042182" y="201.168053" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-linejoin: miter"/>
+     <use xlink:href="#m7ecffb303c" x="507.030545" y="186.215544" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_27">
+    <path d="M 507.030545 186.215544 
+L 607.018909 174.469662 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke-dasharray: 8.88,3.84; stroke-dashoffset: 0; stroke: #1e3a5f; stroke-width: 2.4"/>
+    <defs>
+     <path id="m141a73291f" d="M -3.5 3.5 
+L 3.5 3.5 
+L 3.5 -3.5 
+L -3.5 -3.5 
+z
+" style="stroke: #1e3a5f; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p4834bdb558)">
+     <use xlink:href="#m141a73291f" x="507.030545" y="186.215544" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-linejoin: miter"/>
+     <use xlink:href="#m141a73291f" x="607.018909" y="174.469662" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_28">
+    <path d="M 107.077091 271.511793 
+L 207.065455 255.412104 
+L 307.053818 239.312414 
+L 407.042182 221.959831 
+L 507.030545 205.860141 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke: #0d9488; stroke-width: 2.6; stroke-linecap: square"/>
+    <defs>
+     <path id="md39f695525" d="M -0 4.596194 
+L 4.596194 0 
+L 0 -4.596194 
+L -4.596194 -0 
+z
+" style="stroke: #0d9488; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p4834bdb558)">
+     <use xlink:href="#md39f695525" x="107.077091" y="271.511793" style="fill: #0d9488; stroke: #0d9488; stroke-linejoin: miter"/>
+     <use xlink:href="#md39f695525" x="207.065455" y="255.412104" style="fill: #0d9488; stroke: #0d9488; stroke-linejoin: miter"/>
+     <use xlink:href="#md39f695525" x="307.053818" y="239.312414" style="fill: #0d9488; stroke: #0d9488; stroke-linejoin: miter"/>
+     <use xlink:href="#md39f695525" x="407.042182" y="221.959831" style="fill: #0d9488; stroke: #0d9488; stroke-linejoin: miter"/>
+     <use xlink:href="#md39f695525" x="507.030545" y="205.860141" style="fill: #0d9488; stroke: #0d9488; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_29">
+    <path d="M 507.030545 205.860141 
+L 607.018909 191.373553 
+" clip-path="url(#p4834bdb558)" style="fill: none; stroke-dasharray: 8.88,3.84; stroke-dashoffset: 0; stroke: #0d9488; stroke-width: 2.4"/>
+    <defs>
+     <path id="m2710e188f2" d="M -0 4.949747 
+L 4.949747 0 
+L 0 -4.949747 
+L -4.949747 -0 
+z
+" style="stroke: #0d9488; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p4834bdb558)">
+     <use xlink:href="#m2710e188f2" x="507.030545" y="205.860141" style="fill: #0d9488; stroke: #0d9488; stroke-linejoin: miter"/>
+     <use xlink:href="#m2710e188f2" x="607.018909" y="191.373553" style="fill: #0d9488; stroke: #0d9488; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="patch_6">
+     <path d="M 88.1 148.6792 
+L 200.253406 148.6792 
+Q 201.973406 148.6792 201.973406 146.9592 
+L 201.973406 98.18 
+Q 201.973406 96.46 200.253406 96.46 
+L 88.1 96.46 
+Q 86.38 96.46 86.38 98.18 
+L 86.38 146.9592 
+Q 86.38 148.6792 88.1 148.6792 
+z
+" style="fill: #ffffff; opacity: 0.8; stroke: #e2e8f0; stroke-linejoin: miter"/>
+    </g>
+    <g id="line2d_30">
+     <path d="M 89.82 105.6964 
+L 98.42 105.6964 
+L 107.02 105.6964 
+" style="fill: none; stroke: #dc2626; stroke-width: 2.6; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m0df2b4adbc" x="98.42" y="105.6964" style="fill: #dc2626; stroke: #dc2626"/>
+     </g>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="113.9" y="108.7064" transform="rotate(-0 113.9 108.7064)">Proprietary Cloud</text>
+    </g>
+    <g id="line2d_31">
+     <path d="M 89.82 122.2428 
+L 98.42 122.2428 
+L 107.02 122.2428 
+" style="fill: none; stroke: #1e3a5f; stroke-width: 2.6; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m7ecffb303c" x="98.42" y="122.2428" style="fill: #1e3a5f; stroke: #1e3a5f; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="113.9" y="125.2528" transform="rotate(-0 113.9 125.2528)">On-Premises Enterprise</text>
+    </g>
+    <g id="line2d_32">
+     <path d="M 89.82 138.7892 
+L 98.42 138.7892 
+L 107.02 138.7892 
+" style="fill: none; stroke: #0d9488; stroke-width: 2.6; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#md39f695525" x="98.42" y="138.7892" style="fill: #0d9488; stroke: #0d9488; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_25">
+     <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="113.9" y="141.7992" transform="rotate(-0 113.9 141.7992)">Open-Hardware Hybrid</text>
+    </g>
+   </g>
+   <g id="patch_7">
+    <path d="M 254.938077 171.453036 
+Q 225.963155 196.863602 208.612952 231.202526 
+" style="fill: none; stroke: #1e3a5f; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 211.591782 228.987899 
+L 208.612952 231.202526 
+L 208.628549 227.490686 
+" style="fill: none; stroke: #1e3a5f; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_26">
+    <g id="patch_8">
+     <path d="M 242.061382 169.690294 
+L 332.518413 169.690294 
+Q 336.253413 169.690294 336.253413 165.955294 
+L 336.253413 130.497694 
+Q 336.253413 126.762694 332.518413 126.762694 
+L 242.061382 126.762694 
+Q 238.326382 126.762694 238.326382 130.497694 
+L 238.326382 165.955294 
+Q 238.326382 169.690294 242.061382 169.690294 
+z
+" style="fill: #f8fafc; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(242.061382 138.996894)">Year-2 Crossover:</text>
+    <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(242.061382 150.816094)">On-Prem ($400,204) drops</text>
+    <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(242.061382 162.635294)">below Cloud ($401,908)</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 497.943568 121.750265 
+Q 530.04382 126.885303 558.900279 140.411085 
+" style="fill: none; stroke: #dc2626; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 556.598659 137.498947 
+L 558.900279 140.411085 
+L 555.189597 140.505098 
+" style="fill: none; stroke: #dc2626; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_27">
+    <g id="patch_10">
+     <path d="M 417.041018 134.037647 
+L 492.200112 134.037647 
+Q 495.520112 134.037647 495.520112 130.717647 
+L 495.520112 107.079247 
+Q 495.520112 103.759247 492.200112 103.759247 
+L 417.041018 103.759247 
+Q 413.721018 103.759247 413.721018 107.079247 
+L 413.721018 130.717647 
+Q 413.721018 134.037647 417.041018 134.037647 
+z
+" style="fill: #fef2f2; stroke: #fecaca; stroke-width: 0.9; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(417.041018 115.578447)">+$155,000 hardware</text>
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(417.041018 127.397647)">write-off on exit</text>
+   </g>
+  </g>
+  <g id="text_28">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="36.936" y="36.3008" transform="rotate(-0 36.936 36.3008)">5-Year Cumulative Cash Outflow &amp; Break-Even Curve</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="36.936" y="54.016" transform="rotate(-0 36.936 54.016)">Multi-Site Deployment (100 Cameras / 40 Doors) — Fully Burdened Spend + Year-5 Exit Cost (USD)</text>
+  </g>
+  <g id="text_30">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="36.936" y="446.04" transform="rotate(-0 36.936 446.04)">Source: Illustrative 2026 TCO Model based on Verkada Dec 2026 MSRP, Milestone XProtect Mar 2026 TX DIR Price List, and 2026 commercial installation benchmarks.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4834bdb558">
+   <rect x="82.08" y="92.16" width="549.936" height="299.52"/>
+  </clipPath>
+ </defs>
+</svg>

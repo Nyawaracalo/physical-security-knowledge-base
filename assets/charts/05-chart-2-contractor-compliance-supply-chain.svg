@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="835.2pt" height="489.6pt" viewBox="0 0 835.2 489.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-29T07:36:33.867452</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 489.6 
+L 835.2 489.6 
+L 835.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 37.584 452.88 
+L 409.248 452.88 
+L 409.248 73.44 
+L 37.584 73.44 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 425.952 452.88 
+L 797.616 452.88 
+L 797.616 73.44 
+L 425.952 73.44 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 243.8784 164.016 
+L 253.9008 164.016 
+L 253.9008 155.2032 
+L 243.8784 155.2032 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 54.288 438.192 
+L 218.8224 438.192 
+L 218.8224 357.408 
+L 54.288 357.408 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #fef2f2"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 54.288 438.192 
+L 57.6288 438.192 
+L 57.6288 357.408 
+L 54.288 357.408 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #b8332a"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 228.0096 438.192 
+L 392.544 438.192 
+L 392.544 357.408 
+L 228.0096 357.408 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #fffbeb"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 228.0096 438.192 
+L 231.3504 438.192 
+L 231.3504 357.408 
+L 228.0096 357.408 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #92400e"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 442.656 190.944 
+L 780.912 190.944 
+L 780.912 129.744 
+L 442.656 129.744 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 450.1728 269.28 
+L 773.3952 269.28 
+L 773.3952 208.08 
+L 450.1728 208.08 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #3d85c6"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 457.6896 347.616 
+L 765.8784 347.616 
+L 765.8784 286.416 
+L 457.6896 286.416 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 465.2064 425.952 
+L 758.3616 425.952 
+L 758.3616 364.752 
+L 465.2064 364.752 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #b8332a"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 54.288 275.1552 
+L 392.544 275.1552 
+" clip-path="url(#p0c7f66cbee)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 54.288 324.6048 
+L 392.544 324.6048 
+" clip-path="url(#p0c7f66cbee)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="54.288" y="88.6848" transform="rotate(-0 54.288 88.6848)">A. Federal Contractor Representations</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(54.288 106.976)">FY2025 active federal contractor SAM.gov representations</text>
+    <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(54.288 122.886813)">(as of March 2026)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(261.4176 155.082833)">Non-use of Section 889</text>
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(261.4176 169.859413)">equipment</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(243.8784 197.80138)">Nearly 90% of active FY2025</text>
+    <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(243.8784 213.739169)">federal contractors represented</text>
+    <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(243.8784 229.659489)">non-use of covered equipment.</text>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="243.8784" y="257.1504" transform="rotate(-0 243.8784 257.1504)">GAO-26-108630</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e3a5f" x="54.288" y="304.9392" transform="rotate(-0 54.288 304.9392)">3 of 7 FYs</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(196.272 294.357644)">FY2019–FY2025 with $0 direct federal</text>
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(196.272 309.810584)">obligations to the 5 covered companies</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="54.288" y="344.184" transform="rotate(-0 54.288 344.184)">Reporting Deadlines after Discovery — FAR 52.204-25(d)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8332a" x="66.816" y="383.9856" transform="rotate(-0 66.816 383.9856)">1 business day</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(66.816 409.327669)">Initial discovery</text>
+    <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(66.816 424.216669)">reporting deadline</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #92400e" x="240.5376" y="383.9856" transform="rotate(-0 240.5376 383.9856)">10 business days</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(240.5376 409.264669)">Full mitigation &amp; prevention</text>
+    <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(240.5376 424.296731)">report deadline</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="442.656" y="88.6848" transform="rotate(-0 442.656 88.6848)">B. Four Layers of Hidden Exposure</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="442.656" y="114.821062" transform="rotate(-0 442.656 114.821062)">Qualitative sequence; layers are not scaled to measured volumes</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="459.36" y="165.648" transform="rotate(-0 459.36 165.648)">1</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="492.768" y="152.604" transform="rotate(-0 492.768 152.604)">Named Brand</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="492.768" y="175.5432" transform="rotate(-0 492.768 175.5432)">Huawei, ZTE, Hikvision, Dahua, and Hytera</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 611.784 191.9232 
+Q 611.784 199.512 611.784 205.870963 
+" style="fill: none; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 613.584 202.270963 
+L 611.784 205.870963 
+L 609.984 202.270963 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="466.8768" y="243.984" transform="rotate(-0 466.8768 243.984)">2</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="500.2848" y="230.94" transform="rotate(-0 500.2848 230.94)">Subsidiaries / Affiliates</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="500.2848" y="253.8792" transform="rotate(-0 500.2848 253.8792)">Include subsidiaries and affiliates in the audit</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 611.784 270.2592 
+Q 611.784 277.848 611.784 284.206963 
+" style="fill: none; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 613.584 280.606963 
+L 611.784 284.206963 
+L 609.984 280.606963 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="474.3936" y="322.32" transform="rotate(-0 474.3936 322.32)">3</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="507.8016" y="309.276" transform="rotate(-0 507.8016 309.276)">White-Label OEM Rebrands</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="507.8016" y="332.2152" transform="rotate(-0 507.8016 332.2152)">Cameras bearing non-Chinese distributor logos</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 611.784 348.5952 
+Q 611.784 356.184 611.784 362.542963 
+" style="fill: none; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 613.584 358.942963 
+L 611.784 362.542963 
+L 609.984 358.942963 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="481.9104" y="400.656" transform="rotate(-0 481.9104 400.656)">4</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="515.3184" y="387.612" transform="rotate(-0 515.3184 387.612)">HiSilicon SoC</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="515.3184" y="410.5512" transform="rotate(-0 515.3184 410.5512)">Inside non-Chinese housings</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_16">
+    <path d="M 109.594719 147.013202 
+C 104.261239 150.888202 99.656243 155.677681 95.993622 161.159181 
+C 92.331002 166.64068 89.668355 172.727996 88.129356 179.138387 
+C 86.590358 185.548778 86.19921 192.181433 86.97408 198.728279 
+C 87.74895 205.275126 89.677653 211.633208 92.670605 217.507207 
+C 95.663557 223.381206 99.673691 228.678747 104.514744 233.15377 
+C 109.355797 237.628794 114.951638 241.210925 121.042354 243.733782 
+C 127.13307 246.256639 133.622876 247.680547 140.210337 247.939369 
+C 146.797798 248.198191 153.379317 247.287857 159.649198 245.250649 
+C 165.919079 243.213441 171.778722 240.081397 176.955957 235.999993 
+C 182.133193 231.91859 186.546605 226.952011 189.991199 221.330944 
+C 193.435794 215.709877 195.857401 209.522719 197.143542 203.056849 
+C 198.429683 196.59098 198.560133 189.948082 197.528832 183.436704 
+C 196.497531 176.925326 194.320698 170.647866 191.099441 164.895899 
+C 187.878184 159.143931 183.663162 154.007912 178.650153 149.726397 
+C 173.637144 145.444883 167.904983 142.085205 161.719916 139.803414 
+C 155.534849 137.521622 148.994143 136.3536 142.4016 136.3536 
+L 142.4016 153.09792 
+C 147.01638 153.09792 151.594874 153.915535 155.924421 155.512789 
+C 160.253968 157.110044 164.266481 159.461818 167.775587 162.458878 
+C 171.284694 165.455938 174.235209 169.051152 176.490089 173.077529 
+C 178.744968 177.103906 180.268752 181.498128 180.990662 186.056093 
+C 181.712573 190.614058 181.621258 195.264086 180.720959 199.790194 
+C 179.82066 204.316303 178.125535 208.647314 175.714319 212.582061 
+C 173.303103 216.516808 170.213715 219.993413 166.58965 222.850395 
+C 162.965585 225.707378 158.863836 227.899809 154.474919 229.325854 
+C 150.086002 230.7519 145.478938 231.389134 140.867716 231.207958 
+C 136.256493 231.026783 131.713629 230.030047 127.450128 228.264047 
+C 123.186627 226.498047 119.269538 223.990555 115.880801 220.858039 
+C 112.492064 217.725523 109.68497 214.017244 107.589904 209.905445 
+C 105.494837 205.793646 104.144745 201.342988 103.602336 196.760196 
+C 103.059927 192.177403 103.33373 187.534544 104.411029 183.047271 
+C 105.488328 178.559997 107.352181 174.298876 109.916016 170.461827 
+C 112.47985 166.624777 115.703348 163.272141 119.436783 160.559641 
+z
+" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 142.4016 136.3536 
+C 136.544738 136.3536 130.724209 137.275481 125.154002 139.085351 
+C 119.583795 140.895221 114.33302 143.570625 109.594719 147.013202 
+L 119.436783 160.559641 
+C 122.753594 158.149837 126.429137 156.277055 130.328281 155.010146 
+C 134.227426 153.743237 138.301797 153.09792 142.4016 153.09792 
+z
+" style="fill: #cbd5e1"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e3a5f" x="142.4016" y="193.696704" transform="rotate(-0 142.4016 193.696704)">~90%</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="142.4016" y="212.587008" transform="rotate(-0 142.4016 212.587008)">approximate</text>
+   </g>
+  </g>
+  <g id="text_29">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="37.584" y="35.0048" transform="rotate(-0 37.584 35.0048)">Federal Contractor Section 889 Compliance Posture &amp; Supply-Chain Blind Spots</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="37.584" y="52.72" transform="rotate(-0 37.584 52.72)">FY2025 contractor representations, FAR 52.204-25 reporting deadlines, and hidden supply-chain exposure.</text>
+  </g>
+  <g id="text_31">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="37.584" y="474.84" transform="rotate(-0 37.584 474.84)">Source: U.S. Government Accountability Office Report GAO-26-108630 (September 2026) and Federal Acquisition Regulation (FAR) 52.204-25.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0c7f66cbee">
+   <rect x="0" y="0" width="835.2" height="489.6"/>
+  </clipPath>
+ </defs>
+</svg>

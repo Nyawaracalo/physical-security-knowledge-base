@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NDAA Section 889 Video Surveillance Compliance Guide | Physical Security Brief</title>
+  <meta name="description" content="NDAA Section 889 video surveillance compliance: Part A vs Part B, covered entities and OEM traps, fleet audits, replacement tiers and rip-and-replace budgets.">
+  <link rel="canonical" href="https://example.com/articles/ndaa-section-889-video-surveillance-compliance/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Physical Security Brief">
+  <meta property="og:title" content="NDAA Section 889 Video Surveillance Compliance Guide: Auditing Covered Equipment and Budgeting Rip-and-Replace (2026)">
+  <meta property="og:description" content="NDAA Section 889 video surveillance compliance: Part A vs Part B, covered entities and OEM traps, fleet audits, replacement tiers and rip-and-replace budgets.">
+  <meta property="og:url" content="https://example.com/articles/ndaa-section-889-video-surveillance-compliance/">
+  <meta property="og:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:modified_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NDAA Section 889 Video Surveillance Compliance Guide">
+  <meta name="twitter:description" content="NDAA Section 889 video surveillance compliance: Part A vs Part B, covered entities and OEM traps, fleet audits, replacement tiers and rip-and-replace budgets.">
+  <meta name="twitter:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta name="theme-color" content="#0B1320">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://example.com/articles/ndaa-section-889-video-surveillance-compliance/#article",
+      "headline": "NDAA Section 889 Video Surveillance Compliance Guide: Auditing Covered Equipment and Budgeting Rip-and-Replace (2026)",
+      "description": "A factual 2026 procurement and engineering guide to NDAA Section 889 Part A, Part B, 2 CFR 200.216, and FCC Covered List rules for CCTV—covering OEM/Hisilicon SoC traps, 4-layer fleet audits, verified compliant vendors, and rip-and-replace budgeting.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Physical Security Brief Editorial Team",
+        "url": "https://example.com/about/"
+      },
+      "publisher": {
+        "@id": "https://example.com/#organization"
+      },
+      "mainEntityOfPage": "https://example.com/articles/ndaa-section-889-video-surveillance-compliance/",
+      "proficiencyLevel": "Expert",
+      "articleSection": "Compliance & Governance",
+      "wordCount": 6751,
+      "citation": [
+        "https://files.gao.gov/reports/GAO-26-108630/index.html",
+        "https://help.ui.com/hc/en-us/articles/31115058556439-National-Defense-Authorization-Act-NDAA-Compliance",
+        "https://i-pro.com/en/trust/compliance",
+        "https://www.acquisition.gov/Section-889-Policies",
+        "https://www.acquisition.gov/far/52.204-24",
+        "https://www.acquisition.gov/far/52.204-25",
+        "https://www.acquisition.gov/far/52.204-26",
+        "https://www.avigilon.com/compliance-and-certifications",
+        "https://www.axis.com/en-us/solutions/government/compliance",
+        "https://www.ecfr.gov/on/2026-11-04/title-2/subtitle-A/chapter-II/part-200/subpart-C/section-200.216",
+        "https://www.fcc.gov/document/fcc-bans-authorizations-devices-pose-national-security-threat",
+        "https://www.fcc.gov/oet/ea/fccid",
+        "https://www.fcc.gov/supplychain/coveredlist",
+        "https://www.hanwhavision.com/en/support/data-center/ndaa-compliant/",
+        "https://www.rhombus.com/blog/ndaa-compliant-security-cameras/",
+        "https://www.securityindustry.org/2026/12/16/security-industry-association-announces-the-2027-security-megatrends/",
+        "https://www.steptoe.com/en/news-publications/6g-a-step-beyond-blog/fcc-equipment-authorization-and-covered-list-year-in-review.html",
+        "https://www.verkada.com/compliance/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://example.com/articles/ndaa-section-889-video-surveillance-compliance/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does putting Hikvision or Dahua cameras on an air-gapped VLAN make them NDAA Section 889 Part B compliant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. NDAA Section 889 Part B (FAR 52.204-25(b)(2)) prohibits federal agencies from contracting with an entity that uses covered video surveillance equipment as a substantial or essential component of any system—regardless of whether the cameras are air-gapped, isolated on a private VLAN, or completely disconnected from the internet and federal networks. Network segmentation reduces cyber risk, but it does not cure a Section 889 Part B compliance violation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are private companies without federal contracts legally required to rip out existing Hikvision or Dahua cameras?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, not under NDAA Section 889 directly. Section 889 binds U.S. federal executive agencies (Part A), federal contractors (Part B), and federal grant/loan recipients spending award funds (2 CFR 200.216). Likewise, the FCC's November 2022 Secure Equipment Act order bars new U.S. equipment authorizations rather than outlawing private operation of previously authorized legacy units. However, private enterprises frequently replace covered fleets proactively due to prime-contractor supply-chain flow-downs, M&A due diligence, cyber-insurance questionnaires, and long-term firmware/spare-parts obsolescence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can a camera with a non-Chinese brand name still violate NDAA Section 889?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two reasons: OEM white-labeling and Huawei HiSilicon SoCs. Many Western distributors historically sold cameras physically manufactured by Hikvision or Dahua under private-label logos; rebranding does not change covered status. Additionally, a camera assembled by a non-covered company still violates Section 889 if its core video-processing chip (System-on-Chip) is manufactured by HiSilicon, a wholly owned subsidiary of Huawei Technologies Company."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between NDAA Section 889 compliance and TAA compliance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NDAA Section 889 prohibits equipment or essential components (like SoCs) produced by five named Chinese companies and their subsidiaries/affiliates. TAA (Trade Agreements Act, FAR 52.225-5) governs country of origin, requiring products on GSA Schedule and qualifying federal contracts to be manufactured or substantially transformed in the United States or a designated TAA country. A camera made in Vietnam or Thailand with a non-covered SoC can be NDAA compliant but not TAA compliant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What must a federal contractor do if it discovers a covered camera during an active contract?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under FAR 52.204-25(d), the contractor must report the discovery to the Contracting Officer (or DoD's DIBNet portal at https://dibnet.dod.mil for DoD contracts) within 1 business day, providing the contract/order numbers, supplier details, brand, model number, item description, and initial mitigation steps. Within 10 business days of that initial notice, the contractor must submit a full report detailing further mitigation actions and internal controls implemented to prevent recurrence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can federal grant funds (such as FEMA NSGP or school safety grants) be used to buy NDAA-compliant replacements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when permitted by the specific grant Notice of Funding Opportunity (NOFO). Under 2 CFR § 200.216, federal grant recipients and subrecipients are barred from spending federal award funds on covered equipment, and OMB explicitly encourages recipients to prioritize funding compliant replacements. Grant buyers should retain signed manufacturer NDAA attestation letters in their grant audit file to satisfy Single Audit documentation requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does an NDAA Section 889 camera rip-and-replace typically cost per camera in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In our illustrative 2026 commercial models, replacing a covered fleet with mid-market open-platform ONVIF cameras costs roughly $1,195–$1,200 per camera all-in when existing Cat6/PoE+ cabling and an open VMS can be reused, rising to $2,280–$2,300 per camera when NVRs, VMS licenses, switches, and 50% of structured cabling must also be replaced. Cloud-managed VSaaS swaps bundled with 5-year upfront list-aligned licenses model near $2,750 per camera upfront (or lower with 1-year licensing and negotiated volume discounts)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://example.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://example.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NDAA Section 889 Video Surveillance Compliance",
+          "item": "https://example.com/articles/ndaa-section-889-video-surveillance-compliance/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<!-- BEGIN:HEADER -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Physical Security Brief — home"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="/guides/">Guides</a></li><li><a href="/matrices/cloud-cancellation-lock-in/">Matrices</a></li><li><a href="/tools/tco-calculator/">TCO Calculator</a></li><li><a href="/design-system/">Design System</a></li><li><a href="/about/">About</a></li><li class="nav__cta"><a class="btn btn--primary btn--sm" href="/#buyers-kit">Get Buyer's Kit</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-haspopup="dialog" aria-label="Search the knowledge base"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search</span></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-dialog__inner">
+    <div class="search-dialog__head">
+      <h2 id="search-dialog-title">Search guides, matrices &amp; tools</h2>
+      <button class="btn btn--secondary btn--sm" type="button" data-search-close>Close</button>
+    </div>
+    <label class="visually-hidden" for="dialog-search-input">Search query</label>
+    <input type="search" id="dialog-search-input" placeholder="e.g. OSDP, NDAA 889, cloud TCO, lock-in" autocomplete="off">
+    <ul class="search-results" id="dialog-search-results" aria-live="polite"></ul>
+  </div>
+</dialog>
+<!-- END:HEADER -->
+<main id="main">
+  <!-- BLOCK 1: Article header -->
+  <header class="article-header">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li aria-current="page">NDAA Section 889 Video Surveillance Compliance</li>
+        </ol>
+      </nav>
+      <div class="card__meta"><span class="badge badge--brand">Compliance &amp; Governance</span><span class="badge badge--utility">Flagship 05</span></div>
+      <h1>NDAA Section 889 Video Surveillance Compliance Guide: Auditing Covered Equipment and Budgeting Rip-and-Replace (2026)</h1>
+      <p class="article-subtitle">Auditing covered equipment and budgeting rip-and-replace.</p>
+      <dl class="meta-bar">
+        <div><dt>Last verified:</dt><dd><time datetime="2026-12-28">2026-12-28</time></dd></div>
+        <div><dt>Author:</dt><dd><a href="/about/">Editorial Team</a></dd></div>
+        <div><dt>Review:</dt><dd>Primary-source check</dd></div>
+        <div><dt>Reading time:</dt><dd>22 minutes</dd></div>
+        <div><dt>Primary sources:</dt><dd><a href="#sources">16</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="container article-layout">
+    <article class="article-main">
+      <details class="toc-mobile">
+        <summary>On this page</summary>
+        <nav aria-label="Table of contents (mobile)" class="toc">
+          <ol>
+              <li><a href="#executive-summary-who-must-comply-and-what-section-889-actually-bans">Executive Summary: Who Must Comply and What Section 889 Actually Bans</a></li>
+              <li><a href="#canonical-definitions-for-ndaa-section-889-procurement">Canonical Definitions for NDAA Section 889 Procurement</a></li>
+              <li><a href="#who-must-comply-mapping-part-a-part-b-grants-and-private-sector-spillover">Who Must Comply? Mapping Part A, Part B, Grants, and Private-Sector Spillover</a></li>
+              <li class="toc-sub"><a href="#table-1-ndaa-section-889-part-a-vs-part-b-vs-2-cfr-200216-vs-fcc-covered-list-matrix">Table 1: NDAA Section 889 Part A vs. Part B vs. 2 CFR 200.216 vs. FCC Covered List Matrix</a></li>
+              <li class="toc-sub"><a href="#four-nuances-buyers-routinely-misunderstand">Four Nuances Buyers Routinely Misunderstand</a></li>
+              <li><a href="#the-covered-entities-hidden-oem-hisilicon-soc-trap">The Covered Entities &amp; Hidden OEM / HiSilicon SoC Trap</a></li>
+              <li class="toc-sub"><a href="#1-the-five-named-entities-and-their-subsidiariesaffiliates">1. The Five Named Entities and Their Subsidiaries/Affiliates</a></li>
+              <li class="toc-sub"><a href="#2-the-white-label-oem-rebrand-trap">2. The White-Label / OEM Rebrand Trap</a></li>
+              <li class="toc-sub"><a href="#3-the-hisilicon-soc-trap-and-verified-non-covered-alternatives">3. The HiSilicon SoC Trap (And Verified Non-Covered Alternatives)</a></li>
+              <li class="toc-sub"><a href="#4-scope-beyond-cameras-nvrs-encoders-vms-and-intercoms">4. Scope Beyond Cameras: NVRs, Encoders, VMS, and Intercoms</a></li>
+              <li><a href="#how-to-audit-an-existing-camera-nvr-fleet-4-layer-discovery-methodology">How to Audit an Existing Camera &amp; NVR Fleet (4-Layer Discovery Methodology)</a></li>
+              <li class="toc-sub"><a href="#table-2-4-layer-camera-nvr-fleet-audit-discovery-methods">Table 2: 4-Layer Camera &amp; NVR Fleet Audit Discovery Methods</a></li>
+              <li class="toc-sub"><a href="#practical-network-audit-tips-for-it-security-teams">Practical Network Audit Tips for IT &amp; Security Teams</a></li>
+              <li><a href="#ndaa-compliant-replacement-tiers-verified-2026-vendor-ecosystem">NDAA-Compliant Replacement Tiers &amp; Verified 2026 Vendor Ecosystem</a></li>
+              <li class="toc-sub"><a href="#table-3-ndaa-compliant-video-surveillance-replacement-tiers-verified-2026-vendor-ecosystem">Table 3: NDAA-Compliant Video Surveillance Replacement Tiers &amp; Verified 2026 Vendor Ecosystem</a></li>
+              <li><a href="#rip-and-replace-budgeting-phased-migration-playbook">Rip-and-Replace Budgeting &amp; Phased Migration Playbook</a></li>
+              <li class="toc-sub"><a href="#illustrative-modeled-scenarios-32-camera-single-site-vs-100-camera-multi-site-remediation">Illustrative Modeled Scenarios: 32-Camera Single-Site vs. 100-Camera Multi-Site Remediation</a></li>
+              <li class="toc-sub"><a href="#table-4-illustrative-modeled-rip-and-replace-budget-comparison-2026-usd">Table 4: Illustrative Modeled Rip-and-Replace Budget Comparison (2026 USD)</a></li>
+              <li class="toc-sub"><a href="#phased-compliance-playbook-when-you-cannot-swap-everything-in-30-days">Phased Compliance Playbook (When You Cannot Swap Everything in 30 Days)</a></li>
+              <li><a href="#visual-chart-specifications-ready-for-production">Visual &amp; Chart Specifications (Ready for Production)</a></li>
+              <li><a href="#ongoing-procurement-governance-contracting-officer-documentation-package">Ongoing Procurement Governance &amp; Contracting Officer Documentation Package</a></li>
+              <li class="toc-sub"><a href="#12-point-ndaa-section-889-audit-division-28-rfp-verification-checklist">12-Point NDAA Section 889 Audit &amp; Division 28 RFP Verification Checklist</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#sources">Sources &amp; changelog</a></li>
+          </ol>
+        </nav>
+      </details>
+
+      <!-- BLOCK 2: Answer-first summary, key findings, definitions -->
+      <section class="takeaways" id="executive-summary-who-must-comply-and-what-section-889-actually-bans" aria-labelledby="executive-summary-who-must-comply-and-what-section-889-actually-bans-title"><h2 id="executive-summary-who-must-comply-and-what-section-889-actually-bans-title">Executive Summary: Who Must Comply and What Section 889 Actually Bans</h2><p><strong>Section 889 of the FY2019 John S. McCain National Defense Authorization Act (Pub. L. 115-232) prohibits U.S. federal agencies from buying covered Chinese telecommunications and video surveillance equipment (Part A, effective August 13, 2019) and prohibits federal agencies from contracting with any organization that <em>uses</em> covered equipment anywhere in its own operations (Part B, effective August 13, 2020).</strong> For video surveillance buyers, Part B is the operational tripwire: a commercial manufacturer, hospital system, logistics provider, or university with a single Hikvision, Dahua, or Huawei Hisilicon-chipset camera watching a back loading dock can become ineligible to win or renew federal contracts—even if that camera has zero connection to federal work or federal networks.</p>
+<p>Separately, <strong>2 CFR 200.216</strong> prohibits federal grant and loan recipients and subrecipients (including school districts, nonprofits receiving FEMA Nonprofit Security Grant Program awards, municipalities, and healthcare organizations) from obligating or expending federal award funds on covered surveillance equipment. Meanwhile, the <strong>FCC Covered List</strong> and the <strong>Secure Equipment Act of 2021</strong> (implemented by the FCC on November 25, 2022 under 47 C.F.R. § 2.903) bar new U.S. equipment authorizations for covered models—creating a de facto market-entry ban on new covered cameras and accelerating supply-chain obsolescence even for purely private-sector buyers.</p>
+<h3 id="key-verified-findings-at-a-glance">Key Verified Findings at a Glance</h3>
+<ul><li><strong>Federal contractor compliance is now near-universal—and actively scrutinized:</strong> According to the U.S. Government Accountability Office report <strong><a href="https://files.gao.gov/reports/GAO-26-108630/index.html" rel="noopener">GAO-26-108630</a></strong> (<em>Telecommunications: Better Information Sharing Needed to Ensure Compliance with Foreign-Sourced Equipment Prohibitions</em>, published September 22, 2026), <strong>nearly 90%</strong> of companies with active U.S. government contracts in FY2025 publicly represented in SAM.gov that they do not use Section 889-prohibited equipment, while direct federal obligations to the five named companies fell to zero in three fiscal years between FY2019 and FY2025.</li><li><strong>Hidden subsidiaries and OEM rebrands remain the #1 audit blind spot:</strong> GAO-26-108630 explicitly warned that GSA and DoD do not broadly share their internal intelligence on the five companies' subsidiaries and affiliates with other agencies—leaving commercial buyers and contractors exposed to white-label cameras and legacy devices containing <strong>Huawei HiSilicon</strong> Systems-on-Chip (SoCs) inside non-Chinese-branded housings.</li><li><strong>Discovery triggers a 1-business-day federal reporting clock:</strong> Under <strong><a href="https://www.acquisition.gov/far/52.204-25" rel="noopener">FAR 52.204-25(d)</a></strong>, if a federal contractor discovers covered telecommunications or video surveillance equipment used as a substantial or essential component during contract performance, it must notify the Contracting Officer (or DoD's DIBNet portal at <code>https://dibnet.dod.mil</code>) within <strong>1 business day</strong>, followed by a full mitigation and prevention report within <strong>10 business days</strong>.</li><li><strong>Governance is now core physical security infrastructure:</strong> The <strong><a href="https://www.securityindustry.org/2026/12/16/security-industry-association-announces-the-2027-security-megatrends/" rel="noopener">Security Industry Association (SIA) 2027 Security Megatrends</a></strong> (released December 16, 2026) ranks <em>Governance Becomes Infrastructure</em> among the top 10 industry forces, reflecting heightened enterprise, cyber-insurance, and regulatory demands for verifiable hardware provenance.</li><li><strong>Cabling reuse cuts rip-and-replace CapEx by roughly 35%–45%:</strong> In our illustrative 2026 rip-and-replace models, replacing a 32-camera covered fleet while reusing existing Cat6/PoE cabling and an open ONVIF VMS costs approximately <strong>$44,800</strong> (mid-market tier), compared to <strong>$76,400</strong> when structured cabling, PoE switches, and NVR hardware must also be replaced.</li></ul>
+</section>
+      <div class="prose"><div class="callout" role="note"><span class="callout__label">Note</span><p><strong>Scope &amp; Legal Notice:</strong> This guide provides technical, architectural, and procurement decision support based on publicly verified U.S. federal regulations, Government Accountability Office (GAO) findings, Federal Communications Commission (FCC) orders, and manufacturer compliance documentation as of December 2026. It is not formal legal counsel. Organizations making binding federal representations under FAR 52.204-24, FAR 52.204-26, or 2 CFR 200.216 should confirm entity-specific applicability, waiver eligibility, and contract flow-down obligations with qualified government-contracts counsel.</p></div></div><div class="prose"></div>
+
+      <!-- BLOCK 3–5: Body sections, breakout tables, figures -->
+      <div class="article-body">
+      <h2 id="canonical-definitions-for-ndaa-section-889-procurement">Canonical Definitions for NDAA Section 889 Procurement</h2>
+<div class="prose"><p>Procurement teams frequently conflate NDAA Section 889, the Trade Agreements Act (TAA), and the FCC Covered List. Each statute enforces different legal boundaries, covered entities, and compliance proofs.</p>
+<ul><li><strong>NDAA Section 889 Part A — Section 889(a)(1)(A):</strong> The federal procurement ban under Pub. L. 115-232 (effective August 13, 2019), implemented via <a href="https://www.acquisition.gov/far/52.204-25" rel="noopener">FAR 52.204-25</a>, prohibiting executive agencies from procuring, obtaining, or extending/renewing contracts for any equipment, system, or service that uses covered telecommunications or video surveillance equipment as a substantial or essential component or critical technology.</li><li><strong>NDAA Section 889 Part B — Section 889(a)(1)(B):</strong> The federal contractor <em>use</em> ban under Pub. L. 115-232 (effective August 13, 2020), prohibiting executive agencies from entering into, extending, or renewing a contract with any entity that <em>uses</em> covered equipment, systems, or services as a substantial or essential component anywhere in its organization—regardless of whether that use is connected to federal contract performance.</li><li><strong>Covered Entities (The Five Named Companies):</strong> Under FAR 52.204-25(a) and 2 CFR 200.216(b), the five named entities (plus all subsidiaries and affiliates) are: <strong>(1) Huawei Technologies Company</strong> and <strong>(2) ZTE Corporation</strong> (telecommunications equipment broadly), and <strong>(3) Hytera Communications Corporation</strong>, <strong>(4) Hangzhou Hikvision Digital Technology Company</strong>, and <strong>(5) Dahua Technology Company</strong> (video surveillance and telecommunications equipment used for public safety, security of government facilities, physical security surveillance of critical infrastructure, and other national security purposes).</li><li><strong>2 CFR 200.216 (Uniform Guidance Grant Prohibition):</strong> The federal financial assistance rule (<a href="https://www.ecfr.gov/on/2026-11-04/title-2/subtitle-A/chapter-II/part-200/subpart-C/section-200.216" rel="noopener">2 CFR § 200.216</a>) prohibiting recipients and subrecipients of federal grants, cooperative agreements, or loans from obligating or expending federal award funds to procure, obtain, extend, or renew contracts for Section 889 covered equipment or services.</li><li><strong>FCC Covered List &amp; Secure Equipment Act:</strong> The national-security list maintained by the FCC Public Safety and Homeland Security Bureau under the Secure and Trusted Communications Networks Act of 2019 (47 U.S.C. §§ 1601–1609; <a href="https://www.fcc.gov/supplychain/coveredlist" rel="noopener">FCC Covered List</a>). Under the Secure Equipment Act of 2021 and the FCC's <a href="https://www.fcc.gov/document/fcc-bans-authorizations-devices-pose-national-security-threat" rel="noopener">November 25, 2022 Report and Order</a> (47 C.F.R. § 2.903), the FCC prohibits new equipment authorizations (FCC IDs) for Covered List devices—including Hikvision, Dahua, Hytera, Huawei, and ZTE—blocking new models from being legally imported or marketed in the United States.</li><li><strong>OEM / White-Label Rebrand:</strong> A camera, NVR, or encoder manufactured by a covered entity (most commonly Hikvision or Dahua) and sold under a third-party distributor's, integrator's, or security brand's logo and model number. Under Section 889, rebranding does <strong>not</strong> remove covered status.</li><li><strong>System-on-Chip (SoC) Compliance:</strong> Verification that the primary video-processing microprocessor inside a camera or NVR is not produced by a covered entity or its subsidiary—specifically <strong>HiSilicon</strong> (a wholly owned semiconductor subsidiary of Huawei Technologies Company). A non-Chinese brand camera built around a HiSilicon SoC is non-compliant because the SoC is a "substantial or essential component" necessary for proper function.</li><li><strong>Reasonable Inquiry:</strong> Defined in FAR 52.204-25(a) as <em>"an inquiry designed to uncover any information in the entity's possession about the identity of the producer or provider of covered telecommunications equipment or services used by the entity that excludes the need to include an internal or third-party audit."</em> While FAR does not mandate a third-party forensic audit for initial representation, knowingly overlooking OEM cameras or skipping inventory checks creates False Claims Act exposure.</li></ul>
+</div>
+<h2 id="who-must-comply-mapping-part-a-part-b-grants-and-private-sector-spillover">Who Must Comply? Mapping Part A, Part B, Grants, and Private-Sector Spillover</h2>
+<div class="prose"><p>The single most common mistake in physical security compliance is assuming Section 889 only applies to military bases and federal courthouses. In 2026, four distinct regulatory and commercial regimes enforce Section 889 standards across public and private camera fleets.</p>
+<h3 id="table-1-ndaa-section-889-part-a-vs-part-b-vs-2-cfr-200216-vs-fcc-covered-list-matrix">Table 1: NDAA Section 889 Part A vs. Part B vs. 2 CFR 200.216 vs. FCC Covered List Matrix</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Compliance Regime</th><th scope="col">Legal Authority &amp; Primary Citation</th><th scope="col">Effective Date</th><th scope="col">Who Is Bound?</th><th scope="col">What Is Prohibited?</th><th scope="col">Applies to Existing Legacy Fleets?</th><th scope="col">Key Enforcement Mechanism</th></tr></thead><tbody><tr><th scope="row"><strong>NDAA Section 889 Part A</strong></th><td>Pub. L. 115-232 § 889(a)(1)(A); <a href="https://www.acquisition.gov/far/52.204-25" rel="noopener">FAR 52.204-25</a></td><td>Aug 13, 2019</td><td>U.S. federal executive agencies and contractors supplying equipment/services <em>to</em> the government</td><td>Procuring, obtaining, or renewing contracts for covered equipment/services as a substantial or essential component</td><td>Yes, if included in a new federal deliverable, renewal, or contract extension</td><td>Contract rejection, termination for default, FAR 52.204-25(d) 1-business-day reporting</td></tr><tr><th scope="row"><strong>NDAA Section 889 Part B</strong></th><td>Pub. L. 115-232 § 889(a)(1)(B); <a href="https://www.acquisition.gov/far/52.204-24" rel="noopener">FAR 52.204-24</a> / <a href="https://www.acquisition.gov/far/52.204-26" rel="noopener">52.204-26</a></td><td>Aug 13, 2020</td><td>Any prime contractor (and practically, subcontractors via flow-down) entering into, extending, or renewing a federal contract</td><td><em>Using</em> covered equipment anywhere in the entity's own facilities/systems, even unrelated to federal work</td><td><strong>Yes</strong> — existing internal cameras must be removed or waived prior to contract award/renewal</td><td>Ineligibility for federal award/renewal, SAM.gov representation audit, False Claims Act liability</td></tr><tr><th scope="row"><strong>Federal Grants &amp; Loans (Uniform Guidance)</strong></th><td><a href="https://www.ecfr.gov/on/2026-11-04/title-2/subtitle-A/chapter-II/part-200/subpart-C/section-200.216" rel="noopener">2 CFR § 200.216</a> (OMB Uniform Guidance)</td><td>Aug 13, 2020 (updated through Nov 2026)</td><td>Recipients and subrecipients of federal grants/loans (K–12, higher ed, nonprofits/FEMA NSGP, transit, hospitals, municipalities)</td><td>Obligating or expending federal grant or loan funds to buy, renew, or contract for covered equipment or services</td><td>Does not force rip-and-replace of <em>unfunded</em> legacy cameras unless tied to grant-funded maintenance/expansion, though specific grant NOFOs may impose stricter terms</td><td>Disallowed costs, grant clawback, audit findings under Single Audit (2 CFR Part 200 Subpart F)</td></tr><tr><th scope="row"><strong>FCC Covered List / Secure Equipment Act</strong></th><td>47 U.S.C. §§ 1601–1609; 47 C.F.R. § 2.903; <a href="https://www.fcc.gov/document/fcc-bans-authorizations-devices-pose-national-security-threat" rel="noopener">FCC Order (Nov 25, 2022)</a></td><td>Covered List: Mar 12, 2021; Auth Ban: Nov 25, 2022 (expanded 2025–2026)</td><td>All U.S. manufacturers, importers, distributors, and downstream buyers (public and private)</td><td>New FCC equipment authorizations (FCC IDs) required to import, market, or sell new models in the U.S.</td><td>Does not automatically outlaw private operation of previously authorized legacy units, but halts new U.S. models and threatens long-term support/spares</td><td>FCC enforcement, customs seizure of unauthorized imports, inability to source compliant spares</td></tr></tbody></table></div></div>
+<div class="prose"><h3 id="four-nuances-buyers-routinely-misunderstand">Four Nuances Buyers Routinely Misunderstand</h3>
+<ol><li><strong>Part B reaches commercial subsidiaries and non-federal facilities:</strong> Under FAR 52.204-25(b)(2), Part B applies to the legal entity entering into the federal contract ("the offeror"), regardless of whether the camera is located in a classified lab or a commercial warehouse 1,000 miles away. While the FAR rule currently scopes Part B representation to the contracting legal entity (rather than all domestic/foreign parent or sister affiliates unless consolidated), prime contractors increasingly push blanket NDAA compliance warranties down to commercial subcontractors and facility landlords.</li><li><strong>Subcontractors are not directly bound by Part B by statute—but get hit by prime flow-down:</strong> FAR 52.204-25(e) requires prime contractors to flow down the clause to subcontracts for <strong>Part A</strong> (deliverables), not strictly for the subcontractor's unrelated internal Part B use. In practice, however, defense primes, federal systems integrators, and enterprise GC/MEP firms routinely insert unqualified Section 889 compliance clauses into master service agreements (MSAs) to eliminate supply-chain risk.</li><li><strong>NDAA Section 889 is NOT the same as TAA (Trade Agreements Act) compliance:</strong> This is a critical procurement distinction. A camera manufactured in <strong>Taiwan, South Korea, Vietnam, Sweden, Japan, Mexico, or the United States</strong> using a non-covered SoC can be <strong>NDAA Section 889 compliant</strong>. However, <strong>TAA compliance</strong> (FAR 52.225-5, required on GSA Multiple Award Schedule contracts and federal procurements above the TAA threshold) requires the final product to be manufactured or "substantially transformed" in the United States or a designated TAA country. <strong>China, India, Thailand, and Vietnam are NOT TAA-designated countries</strong>, even if a camera assembled there contains zero Huawei/Hikvision/Dahua components. Always verify whether your solicitation requires <em>NDAA only</em> or <em>NDAA + TAA</em> (and FIPS 140-2/140-3 encryption for federal/DoD networks).</li><li><strong>The 2025–2026 FCC Covered List expansion signals widening supply-chain scrutiny:</strong> As documented in Steptoe's <a href="https://www.steptoe.com/en/news-publications/6g-a-step-beyond-blog/fcc-equipment-authorization-and-covered-list-year-in-review.html" rel="noopener">December 22, 2026 FCC Equipment Authorization Year in Review</a> and the <a href="https://www.fcc.gov/supplychain/coveredlist" rel="noopener">FCC Covered List (updated December 23, 2026)</a>, the FCC pivoted across late 2025 and 2026 from listing only named companies to restricting entire categories of foreign-produced devices—including foreign-produced UAS/drones, consumer-grade routers, power inverters, and advanced robotic devices. For physical security teams, this means security drones, site-perimeter robotics, and edge cellular/Wi-Fi routers now require the same supply-chain vetting historically reserved for CCTV cameras.</li></ol>
+</div>
+<h2 id="the-covered-entities-hidden-oem-hisilicon-soc-trap">The Covered Entities &amp; Hidden OEM / HiSilicon SoC Trap</h2>
+<div class="prose"><p>If Section 889 compliance only required looking for "Hikvision" or "Dahua" printed on a camera housing, fleet audits would take an afternoon. In reality, three supply-chain layers conceal covered equipment inside commercial deployments.</p>
+<h3 id="1-the-five-named-entities-and-their-subsidiariesaffiliates">1. The Five Named Entities and Their Subsidiaries/Affiliates</h3>
+<p>Under FAR 52.204-25(a), the prohibition covers equipment produced by:</p>
+<ul><li><strong>Huawei Technologies Company</strong> — including its semiconductor subsidiary <strong>HiSilicon Technologies Co., Ltd.</strong></li><li><strong>ZTE Corporation</strong> — telecommunications, networking, and cellular modules.</li><li><strong>Hangzhou Hikvision Digital Technology Company</strong> — including consumer/SMB affiliates such as <strong>EZVIZ</strong> and legacy regional/OEM lines.</li><li><strong>Dahua Technology Company</strong> — including former/affiliated consumer and regional brands (note: buyers must verify historical ownership dates on legacy models such as older <strong>Lorex</strong> or <strong>Amcrest</strong> SKUs manufactured by Dahua even after corporate divestitures, because compliance follows the actual manufacturer of the physical hardware unit in service).</li><li><strong>Hytera Communications Corporation</strong> — two-way radios, body-worn cameras, and dispatch communications.</li></ul>
+<h3 id="2-the-white-label-oem-rebrand-trap">2. The White-Label / OEM Rebrand Trap</h3>
+<p>For over a decade prior to 2019, Hikvision and Dahua acted as Original Equipment Manufacturers (OEMs) for dozens of well-known Western security distributors, alarm manufacturers, and regional private-label camera brands. Thousands of cameras bearing non-Chinese distributor logos—installed across U.S. schools, hospitals, retail chains, and office parks between 2013 and 2021—were physically manufactured on Hikvision or Dahua assembly lines and run lightly skinned Hikvision/Dahua firmware.</p>
+<p><strong>Crucial procurement rule:</strong> A camera manufactured by Hikvision or Dahua in 2018 and sold under a U.S. distributor's brand name is <strong>still covered equipment under Section 889</strong>, even if that U.S. distributor subsequently switched to an NDAA-compliant Taiwanese or Korean OEM in 2022. Compliance must be verified at the <strong>exact model number + hardware revision / serial-number date code</strong> level—never at the brand level alone.</p>
+<h3 id="3-the-hisilicon-soc-trap-and-verified-non-covered-alternatives">3. The HiSilicon SoC Trap (And Verified Non-Covered Alternatives)</h3>
+<p>Even when a camera is assembled by a non-covered manufacturer in Taiwan, South Korea, Japan, Europe, or the United States, it fails Section 889 if its internal <strong>System-on-Chip (SoC)</strong>—the processor handling H.264/H.265 video encoding, image signal processing, and firmware execution—is manufactured by <strong>Huawei HiSilicon</strong>. Because the SoC is indispensable to camera operation, it squarely meets FAR 52.204-25's definition of a <em>"substantial or essential component."</em></p>
+<p>By contrast, verified NDAA-compliant camera manufacturers build their portfolios around non-covered SoC platforms, including:</p>
+<ul><li><strong>Axis Communications:</strong> Proprietary <strong>ARTPEC</strong> SoCs (e.g., ARTPEC-8, ARTPEC-9) designed in-house in Sweden, plus non-covered third-party silicon; <a href="https://www.axis.com/en-us/solutions/government/compliance" rel="noopener">Axis affirms</a> its entire current product portfolio does not employ any SoC or software-processing component from covered manufacturers.</li><li><strong>Hanwha Vision:</strong> Proprietary <strong>Wisenet</strong> SoCs (e.g., Wisenet 7, Wisenet 9) designed in South Korea, paired with Ambarella/non-covered silicon on select lines, backed by published <a href="https://www.hanwhavision.com/en/support/data-center/ndaa-compliant/" rel="noopener">NDAA compliance letters and product lists</a>.</li><li><strong>Ambarella (U.S.-headquartered):</strong> Widely used across enterprise and cloud-managed NDAA-compliant cameras (including lines from i-PRO, Avigilon, Verkada, Rhombus, and Bosch).</li><li><strong>Qualcomm (U.S.-headquartered) &amp; NXP / Texas Instruments:</strong> Common in edge-AI, multi-sensor, and cloud-managed cameras (such as Cisco Meraki MV and select enterprise models).</li><li><strong>Novatek (Taiwan) &amp; Fullhan / Non-Covered Asian SoCs:</strong> Frequently used in budget and mid-market NDAA-compliant lines (buyers should still obtain a written manufacturer Section 889 attestation confirming no covered-entity ownership, affiliation, or secondary telecom modules).</li></ul>
+<h3 id="4-scope-beyond-cameras-nvrs-encoders-vms-and-intercoms">4. Scope Beyond Cameras: NVRs, Encoders, VMS, and Intercoms</h3>
+<p>A common audit oversight is swapping covered IP cameras while leaving covered <strong>Network Video Recorders (NVRs)</strong>, <strong>analog-to-IP video encoders</strong>, <strong>video intercoms</strong>, or <strong>PoE network switches</strong> in the MDF/IDF closet:</p>
+<ul><li><strong>NVRs &amp; Encoders:</strong> Covered OEM NVRs and analog encoders process video streams as substantial/essential components and must be replaced or retired alongside cameras.</li><li><strong>VMS Software &amp; Standard Servers:</strong> Open-platform Video Management Systems (e.g., Milestone XProtect, Genetec Security Center, Avigilon Unity) running on standard non-covered x86 servers (Dell, HPE, Lenovo non-covered enterprise lines—verify BMC/NIC components if federal) are <strong>reusable</strong> during a camera rip-and-replace, provided you migrate or reallocate existing ONVIF camera licenses.</li><li><strong>Analog Coax Cameras:</strong> Legacy non-networked analog cameras connected to a <strong>covered DVR</strong> still create a Section 889 violation through the DVR; furthermore, covered-brand analog cameras themselves fall under "video surveillance equipment produced by" Hikvision or Dahua.</li></ul>
+</div>
+<aside class="lead lead--light lead--inline" aria-labelledby="inline-kit-title">
+        <h2 id="inline-kit-title" style="font-size:1.25rem">Get the RFP &amp; 5-Year TCO Buyer's Kit</h2>
+        <p>Contract clauses for exit, data export, and renewal caps, plus a TCO line-item worksheet you can fill with your own quotes.</p>
+        <form class="lead-form" name="buyers-kit-article-inline" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you — the Buyer's Kit link is on its way.">
+        <input type="hidden" name="form-name" value="buyers-kit-article-inline">
+        
+        <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="lead-form__row">
+          <div class="field">
+            <label for="kit-inline-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="kit-inline-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="kit-inline-role">Your role (optional)</label>
+            <select id="kit-inline-role" name="role">
+              <option value="">Select a role</option>
+              <option>Facilities / Operations</option>
+              <option>IT / InfoSec</option>
+              <option>Physical Security</option>
+              <option>Finance / Procurement</option>
+              <option>Integrator / Consultant</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Send me the kit</button>
+        </div>
+        <p class="form-note form-note--light">Free. No vendor sales calls. Unsubscribe anytime. See our <a href="/about/#privacy">privacy note</a>.</p>
+        <p class="form-status form-status--light" role="status" aria-live="polite"></p>
+      </form>
+      </aside>
+<h2 id="how-to-audit-an-existing-camera-nvr-fleet-4-layer-discovery-methodology">How to Audit an Existing Camera &amp; NVR Fleet (4-Layer Discovery Methodology)</h2>
+<div class="prose"><p>Under FAR 52.204-25(a), federal contractors must conduct a <strong>"reasonable inquiry"</strong> before submitting annual SAM.gov representations (FAR 52.204-26) or solicitation-specific representations (FAR 52.204-24). Relying on a spreadsheet from a 2017 integrator invoice will miss replacement cameras swapped in during maintenance tickets. Security and IT teams should execute a repeatable <strong>4-layer discovery audit</strong>.</p>
+<h3 id="table-2-4-layer-camera-nvr-fleet-audit-discovery-methods">Table 2: 4-Layer Camera &amp; NVR Fleet Audit Discovery Methods</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Audit Layer</th><th scope="col">Primary Tools &amp; Inputs</th><th scope="col">What It Uncovers</th><th scope="col">Key Limitations / False Negatives</th><th scope="col">Output Artifact for Audit File</th></tr></thead><tbody><tr><th scope="row"><strong>Layer 1: Asset Ledger, PO &amp; Physical Label Inspection</strong></th><td>Purchasing records, integrator as-builts, physical camera/NVR chassis labels, FCC ID stickers</td><td>Brand, exact model number, hardware version, serial number, country of origin, and FCC ID</td><td>Fails to identify OEM white-label rebrands from housing logos alone; misses unlogged maintenance swaps</td><td>Master Surveillance Asset Register (CSV/XLSX) with site, closet, switch port, model, and serial</td></tr><tr><th scope="row"><strong>Layer 2: Network Discovery, MAC OUI &amp; ONVIF Query</strong></th><td>Switch ARP/MAC tables, Nmap, IEEE OUI lookup, <strong>ONVIF Device Manager (ODM)</strong>, VMS device export</td><td>Actual network-connected cameras/NVRs, MAC OUI manufacturer prefix, ONVIF <code>GetDeviceInformation</code> firmware string, HTTP server headers</td><td>Some OEM cameras use the distributor's own IEEE MAC OUI rather than Hikvision/Dahua's OUI; air-gapped NVRs hide behind NVR PoE ports</td><td>Network Discovery Export cross-referenced against Layer 1 ledger (flags "shadow" devices)</td></tr><tr><th scope="row"><strong>Layer 3: FCC ID, Firmware &amp; SoC Provenance Check</strong></th><td><a href="https://www.fcc.gov/oet/ea/fccid" rel="noopener">FCC Equipment Authorization Search</a> (grantee code), manufacturer datasheets, firmware release notes, IPVM/SIA industry lists</td><td>Reveals true OEM grantee behind a white-label brand (e.g., FCC grantee code <code>2ADTD</code> = Hikvision, <code>SVN</code> = Dahua) and identifies HiSilicon SoCs in legacy models</td><td>Some older PoE cameras do not carry wireless radios and therefore lack an FCC ID (relying on SDoC instead); requires Layer 4 confirmation</td><td>Risk-Scored Fleet Inventory: <strong>Green (Verified Compliant)</strong>, <strong>Yellow (Unverified/Pending Letter)</strong>, <strong>Red (Confirmed Covered)</strong></td></tr><tr><th scope="row"><strong>Layer 4: Written Manufacturer Attestation</strong></th><td>Official manufacturer NDAA Section 889 compliance letter, SKU-level compliance table, or vendor compliance portal</td><td>Legal-grade written confirmation that a specific SKU + hardware revision contains zero covered-entity manufacturing or SoC components</td><td>Generic marketing brochures ("NDAA Ready") are insufficient; must cite Pub. L. 115-232 Section 889 and exact model numbers</td><td>Signed PDF Attestation Folder indexed by SKU and dated within the current fiscal year</td></tr></tbody></table></div></div>
+<div class="prose"><h3 id="practical-network-audit-tips-for-it-security-teams">Practical Network Audit Tips for IT &amp; Security Teams</h3>
+<ol><li><strong>Do not skip NVR-isolated PoE subnets:</strong> Many legacy Hikvision/Dahua installations plug cameras directly into PoE ports on the back of an NVR (e.g., an internal <code>192.168.254.x</code> subnet). A corporate LAN scan will see only the NVR's uplink IP and miss 16–64 cameras behind it. Export the camera list directly from the NVR/VMS web interface.</li><li><strong>Check ONVIF firmware signatures:</strong> Querying ONVIF <code>GetDeviceInformation</code> or inspecting the web-UI JavaScript/CGI paths often exposes covered OEM lineage (such as Hikvision ISAPI paths or Dahua RPC2 endpoints) even when the brand name and MAC OUI belong to a U.S. distributor.</li><li><strong>Know the FAR 52.204-25(d) reporting clock <em>before</em> you scan:</strong> If your organization holds active federal contracts with FAR 52.204-25 incorporated, coordinate your audit with Legal and Contracts <em>before</em> launching discovery. Under FAR 52.204-25(d)(2)(i), once covered equipment is identified during contract performance, the contractor has <strong>1 business day</strong> to report the contract/order numbers, supplier name, brand, model number, item description, and initial mitigation actions to the Contracting Officer (or DIBNet for DoD), and <strong>10 business days</strong> to submit a comprehensive mitigation and prevention plan. Having a pre-approved disconnect and temporary-coverage protocol ready turns a panic event into a controlled compliance remediation.</li></ol>
+</div>
+<h2 id="ndaa-compliant-replacement-tiers-verified-2026-vendor-ecosystem">NDAA-Compliant Replacement Tiers &amp; Verified 2026 Vendor Ecosystem</h2>
+<div class="prose"><p>Once your audit isolates <strong>Red</strong> (confirmed covered) and <strong>Yellow</strong> (unverifiable legacy) devices, selecting replacement hardware requires balancing four variables: <strong>NDAA Section 889 vs. TAA/FIPS requirements</strong>, <strong>open ONVIF portability vs. cloud-managed VSaaS</strong>, <strong>analytics needs</strong>, and <strong>5-year Total Cost of Ownership (TCO)</strong>.</p>
+<div class="callout" role="note"><span class="callout__label">Note</span><p><strong>Verification Standard:</strong> Every vendor compliance note below reflects official manufacturer documentation verified on December 28, 2026. Because manufacturers release new SKUs and phase out legacy hardware revisions continuously, buyers must still require a <strong>SKU-specific written NDAA Section 889 attestation</strong> as a mandatory Division 28 submittal condition.</p></div>
+<h3 id="table-3-ndaa-compliant-video-surveillance-replacement-tiers-verified-2026-vendor-ecosystem">Table 3: NDAA-Compliant Video Surveillance Replacement Tiers &amp; Verified 2026 Vendor Ecosystem</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Buyer Tier</th><th scope="col">Representative Verified Vendors</th><th scope="col">Verified NDAA / TAA Posture (as of Dec 2026)</th><th scope="col">Typical SoC / Architecture</th><th scope="col">Indicative Commercial Camera Street Price Range (USD)*</th><th scope="col">Best-Fit Use Cases</th></tr></thead><tbody><tr><th scope="row"><strong>Tier 1: Zero-License / Budget SMB</strong></th><td><strong>Ubiquiti UniFi Protect</strong> (verify per-SKU spec sheet)</td><td><a href="https://help.ui.com/hc/en-us/articles/31115058556439-National-Defense-Authorization-Act-NDAA-Compliance" rel="noopener">Ubiquiti Help Center</a> states <em>"Most UniFi products comply with NDAA standards"</em> and directs buyers to verify each SKU's technical specifications or email <code>compliance@ui.com</code>.</td><td>Non-covered SoCs on compliant G5/G6/AI lines; closed UniFi Protect NVR ecosystem (ONVIF third-party camera support added, though Protect cameras are optimized for UniFi NVRs)</td><td><strong>$129 – $499</strong> per camera; <strong>$0</strong> recurring VMS license</td><td>Small commercial offices, private SMBs, budget-constrained grant sites without TAA/FIPS mandates</td></tr><tr><th scope="row"><strong>Tier 2: Mid-Market Open-Platform (ONVIF)</strong></th><td><strong>Hanwha Vision</strong> (Q/X/P Series), <strong>i-PRO</strong> (S/X/U Series)</td><td><strong>Hanwha Vision</strong> publishes formal <a href="https://www.hanwhavision.com/en/support/data-center/ndaa-compliant/" rel="noopener">NDAA compliance letters &amp; product lists</a> plus TAA-compliant SKUs. <strong>i-PRO</strong> <a href="https://i-pro.com/en/trust/compliance" rel="noopener">officially affirms</a> its products are NDAA Section 889 compliant with zero banned SoCs/components and offers TAA models.</td><td>Proprietary Wisenet SoCs (Hanwha) &amp; Ambarella / non-covered silicon (i-PRO); open <strong>ONVIF Profile S/T/M</strong> compatible with Milestone, Genetec, etc.</td><td><strong>$350 – $950</strong> per camera (+ VMS license if new)</td><td>K–12 school districts, municipalities, hospitals, multi-site commercial enterprises reusing an open VMS</td></tr><tr><th scope="row"><strong>Tier 3: Enterprise &amp; Federal High-Security (ONVIF)</strong></th><td><strong>Axis Communications</strong>, <strong>Avigilon (Motorola Solutions)</strong>, <strong>Bosch Security</strong> (verify SKU attestation)</td><td><strong>Axis</strong> <a href="https://www.axis.com/en-us/solutions/government/compliance" rel="noopener">affirms its entire product portfolio</a> is NDAA Section 889 compliant with zero covered SoCs. <strong>Avigilon</strong> <a href="https://www.avigilon.com/compliance-and-certifications" rel="noopener">affirms Avigilon cameras</a> are compliant with NDAA FY2019 Sec. 889 and offers FIPS 140-2/SAFETY Act options. <strong>Bosch</strong> offers NDAA/TAA-compliant lines—<em>confirm current SKU-level letter directly with Bosch/integrator</em>.</td><td>Axis ARTPEC-8/9 (in-house Swedish silicon); Ambarella/non-covered enterprise SoCs; open ONVIF + hardened secure boot/TPM</td><td><strong>$700 – $1,800+</strong> per camera (specialty thermal/PTZ/multisensor higher)</td><td>Defense contractors (Part B), federal agencies (Part A + TAA + FIPS), critical infrastructure, airports, enterprise campuses</td></tr><tr><th scope="row"><strong>Tier 4: Cloud-Managed VSaaS (Proprietary Hardware)</strong></th><td><strong>Verkada</strong>, <strong>Rhombus</strong>, <strong>Cisco Meraki MV</strong> (verify SKU attestation)</td><td><strong>Verkada</strong> publishes a live <a href="https://www.verkada.com/compliance/" rel="noopener">Hardware Compliance by SKU table</a> flagging FY2019 NDAA compliance and <code>-F</code> SKUs for <strong>TAA + FIPS 140-3</strong>. <strong>Rhombus</strong> publishes <a href="https://www.rhombus.com/blog/ndaa-compliant-security-cameras/" rel="noopener">NDAA compliance guidance</a>—<em>request SKU-level attestation</em>. <strong>Cisco Meraki MV</strong>—<em>request official Cisco Section 889 letter per SKU</em>.</td><td>Ambarella / Qualcomm / non-covered SoCs; onboard SSD + mandatory recurring cloud license (non-portable hardware)</td><td><strong>$599 – $1,499+</strong> camera MSRP + <strong>$199 – $299/cam/yr</strong> cloud license</td><td>Lean-IT multi-site enterprises and contractors prioritizing rapid NVR-free rip-and-replace (evaluate 5-year TCO and exit lock-in carefully)</td></tr></tbody></table></div></div>
+<div class="prose"><div class="callout" role="note"><span class="callout__label">Note</span><p></p></div>
+</div>
+<h2 id="rip-and-replace-budgeting-phased-migration-playbook">Rip-and-Replace Budgeting &amp; Phased Migration Playbook</h2>
+<div class="prose"><p>Budgeting a Section 889 remediation solely by multiplying "number of cameras × camera MSRP" causes 40%–60% budget overruns. True remediation cost depends on <strong>five cost drivers</strong>: (1) whether existing Cat6/PoE cabling and mounts can be reused, (2) whether the existing VMS/NVR is compliant and open-platform, (3) installation labor and lift/after-hours requirements, (4) VMS camera licensing or cloud subscriptions, and (5) compliant decommissioning and disposal.</p>
+<h3 id="illustrative-modeled-scenarios-32-camera-single-site-vs-100-camera-multi-site-remediation">Illustrative Modeled Scenarios: 32-Camera Single-Site vs. 100-Camera Multi-Site Remediation</h3>
+<p>The table below presents <strong>Illustrative Modeled Scenarios</strong> to help CFOs, security directors, and grant writers construct realistic capital requests.</p>
+<p><strong>Explicit Modeling Assumptions:</strong></p>
+<ul><li><strong>Camera hardware (Mid-Market Open ONVIF tier, e.g., Hanwha/i-PRO/Axis mid-tier):</strong> <strong>$650/camera</strong> blended average (mix of indoor 4MP/5MP domes and outdoor IK10/IP67 varifocal bullets/domes), plus <strong>$65/camera</strong> for adapter plates/mounts where bolt patterns differ.</li><li><strong>Scenario A (Reuse Infrastructure):</strong> Existing Cat6 cabling, PoE+ switches, and an open-platform ONVIF VMS server remain in place; cameras are swapped one-for-one at <strong>1.75 hours/camera</strong> blended technician labor (<strong>$135/hr</strong> = <strong>$236/cam</strong>), with <strong>$150/cam</strong> allocated only if existing VMS device licenses are non-transferable or require SMA true-up (modeled here as <strong>$0</strong> new VMS license when transferring existing open VMS licenses, plus <strong>$45/cam</strong> commissioning/aiming/QA).</li><li><strong>Scenario B (Full Infrastructure Overhaul):</strong> Covered NVR/DVR must be replaced with a compliant enterprise NVR/VMS server + perpetual ONVIF licenses (<strong>$220/cam</strong> VMS license + <strong>$6,500</strong> server/RAID for 32 cams or <strong>$22,000</strong> across 4 sites for 100 cams), 50% of runs require new Cat6 cabling (<strong>$450/drop</strong>), PoE+ switches are upgraded, and labor rises to <strong>3.0 hours/camera</strong> (<strong>$405/cam</strong>) including lift rental and switch/VMS cutover.</li><li><strong>Scenario C (Cloud-Managed VSaaS Swap):</strong> Reuses existing Cat6/PoE+ cabling, eliminates NVR hardware, uses <strong>$999/cam</strong> blended hardware + <strong>$1,099/cam</strong> upfront 5-year cloud license (aligned to 2026 public MSRP structures before negotiated enterprise discounts), and <strong>1.5 hours/camera</strong> swap labor (<strong>$203/cam</strong>).</li><li><strong>Decommissioning &amp; Documentation:</strong> <strong>$35/camera</strong> for asset tagging, MAC/serial logging, NIST SP 800-88 / physical media sanitization (SD cards/NVR drives), e-waste recycling certificate, and Contracting Officer compliance binder assembly.</li></ul>
+<h3 id="table-4-illustrative-modeled-rip-and-replace-budget-comparison-2026-usd">Table 4: Illustrative Modeled Rip-and-Replace Budget Comparison (2026 USD)</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Cost Component</th><th scope="col" class="num">32-Cam Site: Scenario A (Reuse Cabling &amp; Open VMS)</th><th scope="col" class="num">32-Cam Site: Scenario B (Full NVR, VMS &amp; 50% Recable)</th><th scope="col" class="num">32-Cam Site: Scenario C (Cloud VSaaS + 5-Yr License)*</th><th scope="col" class="num">100-Cam Multi-Site: Scenario A (Reuse Cabling &amp; Open VMS)</th><th scope="col" class="num">100-Cam Multi-Site: Scenario B (Full NVR, VMS &amp; 50% Recable)</th><th scope="col" class="num">100-Cam Multi-Site: Scenario C (Cloud VSaaS + 5-Yr License)*</th></tr></thead><tbody><tr><th scope="row"><strong>Compliant Camera Hardware</strong></th><td class="num">$20,800</td><td class="num">$20,800</td><td class="num">$31,968</td><td class="num">$65,000</td><td class="num">$65,000</td><td class="num">$99,900</td></tr><tr><th scope="row"><strong>Mounts, Backboxes &amp; Adapter Plates</strong></th><td class="num">$2,080</td><td class="num">$2,080</td><td class="num">$2,080</td><td class="num">$6,500</td><td class="num">$6,500</td><td class="num">$6,500</td></tr><tr><th scope="row"><strong>NVR / VMS Server &amp; Storage Replacement</strong></th><td class="num">$0</td><td class="num">$6,500</td><td class="num">$0</td><td class="num">$0</td><td class="num">$22,000</td><td class="num">$0</td></tr><tr><th scope="row"><strong>VMS Licenses / 5-Yr Cloud Subscriptions</strong></th><td class="num">$0 (reused)</td><td class="num">$7,040</td><td class="num">$35,168</td><td class="num">$0 (reused)</td><td class="num">$22,000</td><td class="num">$109,900</td></tr><tr><th scope="row"><strong>Structured Cabling &amp; PoE+ Switch Upgrades</strong></th><td class="num">$0</td><td class="num">$9,600</td><td class="num">$0</td><td class="num">$0</td><td class="num">$30,500</td><td class="num">$0</td></tr><tr><th scope="row"><strong>Installation, Aiming &amp; Commissioning Labor</strong></th><td class="num">$9,000</td><td class="num">$14,400</td><td class="num">$7,920</td><td class="num">$28,125</td><td class="num">$45,000</td><td class="num">$24,750</td></tr><tr><th scope="row"><strong>Lift Rental, Permits &amp; Project Management</strong></th><td class="num">$1,800</td><td class="num">$4,860</td><td class="num">$1,800</td><td class="num">$5,500</td><td class="num">$14,500</td><td class="num">$5,500</td></tr><tr><th scope="row"><strong>Decommissioning, Drive Destruction &amp; Audit Binder</strong></th><td class="num">$1,120</td><td class="num">$1,120</td><td class="num">$1,120</td><td class="num">$3,500</td><td class="num">$3,500</td><td class="num">$3,500</td></tr><tr><th scope="row"><strong>Contingency (10% Hardware/Labor Risk Buffer)</strong></th><td class="num">$3,480</td><td class="num">$6,640</td><td class="num">$8,006</td><td class="num">$10,863</td><td class="num">$20,900</td><td class="num">$25,005</td></tr><tr><th scope="row"><strong>Total Illustrative Year-1 / Remediation Outlay</strong></th><td class="num"><strong>$38,280</strong></td><td class="num"><strong>$73,040</strong></td><td class="num"><strong>$88,062</strong></td><td class="num"><strong>$119,488</strong></td><td class="num"><strong>$229,900</strong></td><td class="num"><strong>$275,055</strong></td></tr><tr><th scope="row"><strong>Effective Cost per Replaced Camera</strong></th><td class="num"><strong>$1,196 / cam</strong></td><td class="num"><strong>$2,283 / cam</strong></td><td class="num"><strong>$2,752 / cam</strong></td><td class="num"><strong>$1,195 / cam</strong></td><td class="num"><strong>$2,299 / cam</strong></td><td class="num"><strong>$2,751 / cam</strong></td></tr></tbody></table></div></div>
+<div class="prose"><div class="callout" role="note"><span class="callout__label">Note</span><p></p></div>
+<h3 id="phased-compliance-playbook-when-you-cannot-swap-everything-in-30-days">Phased Compliance Playbook (When You Cannot Swap Everything in 30 Days)</h3>
+<p>If a federal contract renewal or grant deadline is approaching and capital is constrained, execute remediation in four disciplined phases:</p>
+<ol><li><strong>Phase 0 — Immediate Legal &amp; Network Triage (Days 1–7):</strong> If you hold an active federal contract subject to Part B, consult contracts counsel immediately. Physically power down and disconnect confirmed covered cameras/NVRs from PoE switches if required to truthfully execute an upcoming SAM.gov representation or FAR 52.204-24 certification. <em>Warning: Merely placing a covered camera on an air-gapped VLAN does <strong>not</strong> cure a Section 889 Part B "use" violation.</em></li><li><strong>Phase 1 — High-Risk Perimeter, Entry &amp; NVR Core Cutover (Days 8–30):</strong> Replace covered NVRs/encoders first with an open-platform ONVIF VMS or compliant NVR, and swap mission-critical exterior/lobby/loading-dock cameras reusing existing Cat6 drops.</li><li><strong>Phase 2 — Secondary Interior &amp; Multi-Site Rollout (Days 31–75):</strong> Complete remaining interior corridors, parking structures, and satellite offices. Prioritize funding via eligible federal/state security grants (e.g., FEMA NSGP for nonprofits, state school safety grants) where compliant rip-and-replace is an allowable capital expense.</li><li><strong>Phase 3 — Decommissioning, Sanitization &amp; Audit Closure (Days 76–90):</strong> Wipe or physically destroy NVR hard drives and edge microSD cards (per NIST SP 800-88), obtain a serialized e-waste disposal certificate proving covered units were permanently removed from service (do not store removed Hikvision/Dahua cameras in an IT spare-parts closet where a technician might reinstall one), and archive the complete compliance binder.</li></ol>
+</div>
+<h2 id="ongoing-procurement-governance-contracting-officer-documentation-package">Ongoing Procurement Governance &amp; Contracting Officer Documentation Package</h2>
+<div class="prose"><p>Passing a one-time rip-and-replace audit does not prevent non-compliance from creeping back in six months later when a regional facility manager buys a $79 camera online or an electrical subcontractor substitutes a cheaper NVR on a tenant build-out. Lock compliance into your procurement workflow using the checklist below.</p>
+<h3 id="12-point-ndaa-section-889-audit-division-28-rfp-verification-checklist">12-Point NDAA Section 889 Audit &amp; Division 28 RFP Verification Checklist</h3>
+<ol><li><strong>Mandate SKU-Level Written Attestation in Division 28 Specs:</strong> Insert an explicit submittal gate requiring the manufacturer's signed NDAA FY2019 Section 889 compliance letter listing exact model numbers and hardware revisions before any equipment is approved for shipment. Reject vague "NDAA Ready" marketing claims.</li><li><strong>Distinguish NDAA vs. TAA vs. FIPS Explicitly:</strong> State in the RFP whether the project requires <em>NDAA Section 889 only</em>, <em>NDAA + TAA</em> (FAR 52.225-5 country-of-origin compliance), or <em>NDAA + TAA + FIPS 140-2/140-3</em> validated cryptography.</li><li><strong>Require SoC Disclosure on Unfamiliar Brands:</strong> For Tier 1/budget brands, require written confirmation that no Huawei HiSilicon SoC or covered-entity cellular/Wi-Fi module is present on the mainboard.</li><li><strong>Ban Unauthorized Maintenance Swaps:</strong> Update integrator Service Level Agreements (SLAs) to prohibit "like-for-like" warranty or RMA replacements with non-attested SKUs.</li><li><strong>Audit NVR-Isolated PoE Subnets Annually:</strong> Require IT/security to export device tables directly from every NVR and VMS once per year—never rely solely on corporate LAN scans.</li><li><strong>Verify FCC ID Grantee Codes on New RF/Wireless Devices:</strong> Check wireless cameras, cellular security trailers, drones, and edge routers against the <a href="https://www.fcc.gov/supplychain/coveredlist" rel="noopener">FCC Covered List</a> before purchase.</li><li><strong>Align SAM.gov &amp; Proposal Representations:</strong> Ensure Physical Security, IT, and Contracts/Legal jointly sign off before submitting annual <a href="https://www.acquisition.gov/far/52.204-26" rel="noopener">FAR 52.204-26</a> representations in SAM.gov or bid-specific <a href="https://www.acquisition.gov/far/52.204-24" rel="noopener">FAR 52.204-24</a> forms.</li><li><strong>Flow Down Compliance to Integrators and Landlords:</strong> Include Section 889 representations in physical security integrator MSAs and verify shared-building camera systems in leased spaces (discuss leased-facility Part B boundaries with legal counsel).</li><li><strong>Pre-Stage a FAR 52.204-25(d) Incident Playbook:</strong> Assign named owners in Legal, Contracts, and Security Operations so any unexpected covered-device discovery can be isolated and reported within the mandatory <strong>1-business-day</strong> window.</li><li><strong>Standardize on Open ONVIF + Compliant VMS:</strong> Prefer ONVIF Profile T/M cameras over closed-ecosystem recorders so future regulatory shifts never force another NVR/VMS rip-and-replace.</li><li><strong>Enforce Physical Disposal &amp; Chain of Custody:</strong> Destroy or sanitize storage media (NIST SP 800-88) and obtain serialized e-waste recycling certificates for all decommissioned covered gear.</li><li><strong>Maintain a Single Audit-Ready Compliance Binder:</strong> Keep five artifacts in one dated repository: (a) Master Fleet Asset Register, (b) Network/ONVIF Discovery Exports, (c) Signed Manufacturer SKU Attestations, (d) Serialized Decommissioning/Disposal Certificates for replaced units, and (e) Annual "Reasonable Inquiry" Sign-Off Memo.</li></ol>
+</div>
+      </div>
+
+      <section class="charts-section" id="visual-chart-specifications-ready-for-production"><h2>Visual &amp; Chart Specifications (Ready for Production)</h2>
+<p>To maximize reader clarity and AI search-engine citation value, publish the following decision flowchart and three quantitative charts alongside this guide.</p>
+<h3 id="visual-1-ndaa-section-889-applicability-audit-decision-flowchart-mermaid">Visual 1: NDAA Section 889 Applicability &amp; Audit Decision Flowchart (Mermaid)</h3>
+<figure class="figure diagram-figure"><div class="diagram" role="group" aria-label="Architecture diagram"><p class="dg-edges-title">Connections</p><ol class="dg-edges"><li><span class="dg-node">Start: Organization Operates Video Surveillance</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Do you sell to or hold/renew · a U.S. Federal Contract?</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Do you sell to or hold/renew · a U.S. Federal Contract?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">NDAA Section 889 Part A &amp; Part B Apply · FAR 52.204-24 / 52.204-25 / 52.204-26</span> <span class="dg-edge-label">Yes</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Do you sell to or hold/renew · a U.S. Federal Contract?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Do you spend Federal Grant · or Loan Funds on Security?</span> <span class="dg-edge-label">No</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Do you spend Federal Grant · or Loan Funds on Security?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">2 CFR 200.216 Applies · No Grant Funds for Covered Gear</span> <span class="dg-edge-label">Yes</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Do you spend Federal Grant · or Loan Funds on Security?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Enterprise Customer / Cyber Insurance · or Future Federal Bid Planned?</span> <span class="dg-edge-label">No</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Enterprise Customer / Cyber Insurance · or Future Federal Bid Planned?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Commercial Supply-Chain Risk: · Adopt NDAA-Compliant Standard Now</span> <span class="dg-edge-label">Yes</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Enterprise Customer / Cyber Insurance · or Future Federal Bid Planned?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">FCC Covered List Still Bars New · Covered Models; Plan Attrition Swap</span> <span class="dg-edge-label">No</span></li><li><span class="dg-node">NDAA Section 889 Part A &amp; Part B Apply · FAR 52.204-24 / 52.204-25 / 52.204-26</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Run 4-Layer Fleet Audit: · Asset Ledger + MAC/ONVIF + FCC ID/SoC + Vendor Letters</span></li><li><span class="dg-node">2 CFR 200.216 Applies · No Grant Funds for Covered Gear</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Run 4-Layer Fleet Audit: · Asset Ledger + MAC/ONVIF + FCC ID/SoC + Vendor Letters</span></li><li><span class="dg-node">Commercial Supply-Chain Risk: · Adopt NDAA-Compliant Standard Now</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Run 4-Layer Fleet Audit: · Asset Ledger + MAC/ONVIF + FCC ID/SoC + Vendor Letters</span></li><li><span class="dg-node">Run 4-Layer Fleet Audit: · Asset Ledger + MAC/ONVIF + FCC ID/SoC + Vendor Letters</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Any Covered Brand, OEM Rebrand, · or HiSilicon SoC Found?</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Any Covered Brand, OEM Rebrand, · or HiSilicon SoC Found?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Archive Signed SKU Attestations &amp; · Annual SAM.gov Representation File</span> <span class="dg-edge-label">No</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Any Covered Brand, OEM Rebrand, · or HiSilicon SoC Found?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Active Federal Contract · with FAR 52.204-25?</span> <span class="dg-edge-label">Yes</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Active Federal Contract · with FAR 52.204-25?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Notify Legal &amp; Report Within · 1 Business Day + 10-Day Mitigation Plan</span> <span class="dg-edge-label">Yes</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>Active Federal Contract · with FAR 52.204-25?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Execute Phased Rip-and-Replace · Reuse Cat6/Open VMS Where Possible</span> <span class="dg-edge-label">No</span></li><li><span class="dg-node">Notify Legal &amp; Report Within · 1 Business Day + 10-Day Mitigation Plan</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Execute Phased Rip-and-Replace · Reuse Cat6/Open VMS Where Possible</span></li><li><span class="dg-node">Execute Phased Rip-and-Replace · Reuse Cat6/Open VMS Where Possible</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Sanitize Drives, Obtain Disposal Cert &amp; · Lock Division 28 RFP Submittal Gate</span></li></ol></div><details class="dg-source"><summary>Diagram source (Mermaid)</summary><pre><code>    A[Start: Organization Operates Video Surveillance] --&gt; B{Do you sell to or hold/renew&lt;br/&gt;a U.S. Federal Contract?}
+    B -- Yes --&gt; C[NDAA Section 889 Part A &amp; Part B Apply&lt;br/&gt;FAR 52.204-24 / 52.204-25 / 52.204-26]
+    B -- No --&gt; D{Do you spend Federal Grant&lt;br/&gt;or Loan Funds on Security?}
+    D -- Yes --&gt; E[2 CFR 200.216 Applies&lt;br/&gt;No Grant Funds for Covered Gear]
+    D -- No --&gt; F{Enterprise Customer / Cyber Insurance&lt;br/&gt;or Future Federal Bid Planned?}
+    F -- Yes --&gt; G[Commercial Supply-Chain Risk:&lt;br/&gt;Adopt NDAA-Compliant Standard Now]
+    F -- No --&gt; H[FCC Covered List Still Bars New&lt;br/&gt;Covered Models; Plan Attrition Swap]
+    C --&gt; I[Run 4-Layer Fleet Audit:&lt;br/&gt;Asset Ledger + MAC/ONVIF + FCC ID/SoC + Vendor Letters]
+    E --&gt; I
+    G --&gt; I
+    I --&gt; J{Any Covered Brand, OEM Rebrand,&lt;br/&gt;or HiSilicon SoC Found?}
+    J -- No --&gt; K[Archive Signed SKU Attestations &amp;&lt;br/&gt;Annual SAM.gov Representation File]
+    J -- Yes --&gt; L{Active Federal Contract&lt;br/&gt;with FAR 52.204-25?}
+    L -- Yes --&gt; M[Notify Legal &amp; Report Within&lt;br/&gt;1 Business Day + 10-Day Mitigation Plan]
+    L -- No --&gt; N[Execute Phased Rip-and-Replace&lt;br/&gt;Reuse Cat6/Open VMS Where Possible]
+    M --&gt; N
+    N --&gt; O[Sanitize Drives, Obtain Disposal Cert &amp;&lt;br/&gt;Lock Division 28 RFP Submittal Gate]</code></pre></details></figure>
+<h3 id="chart-concept-1-illustrative-per-camera-rip-and-replace-cost-breakdown-by-migration-scenario-stacked-bar-chart">Chart Concept 1: Illustrative Per-Camera Rip-and-Replace Cost Breakdown by Migration Scenario (Stacked Bar Chart)</h3>
+<ul><li><strong>Chart Type:</strong> Horizontal or vertical stacked bar chart</li><li><strong>X-Axis:</strong> Migration Scenario (32-Camera Site: Scenario A Reuse Infrastructure, Scenario B Full Overhaul, Scenario C Cloud VSaaS w/ 5-Yr License)</li><li><strong>Y-Axis:</strong> Effective Cost per Replaced Camera (USD, $0 to $3,000)</li><li><strong>Series / Underlying Dataset:</strong></li></ul>
+<ul><li><strong>Attribution:</strong> <em>Physical Security Knowledge Base Illustrative 2026 Remediation Model (based on mid-market ONVIF hardware, $135/hr commercial integrator labor, and 2026 public cloud MSRP benchmarks).</em></li><li><strong>Alt-Text:</strong> <em>Stacked bar chart comparing illustrative 2026 NDAA Section 889 rip-and-replace costs per camera across three migration scenarios: $1,196/camera when reusing Cat6 cabling and an open ONVIF VMS, $2,283/camera for a full NVR, VMS, and 50% recabling overhaul, and $2,752/camera for a cloud-managed VSaaS swap including 5-year upfront licensing.</em></li></ul>
+<figure class="figure breakout" id="fig-05-1"><div class="chart-embed"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="835.2pt" height="468pt" viewBox="0 0 835.2 468" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-29T07:36:33.377297</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 468 
+L 835.2 468 
+L 835.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 70.992 386.1 
+L 409.248 386.1 
+L 409.248 84.24 
+L 70.992 84.24 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-weight: 700; font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(110.580224 403.759907)">Scenario A</text>
+      <text style="font-weight: 700; font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(105.683849 418.520285)">Reuse Cat6 &amp;</text>
+      <text style="font-weight: 700; font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(111.460911 432.809725)">Open VMS</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-weight: 700; font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(219.55825 403.759907)">Scenario B</text>
+      <text style="font-weight: 700; font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(210.1835 418.07616)">Full NVR/VMS &amp;</text>
+      <text style="font-weight: 700; font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(215.361063 433.716538)">50% Recable</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-weight: 700; font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(328.778964 403.759907)">Scenario C</text>
+      <text style="font-weight: 700; font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(325.017651 418.679098)">Cloud VSaaS</text>
+      <text style="font-weight: 700; font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(317.527339 433.139725)">(w/ 5-Yr License)</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 70.992 386.1 
+L 409.248 386.1 
+" clip-path="url(#p672bd1b24c)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="ma2c6f6fa65" d="M 0 0 
+L -3.5 0 
+" style="stroke: #1e293b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#ma2c6f6fa65" x="70.992" y="386.1" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="63.992" y="390.452" transform="rotate(-0 63.992 390.452)">$0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 70.992 335.79 
+L 409.248 335.79 
+" clip-path="url(#p672bd1b24c)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#ma2c6f6fa65" x="70.992" y="335.79" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="63.992" y="340.142" transform="rotate(-0 63.992 340.142)">$500</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 70.992 285.48 
+L 409.248 285.48 
+" clip-path="url(#p672bd1b24c)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#ma2c6f6fa65" x="70.992" y="285.48" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="63.992" y="289.832" transform="rotate(-0 63.992 289.832)">$1,000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 70.992 235.17 
+L 409.248 235.17 
+" clip-path="url(#p672bd1b24c)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#ma2c6f6fa65" x="70.992" y="235.17" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="63.992" y="239.522" transform="rotate(-0 63.992 239.522)">$1,500</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 70.992 184.86 
+L 409.248 184.86 
+" clip-path="url(#p672bd1b24c)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#ma2c6f6fa65" x="70.992" y="184.86" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="63.992" y="189.212" transform="rotate(-0 63.992 189.212)">$2,000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 70.992 134.55 
+L 409.248 134.55 
+" clip-path="url(#p672bd1b24c)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#ma2c6f6fa65" x="70.992" y="134.55" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="63.992" y="138.902" transform="rotate(-0 63.992 138.902)">$2,500</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <path d="M 70.992 84.24 
+L 409.248 84.24 
+" clip-path="url(#p672bd1b24c)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#ma2c6f6fa65" x="70.992" y="84.24" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="63.992" y="88.592" transform="rotate(-0 63.992 88.592)">$3,000</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="28.063172" y="235.17" transform="rotate(-90 28.063172 235.17)">Effective Cost per Replaced Camera (USD)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 70.992 386.1 
+L 70.992 84.24 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 70.992 386.1 
+L 409.248 386.1 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 99.907432 386.1 
+L 162.10289 386.1 
+L 162.10289 314.1567 
+L 99.907432 314.1567 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #1e3a5f; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 209.022271 386.1 
+L 271.217729 386.1 
+L 271.217729 314.1567 
+L 209.022271 314.1567 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #1e3a5f; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 318.13711 386.1 
+L 380.332568 386.1 
+L 380.332568 279.04032 
+L 318.13711 279.04032 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #1e3a5f; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 99.907432 314.1567 
+L 162.10289 314.1567 
+L 162.10289 314.1567 
+L 99.907432 314.1567 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #3d85c6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 209.022271 314.1567 
+L 271.217729 314.1567 
+L 271.217729 293.73084 
+L 209.022271 293.73084 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #3d85c6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 318.13711 279.04032 
+L 380.332568 279.04032 
+L 380.332568 279.04032 
+L 318.13711 279.04032 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #3d85c6; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 99.907432 314.1567 
+L 162.10289 314.1567 
+L 162.10289 314.1567 
+L 99.907432 314.1567 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #d97706; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 209.022271 293.73084 
+L 271.217729 293.73084 
+L 271.217729 271.59444 
+L 209.022271 271.59444 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #d97706; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 318.13711 279.04032 
+L 380.332568 279.04032 
+L 380.332568 168.45894 
+L 318.13711 168.45894 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #d97706; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 99.907432 314.1567 
+L 162.10289 314.1567 
+L 162.10289 314.1567 
+L 99.907432 314.1567 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #b8332a; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 209.022271 271.59444 
+L 271.217729 271.59444 
+L 271.217729 241.40844 
+L 209.022271 241.40844 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #b8332a; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 318.13711 168.45894 
+L 380.332568 168.45894 
+L 380.332568 168.45894 
+L 318.13711 168.45894 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #b8332a; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 99.907432 314.1567 
+L 162.10289 314.1567 
+L 162.10289 280.14714 
+L 99.907432 280.14714 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #0d9488; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 209.022271 241.40844 
+L 271.217729 241.40844 
+L 271.217729 180.8352 
+L 209.022271 180.8352 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #0d9488; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 318.13711 168.45894 
+L 380.332568 168.45894 
+L 380.332568 137.87046 
+L 318.13711 137.87046 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #0d9488; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 99.907432 280.14714 
+L 162.10289 280.14714 
+L 162.10289 265.75848 
+L 99.907432 265.75848 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #e07a5f; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 209.022271 180.8352 
+L 271.217729 180.8352 
+L 271.217729 156.38454 
+L 209.022271 156.38454 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #e07a5f; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 318.13711 137.87046 
+L 380.332568 137.87046 
+L 380.332568 109.19376 
+L 318.13711 109.19376 
+z
+" clip-path="url(#p672bd1b24c)" style="fill: #e07a5f; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="131.005161" y="352.71795" transform="rotate(-0 131.005161 352.71795)">$715</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="240.12" y="352.71795" transform="rotate(-0 240.12 352.71795)">$715</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="349.234839" y="335.15976" transform="rotate(-0 349.234839 335.15976)">$1,064</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="240.12" y="306.53337" transform="rotate(-0 240.12 306.53337)">$203</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="240.12" y="285.25224" transform="rotate(-0 240.12 285.25224)">$220</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="349.234839" y="226.33923" transform="rotate(-0 349.234839 226.33923)">$1,099</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="240.12" y="259.09104" transform="rotate(-0 240.12 259.09104)">$300</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="131.005161" y="299.74152" transform="rotate(-0 131.005161 299.74152)">$338</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="240.12" y="213.71142" transform="rotate(-0 240.12 213.71142)">$602</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="349.234839" y="155.7543" transform="rotate(-0 349.234839 155.7543)">$304</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="131.005161" y="275.54241" transform="rotate(-0 131.005161 275.54241)">$143</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="240.12" y="171.19947" transform="rotate(-0 240.12 171.19947)">$243</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="349.234839" y="126.12171" transform="rotate(-0 349.234839 126.12171)">$285</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="131.005161" y="257.51058" transform="rotate(-0 131.005161 257.51058)">Total: $1,196</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="240.12" y="148.13664" transform="rotate(-0 240.12 148.13664)">Total: $2,283</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="349.234839" y="100.94586" transform="rotate(-0 349.234839 100.94586)">Total: $2,752</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_23">
+    <path d="M 438.48 108.5175 
+L 797.616 108.5175 
+L 797.616 77.22 
+L 438.48 77.22 
+z
+" clip-path="url(#p7335dd4410)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 443.86704 131.67765 
+L 451.768032 131.67765 
+L 451.768032 116.65485 
+L 443.86704 116.65485 
+z
+" clip-path="url(#p7335dd4410)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 443.86704 162.97515 
+L 451.768032 162.97515 
+L 451.768032 147.95235 
+L 443.86704 147.95235 
+z
+" clip-path="url(#p7335dd4410)" style="fill: #3d85c6"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 443.86704 194.27265 
+L 451.768032 194.27265 
+L 451.768032 179.24985 
+L 443.86704 179.24985 
+z
+" clip-path="url(#p7335dd4410)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 443.86704 225.57015 
+L 451.768032 225.57015 
+L 451.768032 210.54735 
+L 443.86704 210.54735 
+z
+" clip-path="url(#p7335dd4410)" style="fill: #b8332a"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 443.86704 256.86765 
+L 451.768032 256.86765 
+L 451.768032 241.84485 
+L 443.86704 241.84485 
+z
+" clip-path="url(#p7335dd4410)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 443.86704 288.16515 
+L 451.768032 288.16515 
+L 451.768032 273.14235 
+L 443.86704 273.14235 
+z
+" clip-path="url(#p7335dd4410)" style="fill: #e07a5f"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 438.48 327.6 
+L 797.616 327.6 
+L 797.616 296.3025 
+L 438.48 296.3025 
+z
+" clip-path="url(#p7335dd4410)" style="fill: #f8fafc"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 438.48 139.815 
+L 797.616 139.815 
+" clip-path="url(#p7335dd4410)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_19">
+    <path d="M 438.48 171.1125 
+L 797.616 171.1125 
+" clip-path="url(#p7335dd4410)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_20">
+    <path d="M 438.48 202.41 
+L 797.616 202.41 
+" clip-path="url(#p7335dd4410)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_21">
+    <path d="M 438.48 233.7075 
+L 797.616 233.7075 
+" clip-path="url(#p7335dd4410)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_22">
+    <path d="M 438.48 265.005 
+L 797.616 265.005 
+" clip-path="url(#p7335dd4410)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_23">
+    <path d="M 438.48 296.3025 
+L 797.616 296.3025 
+" clip-path="url(#p7335dd4410)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_24">
+    <path d="M 438.48 327.6 
+L 797.616 327.6 
+" clip-path="url(#p7335dd4410)" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="443.86704" y="94.912734" transform="rotate(-0 443.86704 94.912734)">Cost Component</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="636.0048" y="95.602688" transform="rotate(-0 636.0048 95.602688)">A</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="700.64928" y="95.602688" transform="rotate(-0 700.64928 95.602688)">B</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="765.29376" y="95.602688" transform="rotate(-0 765.29376 95.602688)">C</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="457.155072" y="127.14125" transform="rotate(-0 457.155072 127.14125)">Camera Hardware &amp; Mounts</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="636.0048" y="126.81825" transform="rotate(-0 636.0048 126.81825)">$715</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="700.64928" y="126.81825" transform="rotate(-0 700.64928 126.81825)">$715</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="765.29376" y="126.81825" transform="rotate(-0 765.29376 126.81825)">$1,064</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(457.155072 151.14405)">NVR / VMS Server</text>
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(457.155072 164.007552)">&amp; Storage</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="636.0048" y="158.11575" transform="rotate(-0 636.0048 158.11575)">$0</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="700.64928" y="158.11575" transform="rotate(-0 700.64928 158.11575)">$203</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="765.29376" y="158.11575" transform="rotate(-0 765.29376 158.11575)">$0</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(457.155072 182.450183)">VMS / 5-Yr Cloud</text>
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(457.155072 196.317083)">Licenses</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="636.0048" y="189.41325" transform="rotate(-0 636.0048 189.41325)">$0</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="700.64928" y="189.41325" transform="rotate(-0 700.64928 189.41325)">$220</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="765.29376" y="189.41325" transform="rotate(-0 765.29376 189.41325)">$1,099</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="457.155072" y="220.132617" transform="rotate(-0 457.155072 220.132617)">Cabling &amp; PoE Switches</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="636.0048" y="220.71075" transform="rotate(-0 636.0048 220.71075)">$0</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="700.64928" y="220.71075" transform="rotate(-0 700.64928 220.71075)">$300</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="765.29376" y="220.71075" transform="rotate(-0 765.29376 220.71075)">$0</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="457.155072" y="251.711016" transform="rotate(-0 457.155072 251.711016)">Install, Lift &amp; PM Labor</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="636.0048" y="252.00825" transform="rotate(-0 636.0048 252.00825)">$338</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="700.64928" y="252.00825" transform="rotate(-0 700.64928 252.00825)">$602</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="765.29376" y="252.00825" transform="rotate(-0 765.29376 252.00825)">$304</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(457.155072 276.784284)">Decomm. &amp; 10%</text>
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(457.155072 289.30845)">Contingency</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="636.0048" y="283.30575" transform="rotate(-0 636.0048 283.30575)">$143</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="700.64928" y="283.30575" transform="rotate(-0 700.64928 283.30575)">$243</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 8.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e293b" x="765.29376" y="283.30575" transform="rotate(-0 765.29376 283.30575)">$285</text>
+   </g>
+   <g id="text_56">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="457.155072" y="314.63445" transform="rotate(-0 457.155072 314.63445)">Total / Cam</text>
+   </g>
+   <g id="text_57">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="636.0048" y="314.63445" transform="rotate(-0 636.0048 314.63445)">$1,196</text>
+   </g>
+   <g id="text_58">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="700.64928" y="314.63445" transform="rotate(-0 700.64928 314.63445)">$2,283</text>
+   </g>
+   <g id="text_59">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="765.29376" y="314.63445" transform="rotate(-0 765.29376 314.63445)">$2,752</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_31">
+    <path d="M 438.48 423.54 
+L 797.616 423.54 
+L 797.616 346.32 
+L 438.48 346.32 
+z
+" clip-path="url(#p14e52a138c)" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_60">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="451.04976" y="369.8526" transform="rotate(-0 451.04976 369.8526)">Scenario C includes 5 years of cloud licensing upfront.</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(451.04976 392.482766)">Segments not shown within a bar have a modeled cost of $0.</text>
+    <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(451.04976 407.93244)">All figures are effective costs per replaced camera.</text>
+   </g>
+  </g>
+  <g id="text_62">
+   <text style="font-weight: 700; font-size: 10.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="438.48" y="69.6384" transform="rotate(-0 438.48 69.6384)">Cost Breakdown per Camera (USD)</text>
+  </g>
+  <g id="text_63">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="37.584" y="35.0048" transform="rotate(-0 37.584 35.0048)">Illustrative Per-Camera Rip-and-Replace Cost Breakdown by Migration Scenario</text>
+  </g>
+  <g id="text_64">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="37.584" y="52.72" transform="rotate(-0 37.584 52.72)">NDAA Section 889 remediation — 32-Camera Site; effective cost per replaced camera (USD).</text>
+  </g>
+  <g id="text_65">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="37.584" y="453.24" transform="rotate(-0 37.584 453.24)">Source: Physical Security Knowledge Base Illustrative 2026 Remediation Model (based on mid-market ONVIF hardware, $135/hr commercial integrator labor, and 2026 public cloud MSRP benchmarks).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p672bd1b24c">
+   <rect x="70.992" y="84.24" width="338.256" height="301.86"/>
+  </clipPath>
+  <clipPath id="p7335dd4410">
+   <rect x="438.48" y="77.22" width="359.136" height="250.38"/>
+  </clipPath>
+  <clipPath id="p14e52a138c">
+   <rect x="438.48" y="346.32" width="359.136" height="77.22"/>
+  </clipPath>
+ </defs>
+</svg></div><figcaption><strong>Figure 1.</strong> Stacked bar chart comparing illustrative 2026 NDAA Section 889 rip-and-replace costs per camera across three migration scenarios: $1,196/camera when reusing Cat6 cabling and an open ONVIF VMS, $2,283/camera for a full NVR, VMS, and 50% recabling overhaul, and $2,752/camera for a cloud-managed VSaaS swap including 5-year upfront licensing.</figcaption><div class="table-block"><p class="table-caption"><strong>Data table for Figure 1</strong></p><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table for Figure 1"><table class="data"><thead><tr><th scope="col">Scenario</th><th scope="col" class="num">Camera Hardware &amp; Mounts</th><th scope="col" class="num">NVR / VMS Server &amp; Storage</th><th scope="col" class="num">VMS / 5-Yr Cloud Licenses</th><th scope="col" class="num">Cabling &amp; PoE Switches</th><th scope="col" class="num">Install, Lift &amp; PM Labor</th><th scope="col" class="num">Decomm. &amp; 10% Contingency</th><th scope="col" class="num">Total / Cam</th></tr></thead><tbody><tr><th scope="row"><strong>Scenario A: Reuse Cat6 &amp; Open VMS</strong></th><td class="num">$715</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$338</td><td class="num">$143</td><td class="num"><strong>$1,196</strong></td></tr><tr><th scope="row"><strong>Scenario B: Full NVR/VMS &amp; 50% Recable</strong></th><td class="num">$715</td><td class="num">$203</td><td class="num">$220</td><td class="num">$300</td><td class="num">$602</td><td class="num">$243</td><td class="num"><strong>$2,283</strong></td></tr><tr><th scope="row"><strong>Scenario C: Cloud VSaaS (w/ 5-Yr License)</strong></th><td class="num">$1,064</td><td class="num">$0</td><td class="num">$1,099</td><td class="num">$0</td><td class="num">$304</td><td class="num">$285</td><td class="num"><strong>$2,752</strong></td></tr></tbody></table></div></div></figure>
+<h3 id="chart-concept-2-federal-contractor-section-889-compliance-posture-supply-chain-blind-spots-benchmark-bar-donut-callout">Chart Concept 2: Federal Contractor Section 889 Compliance Posture &amp; Supply-Chain Blind Spots (Benchmark Bar / Donut Callout)</h3>
+<ul><li><strong>Chart Type:</strong> Two-panel executive summary visual: Panel A — Donut/bar showing FY2025 Active Federal Contractor SAM.gov Representations (nearly 90% representing non-use of covered equipment per GAO-26-108630); Panel B — Risk Funnel showing the 4 Layers of Hidden Exposure (Named Brand → Subsidiaries/Affiliates → White-Label OEM Rebrands → HiSilicon SoC inside Non-Chinese Housings).</li><li><strong>Underlying Dataset (Verified Primary Data):</strong></li></ul>
+<ul><li><strong>Attribution:</strong> <em>Source: U.S. Government Accountability Office Report GAO-26-108630 (September 2026) and Federal Acquisition Regulation (FAR) 52.204-25.</em></li><li><strong>Alt-Text:</strong> <em>Two-panel compliance chart citing GAO-26-108630 (September 2026) showing nearly 90% of FY2025 active federal contractors publicly represented non-use of Section 889 equipment, alongside FAR 52.204-25's 1-business-day initial reporting and 10-business-day mitigation reporting deadlines.</em></li></ul>
+<figure class="figure breakout" id="fig-05-2"><div class="chart-embed"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="835.2pt" height="489.6pt" viewBox="0 0 835.2 489.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-29T07:36:33.867452</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 489.6 
+L 835.2 489.6 
+L 835.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 37.584 452.88 
+L 409.248 452.88 
+L 409.248 73.44 
+L 37.584 73.44 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 425.952 452.88 
+L 797.616 452.88 
+L 797.616 73.44 
+L 425.952 73.44 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #f8fafc; stroke: #e2e8f0; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 243.8784 164.016 
+L 253.9008 164.016 
+L 253.9008 155.2032 
+L 243.8784 155.2032 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 54.288 438.192 
+L 218.8224 438.192 
+L 218.8224 357.408 
+L 54.288 357.408 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #fef2f2"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 54.288 438.192 
+L 57.6288 438.192 
+L 57.6288 357.408 
+L 54.288 357.408 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #b8332a"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 228.0096 438.192 
+L 392.544 438.192 
+L 392.544 357.408 
+L 228.0096 357.408 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #fffbeb"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 228.0096 438.192 
+L 231.3504 438.192 
+L 231.3504 357.408 
+L 228.0096 357.408 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #92400e"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 442.656 190.944 
+L 780.912 190.944 
+L 780.912 129.744 
+L 442.656 129.744 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 450.1728 269.28 
+L 773.3952 269.28 
+L 773.3952 208.08 
+L 450.1728 208.08 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #3d85c6"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 457.6896 347.616 
+L 765.8784 347.616 
+L 765.8784 286.416 
+L 457.6896 286.416 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 465.2064 425.952 
+L 758.3616 425.952 
+L 758.3616 364.752 
+L 465.2064 364.752 
+z
+" clip-path="url(#p0c7f66cbee)" style="fill: #b8332a"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 54.288 275.1552 
+L 392.544 275.1552 
+" clip-path="url(#p0c7f66cbee)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 54.288 324.6048 
+L 392.544 324.6048 
+" clip-path="url(#p0c7f66cbee)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="54.288" y="88.6848" transform="rotate(-0 54.288 88.6848)">A. Federal Contractor Representations</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(54.288 106.976)">FY2025 active federal contractor SAM.gov representations</text>
+    <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(54.288 122.886813)">(as of March 2026)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(261.4176 155.082833)">Non-use of Section 889</text>
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f172a" transform="translate(261.4176 169.859413)">equipment</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(243.8784 197.80138)">Nearly 90% of active FY2025</text>
+    <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(243.8784 213.739169)">federal contractors represented</text>
+    <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(243.8784 229.659489)">non-use of covered equipment.</text>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="243.8784" y="257.1504" transform="rotate(-0 243.8784 257.1504)">GAO-26-108630</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e3a5f" x="54.288" y="304.9392" transform="rotate(-0 54.288 304.9392)">3 of 7 FYs</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(196.272 294.357644)">FY2019–FY2025 with $0 direct federal</text>
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(196.272 309.810584)">obligations to the 5 covered companies</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="54.288" y="344.184" transform="rotate(-0 54.288 344.184)">Reporting Deadlines after Discovery — FAR 52.204-25(d)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8332a" x="66.816" y="383.9856" transform="rotate(-0 66.816 383.9856)">1 business day</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(66.816 409.327669)">Initial discovery</text>
+    <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(66.816 424.216669)">reporting deadline</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #92400e" x="240.5376" y="383.9856" transform="rotate(-0 240.5376 383.9856)">10 business days</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(240.5376 409.264669)">Full mitigation &amp; prevention</text>
+    <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(240.5376 424.296731)">report deadline</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="442.656" y="88.6848" transform="rotate(-0 442.656 88.6848)">B. Four Layers of Hidden Exposure</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="442.656" y="114.821062" transform="rotate(-0 442.656 114.821062)">Qualitative sequence; layers are not scaled to measured volumes</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="459.36" y="165.648" transform="rotate(-0 459.36 165.648)">1</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="492.768" y="152.604" transform="rotate(-0 492.768 152.604)">Named Brand</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="492.768" y="175.5432" transform="rotate(-0 492.768 175.5432)">Huawei, ZTE, Hikvision, Dahua, and Hytera</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 611.784 191.9232 
+Q 611.784 199.512 611.784 205.870963 
+" style="fill: none; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 613.584 202.270963 
+L 611.784 205.870963 
+L 609.984 202.270963 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="466.8768" y="243.984" transform="rotate(-0 466.8768 243.984)">2</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="500.2848" y="230.94" transform="rotate(-0 500.2848 230.94)">Subsidiaries / Affiliates</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="500.2848" y="253.8792" transform="rotate(-0 500.2848 253.8792)">Include subsidiaries and affiliates in the audit</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 611.784 270.2592 
+Q 611.784 277.848 611.784 284.206963 
+" style="fill: none; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 613.584 280.606963 
+L 611.784 284.206963 
+L 609.984 280.606963 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="474.3936" y="322.32" transform="rotate(-0 474.3936 322.32)">3</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="507.8016" y="309.276" transform="rotate(-0 507.8016 309.276)">White-Label OEM Rebrands</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="507.8016" y="332.2152" transform="rotate(-0 507.8016 332.2152)">Cameras bearing non-Chinese distributor logos</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 611.784 348.5952 
+Q 611.784 356.184 611.784 362.542963 
+" style="fill: none; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+    <path d="M 613.584 358.942963 
+L 611.784 362.542963 
+L 609.984 358.942963 
+z
+" style="fill: #64748b; stroke: #64748b; stroke-width: 1.1; stroke-linecap: round"/>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="481.9104" y="400.656" transform="rotate(-0 481.9104 400.656)">4</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="515.3184" y="387.612" transform="rotate(-0 515.3184 387.612)">HiSilicon SoC</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 8.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #ffffff" x="515.3184" y="410.5512" transform="rotate(-0 515.3184 410.5512)">Inside non-Chinese housings</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_16">
+    <path d="M 109.594719 147.013202 
+C 104.261239 150.888202 99.656243 155.677681 95.993622 161.159181 
+C 92.331002 166.64068 89.668355 172.727996 88.129356 179.138387 
+C 86.590358 185.548778 86.19921 192.181433 86.97408 198.728279 
+C 87.74895 205.275126 89.677653 211.633208 92.670605 217.507207 
+C 95.663557 223.381206 99.673691 228.678747 104.514744 233.15377 
+C 109.355797 237.628794 114.951638 241.210925 121.042354 243.733782 
+C 127.13307 246.256639 133.622876 247.680547 140.210337 247.939369 
+C 146.797798 248.198191 153.379317 247.287857 159.649198 245.250649 
+C 165.919079 243.213441 171.778722 240.081397 176.955957 235.999993 
+C 182.133193 231.91859 186.546605 226.952011 189.991199 221.330944 
+C 193.435794 215.709877 195.857401 209.522719 197.143542 203.056849 
+C 198.429683 196.59098 198.560133 189.948082 197.528832 183.436704 
+C 196.497531 176.925326 194.320698 170.647866 191.099441 164.895899 
+C 187.878184 159.143931 183.663162 154.007912 178.650153 149.726397 
+C 173.637144 145.444883 167.904983 142.085205 161.719916 139.803414 
+C 155.534849 137.521622 148.994143 136.3536 142.4016 136.3536 
+L 142.4016 153.09792 
+C 147.01638 153.09792 151.594874 153.915535 155.924421 155.512789 
+C 160.253968 157.110044 164.266481 159.461818 167.775587 162.458878 
+C 171.284694 165.455938 174.235209 169.051152 176.490089 173.077529 
+C 178.744968 177.103906 180.268752 181.498128 180.990662 186.056093 
+C 181.712573 190.614058 181.621258 195.264086 180.720959 199.790194 
+C 179.82066 204.316303 178.125535 208.647314 175.714319 212.582061 
+C 173.303103 216.516808 170.213715 219.993413 166.58965 222.850395 
+C 162.965585 225.707378 158.863836 227.899809 154.474919 229.325854 
+C 150.086002 230.7519 145.478938 231.389134 140.867716 231.207958 
+C 136.256493 231.026783 131.713629 230.030047 127.450128 228.264047 
+C 123.186627 226.498047 119.269538 223.990555 115.880801 220.858039 
+C 112.492064 217.725523 109.68497 214.017244 107.589904 209.905445 
+C 105.494837 205.793646 104.144745 201.342988 103.602336 196.760196 
+C 103.059927 192.177403 103.33373 187.534544 104.411029 183.047271 
+C 105.488328 178.559997 107.352181 174.298876 109.916016 170.461827 
+C 112.47985 166.624777 115.703348 163.272141 119.436783 160.559641 
+z
+" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 142.4016 136.3536 
+C 136.544738 136.3536 130.724209 137.275481 125.154002 139.085351 
+C 119.583795 140.895221 114.33302 143.570625 109.594719 147.013202 
+L 119.436783 160.559641 
+C 122.753594 158.149837 126.429137 156.277055 130.328281 155.010146 
+C 134.227426 153.743237 138.301797 153.09792 142.4016 153.09792 
+z
+" style="fill: #cbd5e1"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 21px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e3a5f" x="142.4016" y="193.696704" transform="rotate(-0 142.4016 193.696704)">~90%</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="142.4016" y="212.587008" transform="rotate(-0 142.4016 212.587008)">approximate</text>
+   </g>
+  </g>
+  <g id="text_29">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="37.584" y="35.0048" transform="rotate(-0 37.584 35.0048)">Federal Contractor Section 889 Compliance Posture &amp; Supply-Chain Blind Spots</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="37.584" y="52.72" transform="rotate(-0 37.584 52.72)">FY2025 contractor representations, FAR 52.204-25 reporting deadlines, and hidden supply-chain exposure.</text>
+  </g>
+  <g id="text_31">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="37.584" y="474.84" transform="rotate(-0 37.584 474.84)">Source: U.S. Government Accountability Office Report GAO-26-108630 (September 2026) and Federal Acquisition Regulation (FAR) 52.204-25.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0c7f66cbee">
+   <rect x="0" y="0" width="835.2" height="489.6"/>
+  </clipPath>
+ </defs>
+</svg></div><figcaption><strong>Figure 2.</strong> Two-panel compliance chart citing GAO-26-108630 (September 2026) showing nearly 90% of FY2025 active federal contractors publicly represented non-use of Section 889 equipment, alongside FAR 52.204-25&#x27;s 1-business-day initial reporting and 10-business-day mitigation reporting deadlines.</figcaption><div class="table-block"><p class="table-caption"><strong>Data table for Figure 2</strong></p><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table for Figure 2"><table class="data"><thead><tr><th scope="col">Metric / Layer</th><th scope="col">Verified Value / Scope</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Active FY2025 federal contractors representing non-use of Section 889 equipment (as of Mar 2026)</th><td><strong>~90%</strong></td><td><a href="https://files.gao.gov/reports/GAO-26-108630/index.html" rel="noopener">GAO-26-108630 (Sep 22, 2026)</a></td></tr><tr><th scope="row">Fiscal years (FY2019–FY2025) with $0 direct federal obligations to the 5 covered companies</th><td><strong>3 of 7 FYs</strong></td><td><a href="https://files.gao.gov/reports/GAO-26-108630/index.html" rel="noopener">GAO-26-108630 (Sep 22, 2026)</a></td></tr><tr><th scope="row">FAR 52.204-25(d) initial discovery reporting deadline</th><td><strong>1 business day</strong></td><td><a href="https://www.acquisition.gov/far/52.204-25" rel="noopener">FAR 52.204-25</a></td></tr><tr><th scope="row">FAR 52.204-25(d) full mitigation &amp; prevention report deadline</th><td><strong>10 business days</strong></td><td><a href="https://www.acquisition.gov/far/52.204-25" rel="noopener">FAR 52.204-25</a></td></tr></tbody></table></div></div></figure>
+<h3 id="chart-concept-3-100-camera-multi-site-remediation-budget-sensitivity-cabling-vms-reuse-impact-grouped-bar-chart">Chart Concept 3: 100-Camera Multi-Site Remediation Budget Sensitivity — Cabling &amp; VMS Reuse Impact (Grouped Bar Chart)</h3>
+<ul><li><strong>Chart Type:</strong> Grouped bar chart comparing Total Remediation Outlay (USD) for 32-Camera Single-Site vs. 100-Camera Multi-Site deployments across Scenarios A, B, and C.</li><li><strong>X-Axis:</strong> Deployment Scale (32-Camera Single Site vs. 100-Camera Multi-Site)</li><li><strong>Y-Axis:</strong> Total Remediation Outlay (USD, $0 to $300,000)</li><li><strong>Underlying Dataset:</strong></li></ul>
+<ul><li><strong>Attribution:</strong> <em>Physical Security Knowledge Base Illustrative 2026 Remediation Model.</em></li><li><strong>Alt-Text:</strong> <em>Grouped bar chart showing how reusing existing Cat6 cabling and an open ONVIF VMS reduces illustrative NDAA Section 889 rip-and-replace costs by 47.6% on a 32-camera site ($38,280 vs. $73,040) and 48.0% on a 100-camera multi-site deployment ($119,488 vs. $229,900).</em></li></ul>
+
+<figure class="figure breakout" id="fig-05-3"><div class="chart-embed"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="820.8pt" height="468pt" viewBox="0 0 820.8 468" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-29T07:36:34.231035</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 468 
+L 820.8 468 
+L 820.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 86.184 367.38 
+L 783.864 367.38 
+L 783.864 109.98 
+L 86.184 109.98 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-weight: 700; font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="264.024" y="385.62" transform="rotate(-0 264.024 385.62)">32-Camera Single Site</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-weight: 700; font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="606.024" y="385.62" transform="rotate(-0 606.024 385.62)">100-Camera Multi-Site</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_3">
+      <path d="M 86.184 367.38 
+L 783.864 367.38 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <defs>
+       <path id="m555c8e67bd" d="M 0 0 
+L -3.5 0 
+" style="stroke: #1e293b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="367.38" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="371.7832" transform="rotate(-0 79.184 371.7832)">$0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5">
+      <path d="M 86.184 324.48 
+L 783.864 324.48 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="324.48" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="328.8832" transform="rotate(-0 79.184 328.8832)">$50,000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <path d="M 86.184 281.58 
+L 783.864 281.58 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="281.58" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="285.9832" transform="rotate(-0 79.184 285.9832)">$100,000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9">
+      <path d="M 86.184 238.68 
+L 783.864 238.68 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="238.68" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="243.0832" transform="rotate(-0 79.184 243.0832)">$150,000</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <path d="M 86.184 195.78 
+L 783.864 195.78 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="195.78" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="200.1832" transform="rotate(-0 79.184 200.1832)">$200,000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_13">
+      <path d="M 86.184 152.88 
+L 783.864 152.88 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="152.88" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="157.2832" transform="rotate(-0 79.184 157.2832)">$250,000</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_15">
+      <path d="M 86.184 109.98 
+L 783.864 109.98 
+" clip-path="url(#pfbf0a4fc21)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m555c8e67bd" x="86.184" y="109.98" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="79.184" y="114.3832" transform="rotate(-0 79.184 114.3832)">$300,000</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 9.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="33.432719" y="238.68" transform="rotate(-90 33.432719 238.68)">Total Remediation Outlay (USD)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 86.184 367.38 
+L 86.184 109.98 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 86.184 367.38 
+L 783.864 367.38 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 139.878 367.38 
+L 218.538 367.38 
+L 218.538 334.53576 
+L 139.878 334.53576 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 481.878 367.38 
+L 560.538 367.38 
+L 560.538 264.859296 
+L 481.878 264.859296 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 224.694 367.38 
+L 303.354 367.38 
+L 303.354 304.71168 
+L 224.694 304.71168 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 566.694 367.38 
+L 645.354 367.38 
+L 645.354 170.1258 
+L 566.694 170.1258 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 309.51 367.38 
+L 388.17 367.38 
+L 388.17 291.822804 
+L 309.51 291.822804 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 651.51 367.38 
+L 730.17 367.38 
+L 730.17 131.38281 
+L 651.51 131.38281 
+z
+" clip-path="url(#pfbf0a4fc21)" style="fill: #d97706"/>
+   </g>
+   <g id="text_11">
+    <g id="patch_11">
+     <path d="M 163.745297 420.8082 
+L 364.302703 420.8082 
+Q 368.487703 420.8082 368.487703 416.6232 
+L 368.487703 403.38 
+Q 368.487703 399.195 364.302703 399.195 
+L 163.745297 399.195 
+Q 159.560297 399.195 159.560297 403.38 
+L 159.560297 416.6232 
+Q 159.560297 420.8082 163.745297 420.8082 
+z
+" style="fill: #f0fdfa; stroke: #99f6e4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f766e" x="264.024" y="412.9032" transform="rotate(-0 264.024 412.9032)">Savings from Reuse (B minus A): $34,760 (47.6%)</text>
+   </g>
+   <g id="text_12">
+    <g id="patch_12">
+     <path d="M 503.271352 420.8082 
+L 708.776648 420.8082 
+Q 712.961648 420.8082 712.961648 416.6232 
+L 712.961648 403.38 
+Q 712.961648 399.195 708.776648 399.195 
+L 503.271352 399.195 
+Q 499.086352 399.195 499.086352 403.38 
+L 499.086352 416.6232 
+Q 499.086352 420.8082 503.271352 420.8082 
+z
+" style="fill: #f0fdfa; stroke: #99f6e4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f766e" x="606.024" y="412.9032" transform="rotate(-0 606.024 412.9032)">Savings from Reuse (B minus A): $110,412 (48.0%)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f766e" x="179.208" y="327.03476" transform="rotate(-0 179.208 327.03476)">$38,280</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f766e" x="521.208" y="257.358296" transform="rotate(-0 521.208 257.358296)">$119,488</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e3a5f" x="264.024" y="297.21068" transform="rotate(-0 264.024 297.21068)">$73,040</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1e3a5f" x="606.024" y="162.6248" transform="rotate(-0 606.024 162.6248)">$229,900</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #92400e" x="348.84" y="284.321804" transform="rotate(-0 348.84 284.321804)">$88,062</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #92400e" x="690.84" y="123.88181" transform="rotate(-0 690.84 123.88181)">$275,055</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_13">
+     <path d="M 162.4629 84.5728 
+L 173.1229 84.5728 
+L 173.1229 78.8328 
+L 162.4629 78.8328 
+z
+" style="fill: #0d9488"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="179.6829" y="84.5728" transform="rotate(-0 179.6829 84.5728)">Scenario A: Reuse Cabling &amp; Open VMS</text>
+    </g>
+    <g id="patch_14">
+     <path d="M 320.676775 84.5728 
+L 331.336775 84.5728 
+L 331.336775 78.8328 
+L 320.676775 78.8328 
+z
+" style="fill: #1e3a5f"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="337.896775" y="84.5728" transform="rotate(-0 337.896775 84.5728)">Scenario B: Full Overhaul (NVR/VMS + 50% Recable)</text>
+    </g>
+    <g id="patch_15">
+     <path d="M 522.702994 84.5728 
+L 533.362994 84.5728 
+L 533.362994 78.8328 
+L 522.702994 78.8328 
+z
+" style="fill: #d97706"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="539.922994" y="84.5728" transform="rotate(-0 539.922994 84.5728)">Scenario C: Cloud VSaaS (w/ 5-Yr License)</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="36.936" y="35.0048" transform="rotate(-0 36.936 35.0048)">100-Camera Multi-Site Remediation Budget Sensitivity: Cabling &amp; VMS Reuse</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="36.936" y="52.72" transform="rotate(-0 36.936 52.72)">Illustrative total NDAA Section 889 remediation outlay (USD) — 32-Camera Single Site vs. 100-Camera Multi-Site.</text>
+  </g>
+  <g id="text_24">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="36.936" y="453.24" transform="rotate(-0 36.936 453.24)">Source: Physical Security Knowledge Base Illustrative 2026 Remediation Model.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfbf0a4fc21">
+   <rect x="86.184" y="109.98" width="697.68" height="257.4"/>
+  </clipPath>
+ </defs>
+</svg></div><figcaption><strong>Figure 3.</strong> Grouped bar chart showing how reusing existing Cat6 cabling and an open ONVIF VMS reduces illustrative NDAA Section 889 rip-and-replace costs by 47.6% on a 32-camera site ($38,280 vs. $73,040) and 48.0% on a 100-camera multi-site deployment ($119,488 vs. $229,900).</figcaption><div class="table-block"><p class="table-caption"><strong>Data table for Figure 3</strong></p><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table for Figure 3"><table class="data"><thead><tr><th scope="col">Deployment Scale</th><th scope="col" class="num">Scenario A: Reuse Cabling &amp; Open VMS</th><th scope="col" class="num">Scenario B: Full Overhaul (NVR/VMS + 50% Recable)</th><th scope="col" class="num">Scenario C: Cloud VSaaS (w/ 5-Yr License)</th><th scope="col" class="num">Savings from Reuse (B minus A)</th></tr></thead><tbody><tr><th scope="row"><strong>32-Camera Single Site</strong></th><td class="num">$38,280</td><td class="num">$73,040</td><td class="num">$88,062</td><td class="num"><strong>$34,760 (47.6%)</strong></td></tr><tr><th scope="row"><strong>100-Camera Multi-Site</strong></th><td class="num">$119,488</td><td class="num">$229,900</td><td class="num">$275,055</td><td class="num"><strong>$110,412 (48.0%)</strong></td></tr></tbody></table></div></div></figure>
+</section>
+
+      <!-- BLOCK 6: FAQ, citation, sources, changelog, lead capture -->
+      <section class="faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently Asked Questions (AI-Quotable Quick Answers)</h2>
+<details><summary>Does putting Hikvision or Dahua cameras on an air-gapped VLAN make them NDAA Section 889 Part B compliant?</summary><p><strong>No.</strong> NDAA Section 889 Part B (<a href="https://www.acquisition.gov/far/52.204-25" rel="noopener">FAR 52.204-25(b)(2)</a>) prohibits federal agencies from contracting with an entity that <em>uses</em> covered video surveillance equipment as a substantial or essential component of any system—regardless of whether the cameras are air-gapped, isolated on a private VLAN, or completely disconnected from the internet and federal networks. Network segmentation reduces cyber risk, but it does not cure a Section 889 Part B compliance violation.</p></details>
+<details><summary>Are private companies without federal contracts legally required to rip out existing Hikvision or Dahua cameras?</summary><p><strong>No, not under NDAA Section 889 directly.</strong> Section 889 binds U.S. federal executive agencies (Part A), federal contractors (Part B), and federal grant/loan recipients spending award funds (<a href="https://www.ecfr.gov/on/2026-11-04/title-2/subtitle-A/chapter-II/part-200/subpart-C/section-200.216" rel="noopener">2 CFR 200.216</a>). Likewise, the FCC's November 2022 Secure Equipment Act order bars <em>new</em> U.S. equipment authorizations rather than outlawing private operation of previously authorized legacy units. However, private enterprises frequently replace covered fleets proactively due to prime-contractor supply-chain flow-downs, M&amp;A due diligence, cyber-insurance questionnaires, and long-term firmware/spare-parts obsolescence.</p></details>
+<details><summary>Why can a camera with a non-Chinese brand name still violate NDAA Section 889?</summary><p>Two reasons: <strong>OEM white-labeling</strong> and <strong>Huawei HiSilicon SoCs</strong>. Many Western distributors historically sold cameras physically manufactured by Hikvision or Dahua under private-label logos; rebranding does not change covered status. Additionally, a camera assembled by a non-covered company still violates Section 889 if its core video-processing chip (System-on-Chip) is manufactured by <strong>HiSilicon</strong>, a wholly owned subsidiary of Huawei Technologies Company.</p></details>
+<details><summary>What is the difference between NDAA Section 889 compliance and TAA compliance?</summary><p><strong>NDAA Section 889</strong> prohibits equipment or essential components (like SoCs) produced by five named Chinese companies and their subsidiaries/affiliates. <strong>TAA (Trade Agreements Act, FAR 52.225-5)</strong> governs <em>country of origin</em>, requiring products on GSA Schedule and qualifying federal contracts to be manufactured or substantially transformed in the United States or a designated TAA country. A camera made in Vietnam or Thailand with a non-covered SoC can be <strong>NDAA compliant</strong> but <strong>not TAA compliant</strong>.</p></details>
+<details><summary>What must a federal contractor do if it discovers a covered camera during an active contract?</summary><p>Under <strong><a href="https://www.acquisition.gov/far/52.204-25" rel="noopener">FAR 52.204-25(d)</a></strong>, the contractor must report the discovery to the Contracting Officer (or DoD's DIBNet portal at <code>https://dibnet.dod.mil</code> for DoD contracts) within <strong>1 business day</strong>, providing the contract/order numbers, supplier details, brand, model number, item description, and initial mitigation steps. Within <strong>10 business days</strong> of that initial notice, the contractor must submit a full report detailing further mitigation actions and internal controls implemented to prevent recurrence.</p></details>
+<details><summary>Can federal grant funds (such as FEMA NSGP or school safety grants) be used to buy NDAA-compliant replacements?</summary><p><strong>Yes, when permitted by the specific grant Notice of Funding Opportunity (NOFO).</strong> Under <strong><a href="https://www.ecfr.gov/on/2026-11-04/title-2/subtitle-A/chapter-II/part-200/subpart-C/section-200.216" rel="noopener">2 CFR § 200.216</a></strong>, federal grant recipients and subrecipients are barred from spending federal award funds on <em>covered</em> equipment, and OMB explicitly encourages recipients to prioritize funding compliant replacements. Grant buyers should retain signed manufacturer NDAA attestation letters in their grant audit file to satisfy Single Audit documentation requirements.</p></details>
+<details><summary>How much does an NDAA Section 889 camera rip-and-replace typically cost per camera in 2026?</summary><p>In our illustrative 2026 commercial models, replacing a covered fleet with mid-market open-platform ONVIF cameras costs roughly <strong>$1,195–$1,200 per camera</strong> all-in when existing Cat6/PoE+ cabling and an open VMS can be reused, rising to <strong>$2,280–$2,300 per camera</strong> when NVRs, VMS licenses, switches, and 50% of structured cabling must also be replaced. Cloud-managed VSaaS swaps bundled with 5-year upfront list-aligned licenses model near <strong>$2,750 per camera</strong> upfront (or lower with 1-year licensing and negotiated volume discounts).</p></details>
+</section>
+
+      <section id="cite" aria-labelledby="cite-title" style="margin-top:2.5rem">
+        <h2 id="cite-title" style="font-size:1.25rem">Cite this guide</h2>
+        <div class="cite-box">
+          <code id="citation-text">Physical Security Brief Editorial Team. (2026). NDAA Section 889 Video Surveillance Compliance Guide: Auditing Covered Equipment and Budgeting Rip-and-Replace (2026). Physical Security Brief. https://example.com/articles/ndaa-section-889-video-surveillance-compliance/ (Last verified: 2026-12-28)</code>
+          <button class="btn btn--secondary btn--sm no-print" type="button" data-copy-citation="Physical Security Brief Editorial Team. (2026). NDAA Section 889 Video Surveillance Compliance Guide: Auditing Covered Equipment and Budgeting Rip-and-Replace (2026). Physical Security Brief. https://example.com/articles/ndaa-section-889-video-surveillance-compliance/ (Last verified: 2026-12-28)" data-status-target="copy-status">Copy citation</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="sources" id="sources" aria-labelledby="sources-title"><h2 id="sources-title">Verified Sources &amp; Fact-Check Log</h2>
+<p>All statutory citations, regulatory deadlines, GAO findings, FCC Covered List rules, and vendor compliance postures in this article were verified directly against primary documentation on <strong>2026-12-28</strong>:</p>
+<ol><li><strong>Acquisition.gov — Section 889 Policies:</strong> Pub. L. 115-232 (FY2019 NDAA) Part A (effective Aug 13, 2019) and Part B (effective Aug 13, 2020) overview and FAR implementation rules. URL: <a href="https://www.acquisition.gov/Section-889-Policies" rel="noopener">https://www.acquisition.gov/Section-889-Policies</a></li><li><strong>Acquisition.gov — FAR 52.204-25 (FAC 2026-01, effective Mar 13, 2026):</strong> Definitions of covered telecommunications/video surveillance equipment, the five named entities, "substantial or essential component," "reasonable inquiry," Part A/Part B prohibitions, exceptions, and 1-business-day / 10-business-day reporting requirements. URL: <a href="https://www.acquisition.gov/far/52.204-25" rel="noopener">https://www.acquisition.gov/far/52.204-25</a></li><li><strong>Acquisition.gov — FAR 52.204-24 &amp; FAR 52.204-26 (FAC 2026-01):</strong> Solicitation-level and annual SAM.gov Section 889 representation provisions. URLs: <a href="https://www.acquisition.gov/far/52.204-24" rel="noopener">https://www.acquisition.gov/far/52.204-24</a> and <a href="https://www.acquisition.gov/far/52.204-26" rel="noopener">https://www.acquisition.gov/far/52.204-26</a></li><li><strong>eCFR — 2 CFR § 200.216 (in effect Nov 4, 2026):</strong> Uniform Guidance prohibition on federal grant/loan recipients and subrecipients obligating or expending award funds on Section 889 covered equipment or services. URL: <a href="https://www.ecfr.gov/on/2026-11-04/title-2/subtitle-A/chapter-II/part-200/subpart-C/section-200.216" rel="noopener">https://www.ecfr.gov/on/2026-11-04/title-2/subtitle-A/chapter-II/part-200/subpart-C/section-200.216</a></li><li><strong>U.S. Government Accountability Office — GAO-26-108630 (Published Sep 22, 2026):</strong> <em>Telecommunications: Better Information Sharing Needed to Ensure Compliance with Foreign-Sourced Equipment Prohibitions</em> — nearly 90% of FY2025 active federal contractors publicly represented non-use as of March 2026; 3 FYs with $0 direct federal obligations to the five companies; GSA/DoD subsidiary/affiliate information-sharing gap. URL: <a href="https://files.gao.gov/reports/GAO-26-108630/index.html" rel="noopener">https://files.gao.gov/reports/GAO-26-108630/index.html</a></li><li><strong>Federal Communications Commission (FCC) — Covered List (Updated Dec 23, 2026):</strong> Official list of covered equipment and services under Section 2 of the Secure and Trusted Communications Networks Act (47 U.S.C. §§ 1601–1609), including March 12, 2021 entries for Hikvision, Dahua, Hytera, Huawei, and ZTE plus 2026 category expansions. URL: <a href="https://www.fcc.gov/supplychain/coveredlist" rel="noopener">https://www.fcc.gov/supplychain/coveredlist</a></li><li><strong>FCC — Equipment Authorization Ban News Release (Nov 25, 2022):</strong> Implementation of the Secure Equipment Act of 2021 barring new U.S. equipment authorizations for Covered List devices. URL: <a href="https://www.fcc.gov/document/fcc-bans-authorizations-devices-pose-national-security-threat" rel="noopener">https://www.fcc.gov/document/fcc-bans-authorizations-devices-pose-national-security-threat</a></li><li><strong>Steptoe — FCC Equipment Authorization and Covered List Year in Review (Dec 22, 2026):</strong> Analysis of 47 C.F.R. § 2.903(a) and 2025–2026 FCC Covered List expansion to foreign-produced UAS, routers, power inverters, and robotic devices. URL: <a href="https://www.steptoe.com/en/news-publications/6g-a-step-beyond-blog/fcc-equipment-authorization-and-covered-list-year-in-review.html" rel="noopener">https://www.steptoe.com/en/news-publications/6g-a-step-beyond-blog/fcc-equipment-authorization-and-covered-list-year-in-review.html</a></li><li><strong>Security Industry Association (SIA) — 2027 Security Megatrends (Dec 16, 2026):</strong> #10 <em>Governance Becomes Infrastructure</em>. URL: <a href="https://www.securityindustry.org/2026/12/16/security-industry-association-announces-the-2027-security-megatrends/" rel="noopener">https://www.securityindustry.org/2026/12/16/security-industry-association-announces-the-2027-security-megatrends/</a></li><li><strong>Axis Communications — Technical and Procurement Compliance:</strong> Official affirmation that the entire Axis product portfolio complies with NDAA FY2019 Section 889 and uses no SoCs from covered manufacturers. URL: <a href="https://www.axis.com/en-us/solutions/government/compliance" rel="noopener">https://www.axis.com/en-us/solutions/government/compliance</a></li><li><strong>Hanwha Vision — NDAA Compliant Data Center:</strong> Official NDAA compliance letters and compliant product list downloads. URL: <a href="https://www.hanwhavision.com/en/support/data-center/ndaa-compliant/" rel="noopener">https://www.hanwhavision.com/en/support/data-center/ndaa-compliant/</a></li><li><strong>i-PRO Americas — Trust &amp; Compliance:</strong> Official confirmation that i-PRO products are NDAA Section 889 compliant with no banned manufacturers, SoCs, or components, plus TAA options. URL: <a href="https://i-pro.com/en/trust/compliance" rel="noopener">https://i-pro.com/en/trust/compliance</a></li><li><strong>Avigilon (Motorola Solutions) — Compliance and Certifications:</strong> Official statement that Avigilon cameras are compliant with NDAA FY2019 Section 889, alongside FIPS 140-2 and SAFETY Act certifications. URL: <a href="https://www.avigilon.com/compliance-and-certifications" rel="noopener">https://www.avigilon.com/compliance-and-certifications</a></li><li><strong>Ubiquiti Help Center — National Defense Authorization Act (NDAA) Compliance:</strong> Official guidance that most UniFi products comply with NDAA standards and directing buyers to verify per-SKU technical specs or contact <code>compliance@ui.com</code>. URL: <a href="https://help.ui.com/hc/en-us/articles/31115058556439-National-Defense-Authorization-Act-NDAA-Compliance" rel="noopener">https://help.ui.com/hc/en-us/articles/31115058556439-National-Defense-Authorization-Act-NDAA-Compliance</a></li><li><strong>Verkada — Hardware Compliance by SKU:</strong> Official SKU-level compliance table listing FY2019 NDAA compliance and <code>-F</code> SKUs for TAA + FIPS 140-3 validated encryption. URL: <a href="https://www.verkada.com/compliance/" rel="noopener">https://www.verkada.com/compliance/</a></li><li><strong>Rhombus — NDAA Compliant Security Cameras Guide (May 27, 2026):</strong> Overview of Section 889 Part A/Part B, 2 CFR 200.216, and FCC Covered List restrictions. URL: <a href="https://www.rhombus.com/blog/ndaa-compliant-security-cameras/" rel="noopener">https://www.rhombus.com/blog/ndaa-compliant-security-cameras/</a></li></ol>
+</section>
+
+      <aside class="lead lead--inline" aria-labelledby="end-kit-title">
+        <h2 id="end-kit-title" style="font-size:1.25rem">Download the 2026 Physical Security RFP &amp; 5-Year TCO Buyer's Kit</h2>
+        <p>Get the RFP clause checklist and TCO worksheet, plus occasional vendor-neutral briefings.</p>
+        <form class="lead-form" name="buyers-kit-article-end" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you — the Buyer's Kit link is on its way.">
+        <input type="hidden" name="form-name" value="buyers-kit-article-end">
+        
+        <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="lead-form__row">
+          <div class="field">
+            <label for="kit-end-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="kit-end-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="kit-end-role">Your role (optional)</label>
+            <select id="kit-end-role" name="role">
+              <option value="">Select a role</option>
+              <option>Facilities / Operations</option>
+              <option>IT / InfoSec</option>
+              <option>Physical Security</option>
+              <option>Finance / Procurement</option>
+              <option>Integrator / Consultant</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Send me the kit</button>
+        </div>
+        <p class="form-note">Free. No vendor sales calls. Unsubscribe anytime. See our <a href="/about/#privacy">privacy note</a>.</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      </aside>
+
+      <nav aria-labelledby="related-title" style="margin-top:2.5rem"><h2 id="related-title" style="font-size:1.25rem">Related decision tools &amp; guides</h2><ul><li><a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">Cloud cancellation &amp; hardware lock-in audit</a> — hardware portability when switching vendors</li><li><a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-Year TCO guide</a> — cost model for replacement decisions</li><li><a href="/tools/tco-calculator/">5-Year TCO Calculator</a> — model 5-year cost after replacement</li></ul></nav>
+    </article>
+
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc__desktop">
+        <p class="toc__title">On this page</p>
+        <nav aria-label="Table of contents">
+          <ol>
+              <li><a href="#executive-summary-who-must-comply-and-what-section-889-actually-bans">Executive Summary: Who Must Comply and What Section 889 Actually Bans</a></li>
+              <li><a href="#canonical-definitions-for-ndaa-section-889-procurement">Canonical Definitions for NDAA Section 889 Procurement</a></li>
+              <li><a href="#who-must-comply-mapping-part-a-part-b-grants-and-private-sector-spillover">Who Must Comply? Mapping Part A, Part B, Grants, and Private-Sector Spillover</a></li>
+              <li class="toc-sub"><a href="#table-1-ndaa-section-889-part-a-vs-part-b-vs-2-cfr-200216-vs-fcc-covered-list-matrix">Table 1: NDAA Section 889 Part A vs. Part B vs. 2 CFR 200.216 vs. FCC Covered List Matrix</a></li>
+              <li class="toc-sub"><a href="#four-nuances-buyers-routinely-misunderstand">Four Nuances Buyers Routinely Misunderstand</a></li>
+              <li><a href="#the-covered-entities-hidden-oem-hisilicon-soc-trap">The Covered Entities &amp; Hidden OEM / HiSilicon SoC Trap</a></li>
+              <li class="toc-sub"><a href="#1-the-five-named-entities-and-their-subsidiariesaffiliates">1. The Five Named Entities and Their Subsidiaries/Affiliates</a></li>
+              <li class="toc-sub"><a href="#2-the-white-label-oem-rebrand-trap">2. The White-Label / OEM Rebrand Trap</a></li>
+              <li class="toc-sub"><a href="#3-the-hisilicon-soc-trap-and-verified-non-covered-alternatives">3. The HiSilicon SoC Trap (And Verified Non-Covered Alternatives)</a></li>
+              <li class="toc-sub"><a href="#4-scope-beyond-cameras-nvrs-encoders-vms-and-intercoms">4. Scope Beyond Cameras: NVRs, Encoders, VMS, and Intercoms</a></li>
+              <li><a href="#how-to-audit-an-existing-camera-nvr-fleet-4-layer-discovery-methodology">How to Audit an Existing Camera &amp; NVR Fleet (4-Layer Discovery Methodology)</a></li>
+              <li class="toc-sub"><a href="#table-2-4-layer-camera-nvr-fleet-audit-discovery-methods">Table 2: 4-Layer Camera &amp; NVR Fleet Audit Discovery Methods</a></li>
+              <li class="toc-sub"><a href="#practical-network-audit-tips-for-it-security-teams">Practical Network Audit Tips for IT &amp; Security Teams</a></li>
+              <li><a href="#ndaa-compliant-replacement-tiers-verified-2026-vendor-ecosystem">NDAA-Compliant Replacement Tiers &amp; Verified 2026 Vendor Ecosystem</a></li>
+              <li class="toc-sub"><a href="#table-3-ndaa-compliant-video-surveillance-replacement-tiers-verified-2026-vendor-ecosystem">Table 3: NDAA-Compliant Video Surveillance Replacement Tiers &amp; Verified 2026 Vendor Ecosystem</a></li>
+              <li><a href="#rip-and-replace-budgeting-phased-migration-playbook">Rip-and-Replace Budgeting &amp; Phased Migration Playbook</a></li>
+              <li class="toc-sub"><a href="#illustrative-modeled-scenarios-32-camera-single-site-vs-100-camera-multi-site-remediation">Illustrative Modeled Scenarios: 32-Camera Single-Site vs. 100-Camera Multi-Site Remediation</a></li>
+              <li class="toc-sub"><a href="#table-4-illustrative-modeled-rip-and-replace-budget-comparison-2026-usd">Table 4: Illustrative Modeled Rip-and-Replace Budget Comparison (2026 USD)</a></li>
+              <li class="toc-sub"><a href="#phased-compliance-playbook-when-you-cannot-swap-everything-in-30-days">Phased Compliance Playbook (When You Cannot Swap Everything in 30 Days)</a></li>
+              <li><a href="#visual-chart-specifications-ready-for-production">Visual &amp; Chart Specifications (Ready for Production)</a></li>
+              <li><a href="#ongoing-procurement-governance-contracting-officer-documentation-package">Ongoing Procurement Governance &amp; Contracting Officer Documentation Package</a></li>
+              <li class="toc-sub"><a href="#12-point-ndaa-section-889-audit-division-28-rfp-verification-checklist">12-Point NDAA Section 889 Audit &amp; Division 28 RFP Verification Checklist</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#sources">Sources &amp; changelog</a></li>
+          </ol>
+        </nav>
+      </div>
+    </aside>
+  </div>
+</main>
+<!-- BEGIN:FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+        <p>Vendor-neutral, primary-source decision support for access control, CCTV / video surveillance, and physical security buyers.</p>
+        <div class="independence"><strong>Editorial independence:</strong> No vendor pays for placement, rankings, or conclusions. Illustrative models are labeled as such.</div>
+      </div>
+      <div>
+        <h2>Flagship guides</h2>
+        <ul>
+          <li><a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-Year TCO: Cloud vs. Hybrid vs. On-Premises</a></li>
+          <li><a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">Cloud Security Cancellation &amp; Hardware Lock-In Audit</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Cloud cancellation &amp; lock-in matrix</a></li>
+          <li><a href="/articles/unifying-physical-security-enterprise-identity-integration/">Unifying Physical Security with Enterprise Identity</a></li>
+          <li><a href="/articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/">125 kHz Prox &amp; Wiegand to DESFire EV3, Seos &amp; OSDP v2 Migration</a></li>
+          <li><a href="/articles/ndaa-section-889-video-surveillance-compliance/">NDAA Section 889 Video Surveillance Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Decision tools</h2>
+        <ul>
+          <li><a href="/tools/tco-calculator/">5-Year TCO Calculator</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Exit-cost matrix</a></li>
+          <li><a href="/guides/">Guides library</a></li>
+          <li><a href="/assets/downloads/physical-security-buyers-kit.md" download>Buyer's Kit (Markdown)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/about/">About &amp; methodology</a></li>
+          <li><a href="/design-system/">Design system</a></li>
+          <li><a href="/about/#privacy">Privacy note</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Newsletter</h2>
+        <p>Monthly, vendor-neutral briefings on licensing changes, standards, and TCO research.</p>
+        <form class="lead-form" name="newsletter" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thanks — you're on the list.">
+          <input type="hidden" name="form-name" value="newsletter">
+          <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field">
+            <label for="footer-email">Work email</label>
+            <input type="email" id="footer-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <button class="btn btn--primary" type="submit">Subscribe</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Physical Security Brief. Content licensed for citation with attribution.</span>
+      <span>Last site verification: <time datetime="2026-12-28">2026-12-28</time></span>
+    </div>
+  </div>
+</footer>
+<!-- END:FOOTER -->
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

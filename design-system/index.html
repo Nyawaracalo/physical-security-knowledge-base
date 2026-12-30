@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System: Tokens, Type &amp; Components | Physical Security Brief</title>
+  <meta name="description" content="Live design system for Physical Security Brief: color tokens, typography specimens, badges, callouts, tables, cards, charts and lead capture form components.">
+  <link rel="canonical" href="https://example.com/design-system/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Physical Security Brief">
+  <meta property="og:title" content="Design System: Tokens, Type &amp; Components">
+  <meta property="og:description" content="Live reference of color tokens, typography, and components.">
+  <meta property="og:url" content="https://example.com/design-system/">
+  <meta property="og:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Design System | Physical Security Brief">
+  <meta name="twitter:description" content="Live reference of color tokens, typography, and components.">
+  <meta name="theme-color" content="#0B1320">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://example.com/design-system/#page",
+        "url": "https://example.com/design-system/",
+        "name": "Design System",
+        "description": "Live reference of color tokens, typography, and components.",
+        "isPartOf": { "@id": "https://example.com/#website" },
+        "dateModified": "2026-12-28"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://example.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Design System", "item": "https://example.com/design-system/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- BEGIN:HEADER -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Physical Security Brief — home"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="/guides/">Guides</a></li><li><a href="/matrices/cloud-cancellation-lock-in/">Matrices</a></li><li><a href="/tools/tco-calculator/">TCO Calculator</a></li><li><a href="/design-system/" aria-current="page">Design System</a></li><li><a href="/about/">About</a></li><li class="nav__cta"><a class="btn btn--primary btn--sm" href="/#buyers-kit">Get Buyer's Kit</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-haspopup="dialog" aria-label="Search the knowledge base"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search</span></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-dialog__inner">
+    <div class="search-dialog__head">
+      <h2 id="search-dialog-title">Search guides, matrices &amp; tools</h2>
+      <button class="btn btn--secondary btn--sm" type="button" data-search-close>Close</button>
+    </div>
+    <label class="visually-hidden" for="dialog-search-input">Search query</label>
+    <input type="search" id="dialog-search-input" placeholder="e.g. OSDP, NDAA 889, cloud TCO, lock-in" autocomplete="off">
+    <ul class="search-results" id="dialog-search-results" aria-live="polite"></ul>
+  </div>
+</dialog>
+<!-- END:HEADER -->
+<main id="main">
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Design System</li></ol></nav>
+      <span class="eyebrow">Design system</span>
+      <h1>Design system live showcase</h1>
+      <p>Every token and component used across the knowledge base. Full rationale and usage rules are in <code>DESIGN_SYSTEM.md</code>.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="colors-title">
+    <div class="container">
+      <h2 id="colors-title">Color tokens</h2>
+      <h3>Surfaces &amp; ink</h3>
+      <div class="swatch-grid">
+        <div class="swatch-card"><div class="chip" style="background:#FFFFFF"></div><div>Card / prose <code>#FFFFFF</code><code>--surface-card</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#F8FAFC"></div><div>Page canvas <code>#F8FAFC</code><code>--surface-canvas</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#F1F5F9"></div><div>Bands / stripes <code>#F1F5F9</code><code>--surface-band</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#0B1320"></div><div>Security slate <code>#0B1320</code><code>--surface-dark</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#0F172A"></div><div>Primary ink <code>#0F172A</code><code>--ink-primary</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#334155"></div><div>Secondary ink <code>#334155</code><code>--ink-secondary</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#64748B"></div><div>Muted ink <code>#64748B</code><code>--ink-muted</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#475569"></div><div>Muted on bands <code>#475569</code><code>--ink-muted-strong</code></div></div>
+      </div>
+      <h3 style="margin-top:2rem">Brand &amp; semantic decision colors</h3>
+      <div class="swatch-grid">
+        <div class="swatch-card"><div class="chip" style="background:#1D4ED8"></div><div>Brand steel blue <code>#1D4ED8</code><code>--brand</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#1E40AF"></div><div>Brand hover <code>#1E40AF</code><code>--brand-hover</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#EFF6FF"></div><div>Brand soft tint <code>#EFF6FF</code><code>--brand-soft</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#047857"></div><div>Open / compliant <code>#047857</code> on <code>#ECFDF5</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#B45309"></div><div>Caution / hybrid <code>#B45309</code> on <code>#FFFBEB</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#B91C1C"></div><div>Lock-in / risk <code>#B91C1C</code> on <code>#FEF2F2</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#0369A1"></div><div>Info <code>#0369A1</code> on <code>#F0F9FF</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#E2E8F0"></div><div>Hairline border <code>#E2E8F0</code></div></div>
+        <div class="swatch-card"><div class="chip" style="background:#CBD5E1"></div><div>Strong border <code>#CBD5E1</code></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="type-title">
+    <div class="container">
+      <h2 id="type-title">Typography</h2>
+      <p class="muted">System UI sans stack; monospace for standards, protocols, and model numbers. No web font downloads by default.</p>
+      <div class="type-specimen"><span class="spec-meta">H1 · clamp 1.9–2.875rem</span><span style="font-size:2.5rem;font-weight:700;letter-spacing:-0.025em">5-Year TCO of Physical Security</span></div>
+      <div class="type-specimen"><span class="spec-meta">H2 · 1.75rem</span><span style="font-size:1.75rem;font-weight:700">Standardized 5-year financial model</span></div>
+      <div class="type-specimen"><span class="spec-meta">H3 · 1.375rem</span><span style="font-size:1.375rem;font-weight:700">Open-hardware hybrid</span></div>
+      <div class="type-specimen"><span class="spec-meta">Body · 1.0625rem / 1.65 · 70ch</span><span style="font-size:1.0625rem;line-height:1.65;max-width:70ch;display:block;color:#334155">Long-form prose uses a 68–72 character measure and a 1.65 line height so facilities, IT, and security leaders can read dense comparisons without fatigue.</span></div>
+      <div class="type-specimen"><span class="spec-meta">Mono · technical terms</span><span><code>OSDP v2</code> <code>NDAA §889</code> <code>ONVIF Profile S/T</code> <code>125 kHz</code> <code>DESFire EV3</code> <code>SCIM 2.0</code></span></div>
+      <div class="type-specimen"><span class="spec-meta">Tabular numerals</span><span class="tabular" style="font-variant-numeric:tabular-nums;font-size:1.25rem">$185,647 &nbsp; $138,100 &nbsp; $162,924<br>111,111 &nbsp; 000,000 &nbsp; 888,888</span></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="comp-title-ds">
+    <div class="container">
+      <h2 id="comp-title-ds">Components</h2>
+      <h3>Buttons</h3>
+      <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn--primary" href="#comp-title-ds">Primary action</a><a class="btn btn--secondary" href="#comp-title-ds">Secondary action</a><a class="btn btn--primary btn--sm" href="#comp-title-ds">Small primary</a></p>
+      <div style="background:#0B1320;padding:16px;border-radius:8px;display:inline-block"><a class="btn btn--ghost-dark" href="#comp-title-ds">Ghost on dark</a></div>
+
+      <h3 style="margin-top:2rem">Badges &amp; status pills</h3>
+      <p style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="badge badge--brand">Category</span>
+        <span class="badge badge--ok">Portable (verify)</span>
+        <span class="badge badge--caution">Conditional</span>
+        <span class="badge badge--risk">License-dependent</span>
+        <span class="badge badge--info">Decision tool</span>
+        <span class="badge badge--caution">In Production</span>
+        <span class="badge badge--utility">Includes Matrix</span>
+        <span class="label-illustrative">Illustrative</span>
+      </p>
+
+      <h3 style="margin-top:2rem">Callouts</h3>
+      <div class="callout"><span class="callout__label">Note</span><p>Informational context, definitions, or model rules.</p></div>
+      <div class="callout callout--warning"><span class="callout__label">Lock-in warning</span><p>Highlights contractual or technical lock-in risk, attributed to a source.</p></div>
+      <div class="callout callout--caution"><span class="callout__label">Caution</span><p>Illustrative assumptions or unverified items.</p></div>
+      <div class="callout callout--checklist"><span class="callout__label">Buyer checklist</span><ul><li>Confirm license-expiry behavior in writing.</li><li>Require data export terms.</li></ul></div>
+
+      <h3 style="margin-top:2rem">Takeaways box</h3>
+      <div class="takeaways"><h2>Direct answer &amp; key takeaways</h2><p class="direct-answer"><strong>Direct answer:</strong> A quote-ready summary sits directly below the article header.</p><ul><li>Self-contained, citeable facts with inline references.<sup class="cite"><a href="#comp-title-ds">[1]</a></sup></li></ul></div>
+
+      <h3 style="margin-top:2rem">Table with frozen first column</h3>
+      <p class="scroll-hint">Scroll horizontally to see all columns →</p>
+      <div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Sample table">
+        <table class="data">
+          <thead><tr><th scope="col">Line item</th><th scope="col" class="num">Cloud</th><th scope="col" class="num">Hybrid</th><th scope="col" class="num">On-Prem</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sample row A</th><td class="num">$70,500</td><td class="num">$92,400</td><td class="num">$89,900</td><td><span class="badge badge--ok">Open</span></td></tr>
+            <tr><th scope="row">Sample row B</th><td class="num">$21,600</td><td class="num">$7,350</td><td class="num">$10,550</td><td><span class="badge badge--caution">Hybrid</span></td></tr>
+            <tr><th scope="row">Sample row C</th><td class="num">$45,600</td><td class="num">$6,100</td><td class="num">$11,500</td><td><span class="badge badge--risk">Lock-in</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Sample values shown for component demonstration only (illustrative model defaults).</p>
+
+      <h3 style="margin-top:2rem">Cards</h3>
+      <div class="grid grid--3">
+        <article class="card card--link"><div class="card__meta"><span class="badge badge--brand">Pillar</span></div><h3>Card title</h3><p>Card body text in secondary ink.</p><div class="card__foot"><span>8 min read</span><span class="badge badge--utility">TCO Model</span></div></article>
+        <article class="card"><div class="kpi kpi--hybrid"><div class="kpi__label">KPI label</div><div class="kpi__value">$135,250</div><div class="kpi__sub">Direct vendor cash · fully burdened</div></div></article>
+        <article class="card"><h3>Filter pills</h3><div class="filter-group"><button class="filter-pill" type="button" aria-pressed="true">All</button><button class="filter-pill" type="button" aria-pressed="false">Hybrid</button></div></article>
+      </div>
+
+      <h3 style="margin-top:2rem">FAQ disclosure</h3>
+      <div class="faq"><details><summary>How are FAQs displayed?</summary><p>As native <code>&lt;details&gt;</code> disclosures that work without JavaScript and mirror the FAQPage JSON-LD.</p></details></div>
+    </div>
+  </section>
+
+  <section class="section section--band" aria-labelledby="forms-title">
+    <div class="container">
+      <h2 id="forms-title">Forms &amp; lead capture</h2>
+      <div class="grid grid--2">
+        <div class="lead"><h2 style="font-size:1.25rem">Dark lead band</h2><p>Email capture with role selector, honeypot, and status message.</p><form class="lead-form" name="buyers-kit" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you — the Buyer's Kit link is on its way.">
+        <input type="hidden" name="form-name" value="buyers-kit">
+        
+        <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="lead-form__row">
+          <div class="field">
+            <label for="kit-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="kit-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="kit-role">Your role (optional)</label>
+            <select id="kit-role" name="role">
+              <option value="">Select a role</option>
+              <option>Facilities / Operations</option>
+              <option>IT / InfoSec</option>
+              <option>Physical Security</option>
+              <option>Finance / Procurement</option>
+              <option>Integrator / Consultant</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Send me the kit</button>
+        </div>
+        <p class="form-note">Free. No vendor sales calls. Unsubscribe anytime. See our <a href="/about/#privacy">privacy note</a>.</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form></div>
+        <div class="lead lead--light"><h2 style="font-size:1.25rem">Inline light lead card</h2><p>Used inside articles next to the prose column.</p><form class="lead-form" name="buyers-kit-article-inline" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you — the Buyer's Kit link is on its way.">
+        <input type="hidden" name="form-name" value="buyers-kit-article-inline">
+        
+        <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="lead-form__row">
+          <div class="field">
+            <label for="kit-inline-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="kit-inline-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="kit-inline-role">Your role (optional)</label>
+            <select id="kit-inline-role" name="role">
+              <option value="">Select a role</option>
+              <option>Facilities / Operations</option>
+              <option>IT / InfoSec</option>
+              <option>Physical Security</option>
+              <option>Finance / Procurement</option>
+              <option>Integrator / Consultant</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Send me the kit</button>
+        </div>
+        <p class="form-note form-note--light">Free. No vendor sales calls. Unsubscribe anytime. See our <a href="/about/#privacy">privacy note</a>.</p>
+        <p class="form-status form-status--light" role="status" aria-live="polite"></p>
+      </form></div>
+      </div>
+      <h3 style="margin-top:2rem">Inputs</h3>
+      <div class="input-grid" style="max-width:520px">
+        <div class="field"><label for="ds-text">Text input</label><input type="text" id="ds-text" placeholder="Placeholder"></div>
+        <div class="field"><label for="ds-num">Number input</label><input type="number" id="ds-num" value="50"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- BEGIN:FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+        <p>Vendor-neutral, primary-source decision support for access control, CCTV / video surveillance, and physical security buyers.</p>
+        <div class="independence"><strong>Editorial independence:</strong> No vendor pays for placement, rankings, or conclusions. Illustrative models are labeled as such.</div>
+      </div>
+      <div>
+        <h2>Flagship guides</h2>
+        <ul>
+          <li><a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-Year TCO: Cloud vs. Hybrid vs. On-Premises</a></li>
+          <li><a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">Cloud Security Cancellation &amp; Hardware Lock-In Audit</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Cloud cancellation &amp; lock-in matrix</a></li>
+          <li><a href="/articles/unifying-physical-security-enterprise-identity-integration/">Unifying Physical Security with Enterprise Identity</a></li>
+          <li><a href="/articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/">125 kHz Prox &amp; Wiegand to DESFire EV3, Seos &amp; OSDP v2 Migration</a></li>
+          <li><a href="/articles/ndaa-section-889-video-surveillance-compliance/">NDAA Section 889 Video Surveillance Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Decision tools</h2>
+        <ul>
+          <li><a href="/tools/tco-calculator/">5-Year TCO Calculator</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Exit-cost matrix</a></li>
+          <li><a href="/guides/">Guides library</a></li>
+          <li><a href="/assets/downloads/physical-security-buyers-kit.md" download>Buyer's Kit (Markdown)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/about/">About &amp; methodology</a></li>
+          <li><a href="/design-system/">Design system</a></li>
+          <li><a href="/about/#privacy">Privacy note</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Newsletter</h2>
+        <p>Monthly, vendor-neutral briefings on licensing changes, standards, and TCO research.</p>
+        <form class="lead-form" name="newsletter" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thanks — you're on the list.">
+          <input type="hidden" name="form-name" value="newsletter">
+          <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field">
+            <label for="footer-email">Work email</label>
+            <input type="email" id="footer-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <button class="btn btn--primary" type="submit">Subscribe</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Physical Security Brief. Content licensed for citation with attribution.</span>
+      <span>Last site verification: <time datetime="2026-12-28">2026-12-28</time></span>
+    </div>
+  </div>
+</footer>
+<!-- END:FOOTER -->
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

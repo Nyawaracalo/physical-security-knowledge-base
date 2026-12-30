@@ -1,0 +1,7 @@
+# Cloudflare Pages / Netlify redirects
+/articles/physical-security-5-year-tco-cloud-hybrid-on-prem/  /articles/cloud-vs-hybrid-vs-onprem-tco/  301
+/articles/physical-security-5-year-tco-cloud-hybrid-on-prem  /articles/cloud-vs-hybrid-vs-onprem-tco/  301
+/articles/prox-wiegand-to-desfire-seos-osdp-migration-guide/  /articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/  301
+/articles/prox-wiegand-to-desfire-seos-osdp-migration-guide  /articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/  301
+/articles/ndaa-section-889-video-surveillance-compliance-guide/  /articles/ndaa-section-889-video-surveillance-compliance/  301
+/articles/ndaa-section-889-video-surveillance-compliance-guide  /articles/ndaa-section-889-video-surveillance-compliance/  301

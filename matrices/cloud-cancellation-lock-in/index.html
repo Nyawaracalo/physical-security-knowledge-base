@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Security Cancellation &amp; Lock-In Matrix | Physical Security Brief</title>
+  <meta name="description" content="What happens if you cancel a cloud security subscription? Compare Verkada, Meraki MV, Rhombus, Avigilon Alta, Brivo, UniFi and open ONVIF + Mercury hardware lock-in.">
+  <link rel="canonical" href="https://example.com/matrices/cloud-cancellation-lock-in/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Physical Security Brief">
+  <meta property="og:title" content="Cloud Cancellation Lock-In &amp; Exit Cost Matrix">
+  <meta property="og:description" content="Grace periods, post-expiry cloud management, and hardware portability for seven platforms, with primary sources.">
+  <meta property="og:url" content="https://example.com/matrices/cloud-cancellation-lock-in/">
+  <meta property="og:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cloud Cancellation Lock-In &amp; Exit Cost Matrix">
+  <meta name="twitter:description" content="Grace periods, post-expiry behavior, and hardware portability across cloud physical security platforms.">
+  <meta name="twitter:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta name="theme-color" content="#0B1320">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="alternate" type="text/csv" href="/assets/data/cloud-cancellation-lock-in-matrix.csv" title="Matrix CSV">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://example.com/matrices/cloud-cancellation-lock-in/#page",
+      "url": "https://example.com/matrices/cloud-cancellation-lock-in/",
+      "name": "What Happens If You Cancel Your Cloud Physical Security Subscription? Hardware Lock-In & Exit Cost Matrix",
+      "description": "Vendor-by-vendor matrix of licensing architecture, documented grace periods, cloud management after expiry, and outbound hardware portability, from the Article 02 technical audit.",
+      "dateModified": "2026-12-28",
+      "isPartOf": {
+        "@id": "https://example.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://example.com/matrices/cloud-cancellation-lock-in/#dataset"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://example.com/matrices/cloud-cancellation-lock-in/#dataset",
+      "name": "Cloud Physical Security Cancellation & Hardware Lock-In Matrix",
+      "description": "Rows describe platform, licensing architecture, documented grace period or cutoff, cloud management post-expiry, outbound hardware portability, lock-in risk, and primary source.",
+      "creator": {
+        "@id": "https://example.com/#organization"
+      },
+      "dateModified": "2026-12-28",
+      "isBasedOn": "https://example.com/articles/cloud-security-cancellation-hardware-lock-in-audit/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "keywords": [
+        "cloud physical security",
+        "license expiration",
+        "vendor lock-in",
+        "ONVIF",
+        "Mercury",
+        "Verkada",
+        "Cisco Meraki",
+        "Rhombus",
+        "Avigilon Alta",
+        "Brivo"
+      ],
+      "variableMeasured": [
+        "Platform",
+        "Licensing Architecture",
+        "Documented Grace Period / Cutoff",
+        "Cloud Management Post-Expiry",
+        "Outbound Hardware Portability",
+        "Lock-In Risk",
+        "Primary Source"
+      ],
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://example.com/assets/data/cloud-cancellation-lock-in-matrix.csv"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do Verkada cameras work without a license?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. According to Verkada's official license management documentation, valid licenses are required for all active Verkada products to access Verkada Command, and organizations lose access to Command if they do not renew within 30 days after the expiration date. Verkada cameras do not run standalone ONVIF server firmware independent of Command."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when a Cisco Meraki MV camera license expires?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cisco Meraki requires valid licensing for all current products to operate. Under Meraki's Subscription Licensing model, non-compliant devices receive a 30-day grace period before automated enforcement disables management using a Last-In, First-Out (LIFO) order; under legacy Co-Termination, an unrenewed organization faces organization-wide dashboard shutdown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to Rhombus cameras when the subscription ends?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rhombus's EULA Section 10.4 ends the right to use the service at expiry, and cloud management is revoked per the EULA; a technical grace period is not publicly documented. Section 10.5 states that local hardware storage remains encrypted after termination and that decryption keys can be requested in writing for a reasonable fee. Third-party cameras connected through Rhombus Relay stay ONVIF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which cloud security cameras can be reused on another VMS if I cancel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Avigilon Alta provides a documented hardware exit path: Ava cameras can be switched into standalone ONVIF Profile S mode, and Alta cloud-native cameras can be loaded with Avigilon Unity firmware for ONVIF compatibility. Third-party ONVIF Profile T/M cameras behind a cloud gateway keep 100% of the cameras portable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do cloud security vendors keep my data after I cancel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Retention windows vary and can be very short. Brivo's official cancellation documentation states that customer data is permanently deleted 14 days after account cancellation unless legally prohibited. Always export video, credentials, and audit logs before submitting a cancellation notice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I get cloud management convenience without hardware lock-in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pair a cloud-managed software platform with open-standard field hardware: ONVIF Profile T/M cameras and Authentic Mercury Security MP/LP access controllers. Open-platform deployments retain 85%–100% of their hardware value during a software vendor switch."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://example.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Matrices",
+          "item": "https://example.com/guides/#matrices"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cloud Cancellation Lock-In Matrix",
+          "item": "https://example.com/matrices/cloud-cancellation-lock-in/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<!-- BEGIN:HEADER -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Physical Security Brief — home"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="/guides/">Guides</a></li><li><a href="/matrices/cloud-cancellation-lock-in/" aria-current="page">Matrices</a></li><li><a href="/tools/tco-calculator/">TCO Calculator</a></li><li><a href="/design-system/">Design System</a></li><li><a href="/about/">About</a></li><li class="nav__cta"><a class="btn btn--primary btn--sm" href="/#buyers-kit">Get Buyer's Kit</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-haspopup="dialog" aria-label="Search the knowledge base"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search</span></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-dialog__inner">
+    <div class="search-dialog__head">
+      <h2 id="search-dialog-title">Search guides, matrices &amp; tools</h2>
+      <button class="btn btn--secondary btn--sm" type="button" data-search-close>Close</button>
+    </div>
+    <label class="visually-hidden" for="dialog-search-input">Search query</label>
+    <input type="search" id="dialog-search-input" placeholder="e.g. OSDP, NDAA 889, cloud TCO, lock-in" autocomplete="off">
+    <ul class="search-results" id="dialog-search-results" aria-live="polite"></ul>
+  </div>
+</dialog>
+<!-- END:HEADER -->
+<main id="main">
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="/">Home</a></li><li><a href="/guides/#matrices">Matrices</a></li><li aria-current="page">Cloud Cancellation Lock-In</li></ol>
+      </nav>
+      <div class="card__meta"><span class="badge badge--brand">TCO &amp; Vendor Lock-In</span><span class="badge badge--utility">Companion to Flagship 2</span></div>
+      <h1>What Happens If You Cancel Your Cloud Physical Security Subscription? Hardware Lock-In &amp; Exit Cost Matrix</h1>
+      <p>A vendor-by-vendor audit of licensing architecture, documented grace periods, cloud management after expiry, and outbound hardware portability — with the primary source for every row. Companion to the <a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">cloud cancellation &amp; hardware lock-in audit</a>.</p>
+      <dl class="meta-bar">
+        <div><dt>Last verified:</dt><dd><time datetime="2026-12-28">2026-12-28</time></dd></div>
+        <div><dt>Rows:</dt><dd>7</dd></div>
+        <div><dt>Download:</dt><dd><a href="/assets/data/cloud-cancellation-lock-in-matrix.csv" download>CSV</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="answer-title">
+    <div class="container">
+      <div class="takeaways" style="max-width:80ch">
+        <h2 id="answer-title">Direct answer</h2>
+        <p class="direct-answer"><strong>If you cancel a proprietary cloud-managed physical security subscription, your cameras and door controllers do not physically break, but you lose access to the cloud management plane</strong> required to view footage, configure devices, or manage badges — effectively stranding 70% to 100% of proprietary camera and panel hardware capital. Dashboard access is revoked after a vendor-defined grace period: 30 days post-expiration on Verkada Command and Cisco Meraki Subscription compliance enforcement, or immediately upon termination under Rhombus's EULA and Brivo's cancellation terms. Open-platform deployments built on ONVIF Profile S/T/M cameras and Authentic Mercury LP/MP controllers retain 85% to 100% of their hardware value during a software vendor switch. Full audit: <a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">What Happens If You Cancel Your Cloud Security Subscription?</a></p>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="Matrix filters">
+        <div class="filter-group">
+          <button class="filter-pill" type="button" data-matrix-filter="all" aria-pressed="true">All</button>
+          <button class="filter-pill" type="button" data-matrix-filter="proprietary" aria-pressed="false">Proprietary Cloud</button>
+          <button class="filter-pill" type="button" data-matrix-filter="hybrid" aria-pressed="false">Hybrid-Exit Cloud</button>
+          <button class="filter-pill" type="button" data-matrix-filter="zero" aria-pressed="false">Zero-Subscription</button>
+          <button class="filter-pill" type="button" data-matrix-filter="open" aria-pressed="false">Open Platform</button>
+        </div>
+        <div class="toolbar__search">
+          <label class="visually-hidden" for="matrix-search">Filter matrix rows by text</label>
+          <input type="search" id="matrix-search" placeholder="Filter rows, e.g. Meraki, Rhombus, ONVIF">
+        </div>
+        <button class="btn btn--secondary" type="button" id="matrix-export" data-filename="cloud-cancellation-lock-in-matrix.csv">Export CSV</button>
+      </div>
+      <p class="results-count"><span id="matrix-count" aria-live="polite"></span> <span id="matrix-export-status" role="status"></span></p>
+      <h2 id="t1" style="font-size:1.35rem">Table 1: Vendor lock-in &amp; post-expiration behavior (verified 2026-12-28)</h2>
+      <p class="scroll-hint">Scroll horizontally to see all columns →</p>
+      <div class="table-scroll freeze-first" tabindex="0" role="region" aria-labelledby="t1">
+        <table class="data" id="matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">Platform</th>
+              <th scope="col">Licensing Architecture</th>
+              <th scope="col">Documented Grace Period / Cutoff</th>
+              <th scope="col">Cloud Management Post-Expiry</th>
+              <th scope="col">Outbound Hardware Portability</th>
+              <th scope="col">Lock-In Risk</th>
+              <th scope="col">Primary Source</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr data-category="proprietary" data-category-label="Proprietary Cloud"><th scope="row">Verkada<br><span class="badge badge--neutral">Proprietary Cloud</span></th><td>Org / license-group co-termination</td><td>30 days post-expiry to Command lockout (90 days for Overcap)</td><td>Revoked; no footage access, alerts, or badge edits</td><td>Proprietary cameras &amp; AC panels (no standalone ONVIF/Mercury)</td><td><span class="badge badge--risk">High lock-in</span></td><td class="src-cell"><a href="https://help.verkada.com/en/articles/6326326-manage-your-licenses" rel="noopener">Verkada License Docs</a><br><span class="muted">Verified 2026-12-28 (Article 02)</span></td></tr>
+              <tr data-category="proprietary" data-category-label="Proprietary Cloud"><th scope="row">Cisco Meraki MV<br><span class="badge badge--neutral">Proprietary Cloud</span></th><td>Legacy Co-Term transitioning to 1:1 Subscription</td><td>30-day grace period; LIFO device management disablement</td><td>Revoked; Dashboard management disabled</td><td>Proprietary MV cameras (live-only port 9000 RTSP via Dashboard; no ONVIF)</td><td><span class="badge badge--risk">High lock-in</span></td><td class="src-cell"><a href="https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Subscription_Licensing/Subscription_-_License_Compliance_Cloud_Experience" rel="noopener">Meraki Compliance Docs</a><br><span class="muted">Verified 2026-12-28 (Article 02)</span></td></tr>
+              <tr data-category="proprietary" data-category-label="Proprietary Cloud"><th scope="row">Rhombus Systems<br><span class="badge badge--neutral">Proprietary Cloud</span></th><td>Per-device SaaS subscription</td><td>EULA Sec. 10.4 ends use at expiry; technical grace period not publicly documented</td><td>Revoked per EULA</td><td>Native R-series proprietary (SRS over HTTPS); 3rd-party cameras on Relay stay ONVIF</td><td><span class="badge badge--risk">High lock-in</span></td><td class="src-cell"><a href="https://legal.rhombus.com/end-user-tos/eula" rel="noopener">Rhombus EULA</a><br><span class="muted">Verified 2026-12-28 (Article 02, EULA Sec. 10.4–10.5)</span></td></tr>
+              <tr data-category="hybrid" data-category-label="Hybrid-Exit Cloud"><th scope="row">Avigilon Alta<br><span class="badge badge--neutral">Hybrid-Exit Cloud</span></th><td>Per-device 1/3/5/10Y term licenses</td><td>Not publicly documented in help center; confirm in MSA</td><td>Revoked upon license expiry</td><td>Cameras: ONVIF Profile S mode (Ava) or Unity firmware (Alta); ACUs: Proprietary</td><td><span class="badge badge--caution">Medium — partial exit path</span></td><td class="src-cell"><a href="https://beta-aware.docs.alta.avigilon.com/Products/cameras/onvif.htm" rel="noopener">Avigilon Alta ONVIF Docs</a><br><span class="muted">Verified 2026-12-28 (Article 02)</span></td></tr>
+              <tr data-category="hybrid" data-category-label="Hybrid-Exit Cloud"><th scope="row">Brivo Access<br><span class="badge badge--neutral">Hybrid-Exit Cloud</span></th><td>Per-door reseller-managed SaaS</td><td>Access ends upon cancellation; 14-day permanent data deletion</td><td>Revoked; account closed via reseller</td><td>ACS300/6000: Proprietary; Brivo Mercury (LP/MP): 100% portable</td><td><span class="badge badge--caution">Medium — depends on panel</span></td><td class="src-cell"><a href="https://support.brivo.com/s/article/How-do-I-cancel-my-Brivo-Account" rel="noopener">Brivo Cancel Docs</a><br><a href="https://support.brivo.com/s/article/Mercury-Brivo-Mercury-Solutions-FAQs" rel="noopener">Brivo Mercury FAQs</a><br><span class="muted">Verified 2026-12-28 (Article 02)</span></td></tr>
+              <tr data-category="zero" data-category-label="Zero-Subscription Appliance"><th scope="row">Ubiquiti UniFi<br><span class="badge badge--neutral">Zero-Subscription Appliance</span></th><td>$0 mandatory subscription (local NVR/Console)</td><td>N/A (no recurring license expiration)</td><td>Continues indefinitely locally</td><td>Inbound ONVIF supported; native UniFi cameras/Access hubs ecosystem-tied</td><td><span class="badge badge--caution">Low–Medium — ecosystem-tied</span></td><td class="src-cell"><a href="https://help.ui.com/hc/en-us/articles/26301104828439-Third-Party-Cameras-in-UniFi-Protect" rel="noopener">UniFi ONVIF Docs</a><br><span class="muted">Verified 2026-12-28 (Article 02)</span></td></tr>
+              <tr data-category="open" data-category-label="Open Platform"><th scope="row">Open-Platform (ONVIF + Mercury)<br><span class="badge badge--neutral">Open Platform</span></th><td>Perpetual + optional SMA, or open-hardware SaaS</td><td>Local systems run indefinitely if SMA lapses</td><td>Local continues; cloud switches to new VMS/PACS</td><td>85%–100% portable across 20+ VMS &amp; PACS vendors</td><td><span class="badge badge--ok">Low lock-in</span></td><td class="src-cell"><a href="https://www.onvif.org/profiles/" rel="noopener">ONVIF Profiles</a><br><a href="https://support.brivo.com/s/article/Mercury-Brivo-Mercury-Solutions-FAQs" rel="noopener">Mercury FAQs</a><br><span class="muted">Verified 2026-12-28 (Article 02)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note" id="matrix-empty" hidden>No rows match the current filter.</p>
+      <p class="table-note">Lock-in risk badges are derived from the Article 02 audit: <span class="badge badge--risk">High lock-in</span> closed-firmware proprietary cloud, hardware non-portable · <span class="badge badge--caution">Medium</span> documented exit path for some components only, or ecosystem-tied · <span class="badge badge--ok">Low lock-in</span> open-platform hardware, 85%–100% portable. Where a vendor does not publicly disclose a grace period, the row says so. Export CSV downloads the rows currently shown.</p>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="t2">
+    <div class="container">
+      <h2 id="t2">Table 2: Hardware portability by component layer</h2>
+      <p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Hardware portability by component layer"><table class="data"><thead><tr><th scope="col">Hardware Component</th><th scope="col">Proprietary Cloud Stack (e.g., Verkada, Meraki MV, Brivo ACS)</th><th scope="col">Hybrid-Exit Cloud Stack (e.g., Alta Video ONVIF + Brivo Mercury)</th><th scope="col">Open-Platform Stack (ONVIF T/M + Authentic Mercury)</th><th scope="col">Typical Replacement Cost If Stranded (USD)</th></tr></thead><tbody><tr><th scope="row">IP Cameras (Edge Hardware)</th><td>Stranded (0% standalone ONVIF reuse)</td><td>Reusable via ONVIF Profile S mode / Unity firmware (Alta)</td><td>100% reusable across any ONVIF Profile S/T/M VMS</td><td>$600–$1,800 per camera + $250–$500 install</td></tr><tr><th scope="row">Access Control Panels (MDF/IDF)</th><td>Stranded (proprietary firmware)</td><td>100% reusable if Authentic Mercury LP/MP</td><td>100% reusable across 20+ Mercury OEM PACS</td><td>$1,200–$2,800 per 2–4 door panel + re-termination</td></tr><tr><th scope="row">Card Readers (Door Edge)</th><td>Reusable only if standard Wiegand/OSDP without locked keys</td><td>Reusable if open OSDP/Wiegand</td><td>100% reusable with OSDP v2 + customer-owned keys</td><td>$250–$550 per door</td></tr><tr><th scope="row">Door Locks, Strikes, REX, DPS &amp; Cabling</th><td>100% reusable (standard low-voltage DC)</td><td>100% reusable</td><td>100% reusable</td><td>$0 (physical wiring &amp; locks stay intact)</td></tr><tr><th scope="row">Mobile Credentials &amp; App</th><td>Stranded (vendor app must be replaced)</td><td>Stranded (unless Apple/Google Wallet NFC with open keys)</td><td>Portable if issued on open LEAF / customer-keyed Seos/DESFire</td><td>$15–$50 per user in re-badging &amp; IT labor</td></tr></tbody></table></div>
+      <h2 id="t3" style="margin-top:2.5rem">Table 3: Video export &amp; data ownership</h2>
+      <p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Video export and data ownership matrix"><table class="data"><thead><tr><th scope="col">Platform</th><th scope="col">Local Edge Storage Access After Cancellation</th><th scope="col">Cloud Archive / Event Log Retention Post-Cancellation</th><th scope="col">Bulk Export Method Before Cancellation</th><th scope="col">Key Contractual Risk</th></tr></thead><tbody><tr><th scope="row">Verkada</th><td>Encrypted on-camera SSD; inaccessible without Command</td><td>Not publicly documented beyond 30-day lockout; confirm in MSA</td><td>Command clip/archive export &amp; API while active</td><td>Deleting a device to clear Overcap immediately destroys footage</td></tr><tr><th scope="row">Cisco Meraki MV</th><td>Encrypted on-camera SSD; inaccessible without Dashboard</td><td>Not publicly documented; confirm in MSA</td><td>Dashboard export / Cloud Archive export while active</td><td>Co-term expiry locks entire organization simultaneously</td></tr><tr><th scope="row">Rhombus Systems</th><td>Encrypted; EULA Sec. 10.5 allows requesting decryption keys for a reasonable fee</td><td>Purged per standard retention policies at end of License Term</td><td>Console export / Open API while active</td><td>Paying post-termination key-assembly fees &amp; manual decryption</td></tr><tr><th scope="row">Avigilon Alta</th><td>Managed via Alta Video while licensed; reset when switching to ONVIF mode</td><td>Not publicly documented; confirm in MSA</td><td>Alta Video export / API while active</td><td>Switching firmware to Unity/ONVIF requires removing device from deployment</td></tr><tr><th scope="row">Brivo Access</th><td>Local controller cache is operational event buffer only</td><td>Permanently deleted 14 days after cancellation</td><td>Email pro.services@brivo.com for CSV export within 14 days</td><td>Missing the 14-day window causes irreversible audit-log loss</td></tr><tr><th scope="row">Open-Platform (ONVIF + NVR/Hybrid)</th><td>100% customer-owned on local NVR/SAN/NAS (standard MP4/MKV or VMS export)</td><td>Customer controls retention and archive migration</td><td>Direct filesystem/SAN access or standard VMS export</td><td>Minimal; customer retains physical custody of storage</td></tr></tbody></table></div>
+      <h2 id="t4" style="margin-top:2.5rem">Year-5 switching penalty (50 cameras / 20 doors)</h2>
+      <p style="max-width:var(--measure)">Article 02's standardized baseline for this comparison is <strong>$118,500</strong> of initial physical infrastructure (cameras, panels, readers, locks and cabling).</p>
+      <p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Year-5 switching penalty comparison"><table class="data"><thead><tr><th scope="col">Stack (50 cameras / 20 doors)</th><th scope="col">Year-5 Switching Penalty</th><th scope="col">Hardware Salvage</th></tr></thead><tbody><tr><th scope="row">Proprietary Cloud Stack (Proprietary Cameras + Proprietary Panels + Vendor-Keyed Readers)</th><td>$98,500</td><td>Only the $24,000 in door locks and cabling survives — 0% salvage value on cameras and panels</td></tr><tr><th scope="row">Hybrid Exit-Capable Cloud Stack (ONVIF-Flashable Alta Cameras + Authentic Mercury MP/LP Panels)</th><td>$12,250</td><td>~85%–90% hardware salvage</td></tr><tr><th scope="row">Open-Platform Stack (ONVIF Profile T/M Cameras + Authentic Mercury MP/LP + Customer-Keyed OSDP)</th><td>$8,500</td><td>~95%–100% hardware salvage</td></tr></tbody></table></div>
+      <p class="table-note">Source: <a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">Article 02 — cloud security cancellation &amp; hardware lock-in audit</a>, Tables 2–3 and the Year-5 switching penalty comparison.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="howto-title">
+    <div class="container container--narrow prose" style="max-width:var(--measure)">
+      <h2 id="howto-title">How to use this matrix in an RFP</h2>
+      <p><strong>Ask each vendor to confirm, in writing, what happens to hardware, recordings, and door control when the subscription ends.</strong> Then compare those written answers with the vendor documentation linked in the matrix, and price the cost of replacing hardware that cannot be reused.</p>
+      <div class="callout callout--checklist">
+        <span class="callout__label">Buyer checklist</span>
+        <ul>
+          <li>Request the vendor's written license-expiry policy, grace period, and post-cancellation data deletion window.</li>
+          <li>Confirm whether licenses co-terminate and how mid-term additions are priced.</li>
+          <li>Ask whether cameras or controllers can be managed by third-party software, and under which <code>ONVIF</code> profiles.</li>
+          <li>Require export of video, credentials, and event history in documented formats before cancellation.</li>
+          <li>Estimate exit cost as replacement hardware plus migration labor, and add it to 5-year TCO.</li>
+        </ul>
+      </div>
+      <p>Next step: model the financial impact with the <a href="/tools/tco-calculator/">5-Year TCO Calculator</a>, read the <a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-year TCO guide</a>, or review <a href="/articles/unifying-physical-security-enterprise-identity-integration/">identity &amp; SCIM integration</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="mfaq-title">
+    <div class="container container--narrow">
+      <div class="faq">
+        <h2 id="mfaq-title">Frequently asked questions</h2>
+        <details><summary>Do Verkada cameras work without a license?</summary><p>No. According to Verkada&#x27;s official license management documentation, valid licenses are required for all active Verkada products to access Verkada Command, and organizations lose access to Command if they do not renew within 30 days after the expiration date. Verkada cameras do not run standalone ONVIF server firmware independent of Command.</p></details>
+        <details><summary>What happens when a Cisco Meraki MV camera license expires?</summary><p>Cisco Meraki requires valid licensing for all current products to operate. Under Meraki&#x27;s Subscription Licensing model, non-compliant devices receive a 30-day grace period before automated enforcement disables management using a Last-In, First-Out (LIFO) order; under legacy Co-Termination, an unrenewed organization faces organization-wide dashboard shutdown.</p></details>
+        <details><summary>What happens to Rhombus cameras when the subscription ends?</summary><p>Rhombus&#x27;s EULA Section 10.4 ends the right to use the service at expiry, and cloud management is revoked per the EULA; a technical grace period is not publicly documented. Section 10.5 states that local hardware storage remains encrypted after termination and that decryption keys can be requested in writing for a reasonable fee. Third-party cameras connected through Rhombus Relay stay ONVIF.</p></details>
+        <details><summary>Which cloud security cameras can be reused on another VMS if I cancel?</summary><p>Avigilon Alta provides a documented hardware exit path: Ava cameras can be switched into standalone ONVIF Profile S mode, and Alta cloud-native cameras can be loaded with Avigilon Unity firmware for ONVIF compatibility. Third-party ONVIF Profile T/M cameras behind a cloud gateway keep 100% of the cameras portable.</p></details>
+        <details><summary>How long do cloud security vendors keep my data after I cancel?</summary><p>Retention windows vary and can be very short. Brivo&#x27;s official cancellation documentation states that customer data is permanently deleted 14 days after account cancellation unless legally prohibited. Always export video, credentials, and audit logs before submitting a cancellation notice.</p></details>
+        <details><summary>How can I get cloud management convenience without hardware lock-in?</summary><p>Pair a cloud-managed software platform with open-standard field hardware: ONVIF Profile T/M cameras and Authentic Mercury Security MP/LP access controllers. Open-platform deployments retain 85%–100% of their hardware value during a software vendor switch.</p></details>
+      </div>
+      <h2 style="font-size:1.25rem;margin-top:2.5rem">Cite this matrix</h2>
+      <div class="cite-box">
+        <code>Physical Security Brief Editorial Team. (2026). What Happens If You Cancel Your Cloud Physical Security Subscription? Hardware Lock-In & Exit Cost Matrix. Physical Security Brief. https://example.com/matrices/cloud-cancellation-lock-in/ (Last verified: 2026-12-28)</code>
+        <button class="btn btn--secondary btn--sm no-print" type="button" data-copy-citation="Physical Security Brief Editorial Team. (2026). What Happens If You Cancel Your Cloud Physical Security Subscription? Hardware Lock-In & Exit Cost Matrix. Physical Security Brief. https://example.com/matrices/cloud-cancellation-lock-in/ (Last verified: 2026-12-28)" data-status-target="m-copy-status">Copy citation</button>
+      </div>
+      <p class="copy-status" id="m-copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="section section--band" aria-labelledby="mkit-title">
+    <div class="container">
+      <div class="lead">
+        <h2 id="mkit-title">Download the 2026 Physical Security RFP &amp; 5-Year TCO Buyer's Kit</h2>
+        <p>Includes exit, data-export, and renewal-cap clauses you can paste into your RFP.</p>
+        <form class="lead-form" name="buyers-kit-matrix" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you — the Buyer's Kit link is on its way.">
+        <input type="hidden" name="form-name" value="buyers-kit-matrix">
+        
+        <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="lead-form__row">
+          <div class="field">
+            <label for="kit-matrix-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="kit-matrix-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="kit-matrix-role">Your role (optional)</label>
+            <select id="kit-matrix-role" name="role">
+              <option value="">Select a role</option>
+              <option>Facilities / Operations</option>
+              <option>IT / InfoSec</option>
+              <option>Physical Security</option>
+              <option>Finance / Procurement</option>
+              <option>Integrator / Consultant</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Send me the kit</button>
+        </div>
+        <p class="form-note">Free. No vendor sales calls. Unsubscribe anytime. See our <a href="/about/#privacy">privacy note</a>.</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- BEGIN:FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+        <p>Vendor-neutral, primary-source decision support for access control, CCTV / video surveillance, and physical security buyers.</p>
+        <div class="independence"><strong>Editorial independence:</strong> No vendor pays for placement, rankings, or conclusions. Illustrative models are labeled as such.</div>
+      </div>
+      <div>
+        <h2>Flagship guides</h2>
+        <ul>
+          <li><a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-Year TCO: Cloud vs. Hybrid vs. On-Premises</a></li>
+          <li><a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">Cloud Security Cancellation &amp; Hardware Lock-In Audit</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Cloud cancellation &amp; lock-in matrix</a></li>
+          <li><a href="/articles/unifying-physical-security-enterprise-identity-integration/">Unifying Physical Security with Enterprise Identity</a></li>
+          <li><a href="/articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/">125 kHz Prox &amp; Wiegand to DESFire EV3, Seos &amp; OSDP v2 Migration</a></li>
+          <li><a href="/articles/ndaa-section-889-video-surveillance-compliance/">NDAA Section 889 Video Surveillance Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Decision tools</h2>
+        <ul>
+          <li><a href="/tools/tco-calculator/">5-Year TCO Calculator</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Exit-cost matrix</a></li>
+          <li><a href="/guides/">Guides library</a></li>
+          <li><a href="/assets/downloads/physical-security-buyers-kit.md" download>Buyer's Kit (Markdown)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/about/">About &amp; methodology</a></li>
+          <li><a href="/design-system/">Design system</a></li>
+          <li><a href="/about/#privacy">Privacy note</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Newsletter</h2>
+        <p>Monthly, vendor-neutral briefings on licensing changes, standards, and TCO research.</p>
+        <form class="lead-form" name="newsletter" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thanks — you're on the list.">
+          <input type="hidden" name="form-name" value="newsletter">
+          <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field">
+            <label for="footer-email">Work email</label>
+            <input type="email" id="footer-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <button class="btn btn--primary" type="submit">Subscribe</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Physical Security Brief. Content licensed for citation with attribution.</span>
+      <span>Last site verification: <time datetime="2026-12-28">2026-12-28</time></span>
+    </div>
+  </div>
+</footer>
+<!-- END:FOOTER -->
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/matrix.js" defer></script>
+</body>
+</html>

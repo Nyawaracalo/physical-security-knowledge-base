@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Physical Security Brief — Design Tokens
+   All colors, type, spacing, and layout constants live here.
+   Override a token once and every component updates.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --surface-card: #FFFFFF;      /* cards, prose */
+  --surface-canvas: #F8FAFC;    /* page canvas */
+  --surface-band: #F1F5F9;      /* subtle bands, table stripes */
+  --surface-dark: #0B1320;      /* deep security slate: header accents, footer */
+  --surface-dark-2: #111C2E;    /* raised panel on dark */
+
+  /* Ink */
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;         /* AA on #FFFFFF (4.76:1) and #F8FAFC (4.55:1) */
+  --ink-muted-strong: #475569;  /* use for muted text on #F1F5F9 (6.92:1) */
+  --ink-on-dark: #F8FAFC;
+  --ink-on-dark-muted: #CBD5E1;
+
+  /* Brand accent: steel trust blue */
+  --brand: #1D4ED8;
+  --brand-hover: #1E40AF;
+  --brand-soft: #EFF6FF;
+
+  /* Semantic decision / risk tokens */
+  --ok: #047857;        --ok-bg: #ECFDF5;        /* open / compliant / portable */
+  --caution: #B45309;   --caution-bg: #FFFBEB;   /* caution / hybrid / conditional */
+  --risk: #B91C1C;      --risk-bg: #FEF2F2;      /* lock-in / risk */
+  --info: #0369A1;      --info-bg: #F0F9FF;      /* informational note */
+
+  /* Borders */
+  --border: #E2E8F0;        /* hairline */
+  --border-strong: #CBD5E1; /* strong / table rules */
+
+  /* Chart series (distinguishable + color-blind checked by shape/dash too) */
+  --series-cloud: #1D4ED8;
+  --series-hybrid: #B45309;
+  --series-onprem: #047857;
+
+  /* Typography: zero-blocking system stacks.
+     Optional webfonts (Inter, JetBrains Mono) — see DESIGN_SYSTEM.md. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 2.875rem;
+
+  --leading-prose: 1.65;
+  --leading-tight: 1.2;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Layout */
+  --container: 1180px;   /* wide breakout for matrices and charts */
+  --container-narrow: 860px;
+  --measure: 70ch;       /* long-form reading measure (68–72ch) */
+  --header-h: 64px;
+  --toc-w: 250px;
+
+  /* Shape & elevation */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  --focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.35);
+  --transition: 160ms ease;
+}

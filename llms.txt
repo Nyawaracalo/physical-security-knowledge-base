@@ -1,0 +1,28 @@
+# Physical Security Brief
+
+> Vendor-neutral, primary-source decision support for access control, CCTV / video surveillance, and physical security buyers. Illustrative cost models are labeled as such.
+
+## Flagship guides
+
+- [5-Year Total Cost of Ownership (TCO) for Physical Security: Cloud vs. Hybrid vs. On-Premises Models (2026 Buyer's Breakdown)](https://example.com/articles/cloud-vs-hybrid-vs-onprem-tco/): Two illustrative 2026 scenarios (25 cameras / 10 doors and 100 cameras / 40 doors) comparing proprietary cloud, open-hardware hybrid, and on-premises 5-year TCO, including IT labor, retention, and exit costs. (18 min read, last verified 2026-12-28).
+- [What Happens If You Cancel Your Cloud Security Subscription? A Technical Audit of Hardware Lock-In](https://example.com/articles/cloud-security-cancellation-hardware-lock-in-audit/): Vendor-by-vendor audit of grace periods, cloud management lockout, data deletion windows, and outbound hardware portability when a cloud physical security subscription ends. (19 min read, last verified 2026-12-28).
+- [Unifying Physical Security with Enterprise Identity: Architecture Guide for Video, Access Control, Alarms, and Okta / Entra ID SCIM (2026)](https://example.com/articles/unifying-physical-security-enterprise-identity-integration/): Three integration patterns, a reference architecture, SCIM joiner-mover-leaver automation, an IdP capability and gotchas table, protocol reference, and failure-mode playbook. (19 min read, last verified 2026-12-28).
+- [125 kHz Prox & Wiegand Are Obsolete: The 2026 Guide to Migrating to DESFire EV3, Seos, and OSDP v2](https://example.com/articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/): Why cloneable 125 kHz Prox badges and unencrypted Wiegand wiring fail modern audits, how DESFire EV3, LEAF, Seos and mobile credentials compare, Wiegand-to-OSDP v2.2.2 cabling reuse rules, multi-tech readers, a 4-phase zero-downtime cutover playbook, and illustrative migration budgets. (26 min read, last verified 2026-12-28).
+- [NDAA Section 889 Video Surveillance Compliance Guide: Auditing Covered Equipment and Budgeting Rip-and-Replace (2026)](https://example.com/articles/ndaa-section-889-video-surveillance-compliance/): Who must comply with NDAA Section 889 Part A and Part B, 2 CFR 200.216 and the FCC Covered List; covered entities and OEM / HiSilicon SoC traps; a 4-layer fleet audit; compliant replacement tiers; and illustrative rip-and-replace budgets. (22 min read, last verified 2026-12-28).
+
+## Decision tools & matrices
+
+- [Cloud Cancellation Lock-In & Exit Cost Matrix](https://example.com/matrices/cloud-cancellation-lock-in/): Vendor-by-vendor licensing architecture, documented grace periods, cloud management post-expiry, and outbound hardware portability (Verkada, Cisco Meraki MV, Rhombus, Avigilon Alta, Brivo, UniFi, open ONVIF + Mercury), from the Article 02 audit. CSV: https://example.com/assets/data/cloud-cancellation-lock-in-matrix.csv
+- [5-Year Physical Security TCO Calculator](https://example.com/tools/tco-calculator/): Client-side calculator using Article 01's illustrative model (cameras, doors, users, sites, retention, labor and exit toggles). CSV: https://example.com/assets/data/tco-5yr-illustrative-model.csv
+
+## Datasets
+
+- [Illustrative 5-year TCO model, Article 01 Scenarios A & B (CSV)](https://example.com/assets/data/tco-5yr-illustrative-model.csv)
+- [TCO model assumptions (CSV)](https://example.com/assets/data/tco-model-assumptions.csv)
+- [Cloud cancellation lock-in matrix (CSV)](https://example.com/assets/data/cloud-cancellation-lock-in-matrix.csv)
+
+## Site
+
+- [Guides library](https://example.com/guides/)
+- [About & methodology](https://example.com/about/)
+- [Sitemap](https://example.com/sitemap.xml)

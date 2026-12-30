@@ -1,0 +1,125 @@
+[
+  {
+    "title": "5-Year Total Cost of Ownership (TCO) for Physical Security: Cloud vs. Hybrid vs. On-Premises Models (2026 Buyer's Breakdown)",
+    "url": "/articles/cloud-vs-hybrid-vs-onprem-tco/",
+    "type": "Flagship guide",
+    "summary": "Two illustrative 2026 scenarios (25 cameras / 10 doors and 100 cameras / 40 doors) comparing proprietary cloud, open-hardware hybrid, and on-premises 5-year TCO, including IT labor, retention, and exit costs.",
+    "keywords": [
+      "TCO & Procurement",
+      "Includes Matrix",
+      "TCO Model",
+      "5-Year TCO: Cloud vs. Hybrid vs. On-Premises"
+    ],
+    "status": "published"
+  },
+  {
+    "title": "What Happens If You Cancel Your Cloud Security Subscription? A Technical Audit of Hardware Lock-In",
+    "url": "/articles/cloud-security-cancellation-hardware-lock-in-audit/",
+    "type": "Flagship guide",
+    "summary": "Vendor-by-vendor audit of grace periods, cloud management lockout, data deletion windows, and outbound hardware portability when a cloud physical security subscription ends.",
+    "keywords": [
+      "TCO & Vendor Lock-In",
+      "Includes Matrix",
+      "Exit Costs",
+      "Cloud Security Cancellation & Hardware Lock-In Audit"
+    ],
+    "status": "published"
+  },
+  {
+    "title": "Unifying Physical Security with Enterprise Identity: Architecture Guide for Video, Access Control, Alarms, and Okta / Entra ID SCIM (2026)",
+    "url": "/articles/unifying-physical-security-enterprise-identity-integration/",
+    "type": "Flagship guide",
+    "summary": "Three integration patterns, a reference architecture, SCIM joiner-mover-leaver automation, an IdP capability and gotchas table, protocol reference, and failure-mode playbook.",
+    "keywords": [
+      "Identity & System Integration",
+      "Includes Matrix",
+      "Architecture",
+      "Unifying Physical Security with Enterprise Identity"
+    ],
+    "status": "published"
+  },
+  {
+    "title": "125 kHz Prox & Wiegand Are Obsolete: The 2026 Guide to Migrating to DESFire EV3, Seos, and OSDP v2",
+    "url": "/articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/",
+    "type": "Flagship guide",
+    "summary": "Why cloneable 125 kHz Prox badges and unencrypted Wiegand wiring fail modern audits, how DESFire EV3, LEAF, Seos and mobile credentials compare, Wiegand-to-OSDP v2.2.2 cabling reuse rules, multi-tech readers, a 4-phase zero-downtime cutover playbook, and illustrative migration budgets.",
+    "keywords": [
+      "Access Control & Credentials",
+      "Includes Matrix",
+      "Migration Plan",
+      "125 kHz Prox & Wiegand to DESFire EV3, Seos & OSDP v2 Migration"
+    ],
+    "status": "published"
+  },
+  {
+    "title": "NDAA Section 889 Video Surveillance Compliance Guide: Auditing Covered Equipment and Budgeting Rip-and-Replace (2026)",
+    "url": "/articles/ndaa-section-889-video-surveillance-compliance/",
+    "type": "Flagship guide",
+    "summary": "Who must comply with NDAA Section 889 Part A and Part B, 2 CFR 200.216 and the FCC Covered List; covered entities and OEM / HiSilicon SoC traps; a 4-layer fleet audit; compliant replacement tiers; and illustrative rip-and-replace budgets.",
+    "keywords": [
+      "Compliance & NDAA §889",
+      "Includes Matrix",
+      "Decision Tree",
+      "NDAA Section 889 Video Surveillance Compliance"
+    ],
+    "status": "published"
+  },
+  {
+    "title": "Cloud Cancellation Lock-In & Exit Cost Matrix",
+    "url": "/matrices/cloud-cancellation-lock-in/",
+    "type": "Matrix",
+    "summary": "Vendor-by-vendor grace periods, post-expiry cloud management, and hardware portability from the Article 02 audit.",
+    "keywords": [
+      "matrix",
+      "cancellation",
+      "lock-in",
+      "verkada",
+      "meraki",
+      "rhombus",
+      "avigilon",
+      "brivo",
+      "unifi",
+      "onvif",
+      "mercury"
+    ],
+    "status": "published"
+  },
+  {
+    "title": "5-Year Physical Security TCO Calculator",
+    "url": "/tools/tco-calculator/",
+    "type": "Tool",
+    "summary": "Compare proprietary cloud, open-hardware hybrid, and on-premises 5-year TCO with Article 01's illustrative model.",
+    "keywords": [
+      "calculator",
+      "tco",
+      "break-even",
+      "cameras",
+      "doors",
+      "users",
+      "retention"
+    ],
+    "status": "published"
+  },
+  {
+    "title": "Guides, matrices & decision tools",
+    "url": "/guides/",
+    "type": "Library",
+    "summary": "All published guides and tools.",
+    "keywords": [
+      "guides",
+      "library"
+    ],
+    "status": "published"
+  },
+  {
+    "title": "About & methodology",
+    "url": "/about/",
+    "type": "Page",
+    "summary": "Editorial standards and methodology.",
+    "keywords": [
+      "about",
+      "methodology"
+    ],
+    "status": "published"
+  }
+]

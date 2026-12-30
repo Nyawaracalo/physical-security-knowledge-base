@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5-Year Physical Security TCO Calculator | Physical Security Brief</title>
+  <meta name="description" content="Free 5-year TCO calculator for cloud, hybrid and on-premises physical security by cameras, doors, users, sites and retention, using Article 01's illustrative model.">
+  <link rel="canonical" href="https://example.com/tools/tco-calculator/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Physical Security Brief">
+  <meta property="og:title" content="5-Year Physical Security TCO Calculator">
+  <meta property="og:description" content="Compare proprietary cloud, open-hardware hybrid and on-premises 5-year cost with Article 01's illustrative assumptions.">
+  <meta property="og:url" content="https://example.com/tools/tco-calculator/">
+  <meta property="og:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="5-Year Physical Security TCO Calculator">
+  <meta name="twitter:description" content="Compare proprietary cloud, open-hardware hybrid and on-premises 5-year cost with Article 01's illustrative assumptions.">
+  <meta name="twitter:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta name="theme-color" content="#0B1320">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://example.com/tools/tco-calculator/#app",
+      "name": "5-Year Physical Security TCO Calculator",
+      "url": "https://example.com/tools/tco-calculator/",
+      "description": "Client-side calculator comparing 5-year total cost of ownership for proprietary cloud, open-hardware hybrid, and on-premises physical security using the illustrative modeled assumptions of Article 01.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://example.com/#organization"
+      },
+      "isBasedOn": "https://example.com/articles/cloud-vs-hybrid-vs-onprem-tco/",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are the calculator's default costs real vendor prices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are Article 01's illustrative modeled assumptions, built from verified 2026 public pricing benchmarks such as Verkada's December 2026 MSRP and the March 2026 Milestone XProtect price list. They are not vendor quotes: dealer discounts (typically 10%–35% off list), geography, door construction, and labor rates change real totals. Substitute your own written quotes when budgeting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the 5-year total calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For each architecture, direct vendor cash spend = hardware + retention storage increment + installation and infrastructure + five years of software, licenses, SMA and credentials + the Year-4 refresh reserve. Fully burdened TCO adds five years of internal IT labor at $85/hr. Exit-adjusted TCO adds the Year-5 exit / switching cost. With the default Scenario A inputs the exit-adjusted totals are Cloud $185,647, Hybrid $138,100, and On-Prem $162,924, matching Article 01."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do the labor and exit toggles do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unchecking internal IT labor shows direct vendor cash spend, which is how Article 01 compares architectures when in-house IT time is treated as fixed overhead. Unchecking exit cost shows the fully burdened 5-year TCO without Year-5 switching cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does retention change the result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculator adds Article 01's incremental 5-year storage cost above the 30-day baseline, per camera, linearly interpolated between the article's 30-, 90-, and 365-day points. For 25 cameras, moving to 365 days adds $107,500 on proprietary cloud onboard-SSD tiers versus $9,500 hybrid and $8,500 on-premises."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the break-even year mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the first year-end at which the architecture with the lowest 5-year total becomes the lowest cumulative cost, if a different architecture was cheapest at the end of Year 1. In Article 01 Scenario B, on-premises crosses below proprietary cloud in Year 2 ($400,204 vs. $401,908)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share or save my TCO breakdown?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The page URL updates with your cameras, doors, users, sites, retention, and toggle inputs so you can bookmark or share it. You can also download the breakdown as CSV, copy a text summary, or request it by email using the form below the results."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://example.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Decision tools",
+          "item": "https://example.com/guides/#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "5-Year TCO Calculator",
+          "item": "https://example.com/tools/tco-calculator/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<!-- BEGIN:HEADER -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Physical Security Brief — home"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="/guides/">Guides</a></li><li><a href="/matrices/cloud-cancellation-lock-in/">Matrices</a></li><li><a href="/tools/tco-calculator/" aria-current="page">TCO Calculator</a></li><li><a href="/design-system/">Design System</a></li><li><a href="/about/">About</a></li><li class="nav__cta"><a class="btn btn--primary btn--sm" href="/#buyers-kit">Get Buyer's Kit</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-haspopup="dialog" aria-label="Search the knowledge base"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search</span></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-dialog__inner">
+    <div class="search-dialog__head">
+      <h2 id="search-dialog-title">Search guides, matrices &amp; tools</h2>
+      <button class="btn btn--secondary btn--sm" type="button" data-search-close>Close</button>
+    </div>
+    <label class="visually-hidden" for="dialog-search-input">Search query</label>
+    <input type="search" id="dialog-search-input" placeholder="e.g. OSDP, NDAA 889, cloud TCO, lock-in" autocomplete="off">
+    <ul class="search-results" id="dialog-search-results" aria-live="polite"></ul>
+  </div>
+</dialog>
+<!-- END:HEADER -->
+<main id="main">
+  <header class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="/">Home</a></li><li><a href="/guides/#tools">Decision tools</a></li><li aria-current="page">5-Year TCO Calculator</li></ol>
+      </nav>
+      <div class="card__meta"><span class="badge badge--info">Decision tool</span><span class="label-illustrative">Illustrative modeled assumptions (Article 01)</span></div>
+      <h1>5-Year Physical Security TCO Calculator</h1>
+      <p>Compare proprietary cloud (VSaaS/ACaaS), open-hardware hybrid (ONVIF + Mercury), and on-premises enterprise architectures over five years, including internal IT labor, refresh reserves, and Year-5 exit cost. Runs in your browser and uses the same illustrative modeled assumptions as the <a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-year TCO guide</a>.</p>
+      <dl class="meta-bar">
+        <div><dt>Last verified:</dt><dd><time datetime="2026-12-28">2026-12-28</time></dd></div>
+        <div><dt>Model:</dt><dd>Same as <a href="/articles/cloud-vs-hybrid-vs-onprem-tco/#explicit-modeling-assumptions-applied-across-both-scenarios">Article 01 modeling assumptions</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <section class="section" id="calculator" aria-labelledby="calc-title">
+    <div class="container">
+      <h2 id="calc-title" class="visually-hidden">Calculator</h2>
+      <noscript><div class="callout callout--caution"><span class="callout__label">JavaScript required</span><p>The interactive calculator needs JavaScript. The default illustrative results (Scenario A) are shown in the tables below and in the <a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-year TCO guide</a>.</p></div></noscript>
+      <div class="calc">
+        <form class="calc-inputs" id="tco-form" aria-label="TCO calculator inputs">
+          <fieldset>
+            <legend>Your deployment</legend>
+            <div class="input-grid">
+              <div class="field"><label for="in-cameras">Cameras</label><input type="number" id="in-cameras" name="cameras" value="25" min="0" step="1" inputmode="numeric"></div>
+              <div class="field"><label for="in-doors">Access-controlled doors</label><input type="number" id="in-doors" name="doors" value="10" min="0" step="1" inputmode="numeric"></div>
+              <div class="field"><label for="in-users">Credential holders (users)</label><input type="number" id="in-users" name="users" value="150" min="0" step="1" inputmode="numeric"><span class="hint">Drives mobile credential packs, per-user mobile fees, and badges</span></div>
+              <div class="field"><label for="in-sites">Sites</label><input type="number" id="in-sites" name="sites" value="1" min="1" step="1" inputmode="numeric"><span class="hint">Scales per-site hardware, servers, and labor</span></div>
+              <div class="field"><label for="in-retention">Retention (days)</label><input type="number" id="in-retention" name="retention" value="30" min="1" step="1" inputmode="numeric"><span class="hint">30-day baseline; longer retention adds storage cost</span></div>
+              <div class="field field--full"><label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="in-labor" name="labor" checked style="width:18px;height:18px;min-height:0"> Include internal IT / admin labor ($85/hr)</label></div>
+              <div class="field field--full"><label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="in-exit" name="exit" checked style="width:18px;height:18px;min-height:0"> Include exit / switching cost at end of Year 5</label></div>
+            </div>
+          </fieldset>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px" role="group" aria-label="Article 01 scenario presets">
+            <button class="btn btn--secondary btn--sm" type="button" data-preset="25,10,150,1">Scenario A: 25 cams / 10 doors / 1 site</button>
+            <button class="btn btn--secondary btn--sm" type="button" data-preset="100,40,600,4">Scenario B: 100 cams / 40 doors / 4 sites</button>
+          </div>
+          <details class="advanced">
+            <summary>View model assumptions (Article 01 illustrative defaults)</summary>
+            <p class="small muted">These are Article 01's illustrative modeled assumptions, built from verified 2026 public pricing benchmarks. They are not vendor quotes.</p>
+            <p class="scroll-hint">Scroll horizontally to see all columns →</p>
+            <div style="overflow-x:auto"><table class="data"><thead><tr><th scope="col">Assumption (Article 01 illustrative default)</th><th scope="col">Proprietary Cloud</th><th scope="col">Open-Hardware Hybrid</th><th scope="col">On-Premises Enterprise</th></tr></thead><tbody><tr><th scope="row">Camera hardware (USD / camera)</th><td>$1,199 (5MP 30-day dome)</td><td>$750 (5MP ONVIF NDAA dome)</td><td>$750 (5MP ONVIF NDAA dome)</td></tr><tr><th scope="row">Access control hardware</th><td>4-door controller $1,999 (ceil of doors per site ÷ 4; 3 per 10-door site) + reader $349/door</td><td>Mercury controllers $4,500 per 10-door site + OSDP v2 reader $320/door</td><td>Mercury controllers $4,500 per 10-door site + OSDP v2 reader $320/door + DESFire EV3 badges $8/user</td></tr><tr><th scope="row">Site hardware</th><td>—</td><td>Local 30-day hybrid gateway $3,500/site</td><td>NVR/VMS RAID server + Windows/SQL: $7,500 single-site; $6,500/site + $4,500 central server for multi-site</td></tr><tr><th scope="row">Software, licenses &amp; credentials</th><td>$249/cam/yr + $249/door/yr + mobile NFC $199/yr per 20-user pack, Years 1–5</td><td>Hybrid cloud VMS $140/cam/yr + open ACaaS $180/door/yr + mobile $6/user/yr, Years 1–5</td><td>Milestone Pro+ perpetual $524 base + $177/cam + Care Plus $33/cam/yr; PACS perpetual $2,500 base + $150/door + 18%/yr SMA; badge churn 15%/yr</td></tr><tr><th scope="row">Installation &amp; infrastructure</th><td>$600/cam + $1,800/door + $2,500/site PoE/UPS</td><td>$600/cam + $1,800/door + $2,500/site PoE/UPS + $1,000/site gateway commissioning</td><td>$600/cam + $1,800/door + $3,500/site PoE/UPS/rack + $2,500/site commissioning</td></tr><tr><th scope="row">Internal IT / admin labor ($85/hr burdened)</th><td>4 hrs/mo single-site; 10 hrs/mo 4-site</td><td>6 hrs/mo single-site; 16 hrs/mo 4-site</td><td>12 hrs/mo single-site; 32 hrs/mo 4-site</td></tr><tr><th scope="row">Year-4 refresh reserve</th><td>$0</td><td>$800/site HDD reserve</td><td>$2,500/site server/HDD reserve</td></tr><tr><th scope="row">Year-5 exit / switching cost</th><td>$1,050/cam + $1,250/door rip-and-replace (cabling and locks reused)</td><td>Replace gateway $3,500/site + re-commission $150/cam + $200/door</td><td>Replacement VMS/PACS software &amp; re-commission $200/cam + $250/door</td></tr><tr><th scope="row">Retention increment above 30 days (per camera, 5-yr)</th><td>+$1,400 at 90 days; +$4,300 at 365 days</td><td>+$96 at 90 days; +$380 at 365 days</td><td>+$80 at 90 days; +$340 at 365 days</td></tr></tbody></table></div>
+            <p class="small"><a href="/assets/data/tco-model-assumptions.csv" download>Download model assumptions (CSV)</a> · <a href="/assets/data/tco-5yr-illustrative-model.csv" download>Download Scenario A &amp; B results (CSV)</a></p>
+          </details>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btn--secondary btn--sm" type="button" id="tco-reset">Reset to defaults</button>
+            <button class="btn btn--secondary btn--sm" type="button" id="tco-csv">Download CSV</button>
+            <button class="btn btn--secondary btn--sm" type="button" id="tco-copy">Copy summary</button>
+          </div>
+          <p class="copy-status" id="tco-copy-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="calc-results">
+          <div class="kpi-grid" aria-label="Five-year totals">
+          <div class="kpi kpi--cloud" id="kpi-cloud">
+            <div class="kpi__label">Proprietary Cloud (VSaaS/ACaaS)</div>
+            <div class="kpi__value" id="kpi-cloud-total">$185,647</div>
+            <div class="kpi__sub">Direct vendor cash <span id="kpi-cloud-direct">$126,497</span> · Fully burdened, no exit <span id="kpi-cloud-burdened">$146,897</span></div>
+          </div>
+          <div class="kpi kpi--hybrid" id="kpi-hybrid">
+            <div class="kpi__label">Open-Hardware Hybrid (ONVIF + Mercury)</div>
+            <div class="kpi__value" id="kpi-hybrid-total">$138,100</div>
+            <div class="kpi__sub">Direct vendor cash <span id="kpi-hybrid-direct">$98,250</span> · Fully burdened, no exit <span id="kpi-hybrid-burdened">$128,850</span></div>
+          </div>
+          <div class="kpi kpi--onprem" id="kpi-onprem">
+            <div class="kpi__label">On-Premises Enterprise (Milestone Pro+ &amp; Mercury)</div>
+            <div class="kpi__value" id="kpi-onprem-total">$162,924</div>
+            <div class="kpi__sub">Direct vendor cash <span id="kpi-onprem-direct">$94,224</span> · Fully burdened, no exit <span id="kpi-onprem-burdened">$155,424</span></div>
+          </div>
+          </div>
+          <p class="small muted" style="margin-top:-8px">The lowest 5-year total is outlined in green. Defaults reproduce Article 01 Scenario A.</p>
+          <div class="breakeven" id="breakeven"></div>
+          <p class="visually-hidden" id="tco-live" aria-live="polite"></p>
+
+          <div class="panel">
+            <h3>5-year total by architecture</h3>
+            <ul class="legend" aria-hidden="true"><li><span class="swatch" style="background:#475569"></span>Solid = hardware, retention &amp; install</li><li><span class="swatch" style="background:#94A3B8"></span>Software &amp; licenses</li><li><span class="swatch" style="background:#CBD5E1"></span>Labor &amp; refresh</li><li><span class="swatch" style="background:#E2E8F0;border:1px solid #94A3B8"></span>Lightest = exit cost</li></ul>
+            <svg class="chart" id="tco-bars" viewBox="0 0 720 212" role="img" aria-label="Horizontal bar chart of 5-year total cost by architecture"></svg>
+          </div>
+
+          <div class="panel">
+            <h3 id="bd-title">Cost breakdown (USD)</h3>
+            <p class="scroll-hint">Scroll horizontally to see all columns →</p>
+            <div class="table-scroll freeze-first" tabindex="0" role="region" aria-labelledby="bd-title">
+              <table class="data">
+                <thead><tr><th scope="col">Cost category (5-year horizon)</th><th scope="col" class="num">Cloud</th><th scope="col" class="num">Hybrid</th><th scope="col" class="num">On-Prem</th></tr></thead>
+                <tbody><tr><th scope="row">1. Security &amp; server hardware (Year 1)</th><td class="num" id="c-hw-cloud">$39,462</td><td class="num" id="c-hw-hybrid">$29,950</td><td class="num" id="c-hw-onprem">$35,150</td></tr><tr><th scope="row">Retention storage increment above 30 days</th><td class="num" id="c-ret-cloud">$0</td><td class="num" id="c-ret-hybrid">$0</td><td class="num" id="c-ret-onprem">$0</td></tr><tr><th scope="row">2. Installation, cabling, locks &amp; PoE/UPS</th><td class="num" id="c-inst-cloud">$35,500</td><td class="num" id="c-inst-hybrid">$36,500</td><td class="num" id="c-inst-onprem">$39,000</td></tr><tr><th scope="row">3. Software, licenses, SMA &amp; credentials (5-yr)</th><td class="num" id="c-sw-cloud">$51,535</td><td class="num" id="c-sw-hybrid">$31,000</td><td class="num" id="c-sw-onprem">$17,574</td></tr><tr><th scope="row">4. Year-4 refresh reserve</th><td class="num" id="c-refr-cloud">$0</td><td class="num" id="c-refr-hybrid">$800</td><td class="num" id="c-refr-onprem">$2,500</td></tr><tr><th scope="row">Direct vendor cash (excl. IT labor)</th><td class="num" id="c-direct-cloud">$126,497</td><td class="num" id="c-direct-hybrid">$98,250</td><td class="num" id="c-direct-onprem">$94,224</td></tr><tr><th scope="row">5. Internal IT labor (5-yr @ $85/hr)</th><td class="num" id="c-labor-cloud">$20,400</td><td class="num" id="c-labor-hybrid">$30,600</td><td class="num" id="c-labor-onprem">$61,200</td></tr><tr><th scope="row">Fully burdened 5-yr TCO (no exit)</th><td class="num" id="c-burdened-cloud">$146,897</td><td class="num" id="c-burdened-hybrid">$128,850</td><td class="num" id="c-burdened-onprem">$155,424</td></tr><tr><th scope="row">6. Year-5 exit / switching cost</th><td class="num" id="c-exit-cloud">$38,750</td><td class="num" id="c-exit-hybrid">$9,250</td><td class="num" id="c-exit-onprem">$7,500</td></tr><tr><th scope="row">Exit-adjusted 5-yr TCO</th><td class="num"><strong id="c-total-cloud">$185,647</strong></td><td class="num"><strong id="c-total-hybrid">$138,100</strong></td><td class="num"><strong id="c-total-onprem">$162,924</strong></td></tr></tbody>
+              </table>
+            </div>
+            <p class="table-note">Categories follow Article 01's scenario tables. Rows for labor and exit show $0 when their toggle is unchecked.</p>
+          </div>
+
+          <div class="panel">
+            <h3 id="cum-title">Cumulative cost by year (USD, before exit)</h3>
+            <div class="table-scroll freeze-first" tabindex="0" role="region" aria-labelledby="cum-title">
+              <table class="data">
+                <thead><tr><th scope="col">Architecture</th><th scope="col" class="num">Year 1</th><th scope="col" class="num">Year 2</th><th scope="col" class="num">Year 3</th><th scope="col" class="num">Year 4</th><th scope="col" class="num">Year 5</th><th scope="col" class="num">Year 5 + exit</th></tr></thead>
+                <tbody><tr><th scope="row">Cloud</th><td class="num" id="cum-cloud-1">$89,349</td><td class="num" id="cum-cloud-2">$103,736</td><td class="num" id="cum-cloud-3">$118,123</td><td class="num" id="cum-cloud-4">$132,510</td><td class="num" id="cum-cloud-5">$146,897</td><td class="num" id="cum-cloud-exit">$185,647</td></tr><tr><th scope="row">Hybrid</th><td class="num" id="cum-hybrid-1">$78,770</td><td class="num" id="cum-hybrid-2">$91,090</td><td class="num" id="cum-hybrid-3">$103,410</td><td class="num" id="cum-hybrid-4">$116,530</td><td class="num" id="cum-hybrid-5">$128,850</td><td class="num" id="cum-hybrid-exit">$138,100</td></tr><tr><th scope="row">On-Prem</th><td class="num" id="cum-onprem-1">$97,064</td><td class="num" id="cum-onprem-2">$111,029</td><td class="num" id="cum-onprem-3">$124,994</td><td class="num" id="cum-onprem-4">$141,459</td><td class="num" id="cum-onprem-5">$155,424</td><td class="num" id="cum-onprem-exit">$162,924</td></tr></tbody>
+              </table>
+            </div>
+            <p class="table-note">Illustrative model. Cumulative cost includes internal IT labor when that toggle is on; the Year-4 refresh reserve is added in Year 4.</p>
+          </div>
+
+          <div class="lead lead--light" aria-labelledby="save-title">
+            <h2 id="save-title" style="font-size:1.25rem">Send / save this TCO breakdown</h2>
+            <p>Email yourself the Buyer's Kit and keep a record of this scenario. Your current breakdown is attached to the request when a form endpoint is configured.</p>
+            <textarea id="tco-summary-text" name="tco_summary_preview" readonly class="visually-hidden" aria-hidden="true" tabindex="-1"></textarea>
+            <form class="lead-form" name="tco-breakdown" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you — the Buyer's Kit link is on its way.">
+        <input type="hidden" name="form-name" value="tco-breakdown">
+        <input type="hidden" name="tco_breakdown" value="">
+        <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="lead-form__row">
+          <div class="field">
+            <label for="calc-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="calc-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="calc-role">Your role (optional)</label>
+            <select id="calc-role" name="role">
+              <option value="">Select a role</option>
+              <option>Facilities / Operations</option>
+              <option>IT / InfoSec</option>
+              <option>Physical Security</option>
+              <option>Finance / Procurement</option>
+              <option>Integrator / Consultant</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Email my breakdown</button>
+        </div>
+        <p class="form-note form-note--light">Free. No vendor sales calls. Unsubscribe anytime. See our <a href="/about/#privacy">privacy note</a>.</p>
+        <p class="form-status form-status--light" role="status" aria-live="polite"></p>
+      </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="method-title">
+    <div class="container">
+      <div class="prose" style="max-width:var(--measure)">
+        <h2 id="method-title">How the model works</h2>
+        <p><strong>The calculator reproduces Article 01's standardized 5-year TCO model.</strong> For each architecture:</p>
+        <ul>
+          <li><strong>Hardware (Year 1):</strong> cameras, controllers (cloud: 4-door controllers, rounded up per site; hybrid and on-prem: Mercury controllers per 10-door site), readers, gateways or servers, and on-premises DESFire badges.</li>
+          <li><strong>Installation &amp; infrastructure:</strong> $600 per camera and $1,800 per door for all three, plus per-site PoE/UPS, gateway commissioning, or server commissioning.</li>
+          <li><strong>Software, licenses, SMA &amp; credentials:</strong> five years of per-device cloud licenses and mobile credential fees, or on-premises perpetual licenses plus annual SMA and badge churn.</li>
+          <li><strong>Retention:</strong> incremental 5-year storage cost above the 30-day baseline, interpolated from Article 01's 30/90/365-day sensitivity table.</li>
+          <li><strong>Internal IT labor:</strong> monthly admin hours × 12 × $85, with hours interpolated between Article 01's single-site and 4-site assumptions for other site counts.</li>
+          <li><strong>Year-4 refresh</strong> and <strong>Year-5 exit / switching cost</strong> as stated in Article 01.</li>
+        </ul>
+        <p>Direct vendor cash = hardware + retention + installation + software + refresh. Fully burdened TCO adds internal IT labor. Exit-adjusted TCO adds the Year-5 exit cost.</p>
+        <div class="callout callout--caution"><span class="callout__label">Illustrative modeled scenarios</span><p>Article 01 labels these figures as illustrative modeled scenarios built from verified 2026 public pricing. Exact dealer quotes vary by geography, volume discount, door construction, and labor rates. Replace the assumptions with your written quotes before budgeting.</p></div>
+      </div>
+
+      <h3 id="ref-a" style="margin-top:2rem">Reference: Article 01 Scenario A (25 cameras, 10 doors, 150 users, 1 site, 30-day retention)</h3>
+      <p class="scroll-hint">Scroll horizontally to see all columns →</p>
+      <div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Scenario A"><table class="data"><thead><tr><th scope="col">Cost Category (USD, 5-Year Horizon)</th><th scope="col" class="num">Proprietary Cloud (VSaaS/ACaaS)</th><th scope="col" class="num">Open-Hardware Hybrid (ONVIF + Mercury)</th><th scope="col" class="num">On-Premises Enterprise (Milestone Pro+ &amp; Mercury)</th></tr></thead><tbody><tr><th scope="row">1. Security &amp; Server Hardware (Year 1 CapEx)</th><td class="num">$39,462</td><td class="num">$29,950</td><td class="num">$35,150</td></tr><tr><th scope="row">2. Installation, Cabling, Locks &amp; PoE/UPS (Year 1)</th><td class="num">$35,500</td><td class="num">$36,500</td><td class="num">$39,000</td></tr><tr><th scope="row">3. Software, Cloud Licenses, SMA &amp; Credentials (5-Yr Total)</th><td class="num">$51,535</td><td class="num">$31,000</td><td class="num">$17,574</td></tr><tr><th scope="row">4. Mid-Lifecycle Server / Drive Refresh (Year 4)</th><td class="num">$0</td><td class="num">$800</td><td class="num">$2,500</td></tr><tr><th scope="row">Subtotal: Direct Vendor Cash Spend (Excl. Internal IT Labor)</th><td class="num"><strong>$126,497</strong></td><td class="num"><strong>$98,250</strong></td><td class="num"><strong>$94,224</strong></td></tr><tr><th scope="row">5. Internal IT / Security Admin Labor (5-Yr @ $85/hr)</th><td class="num">$20,400</td><td class="num">$30,600</td><td class="num">$61,200</td></tr><tr><th scope="row">5-Year Fully Burdened TCO (No Exit)</th><td class="num"><strong>$146,897</strong></td><td class="num"><strong>$128,850</strong></td><td class="num"><strong>$155,424</strong></td></tr><tr><th scope="row">6. Year-5 Exit / Vendor Switching Cost</th><td class="num">$38,750</td><td class="num">$9,250</td><td class="num">$7,500</td></tr><tr><th scope="row">5-Year Exit-Adjusted TCO (Total Risk-Weighted Cost)</th><td class="num"><strong>$185,647</strong></td><td class="num"><strong>$138,100</strong></td><td class="num"><strong>$162,924</strong></td></tr><tr><th scope="row">5-Year Cost per Endpoint (35 Total, No Exit)</th><td class="num">$4,197</td><td class="num">$3,681</td><td class="num">$4,441</td></tr></tbody></table></div>
+      <h3 id="ref-b" style="margin-top:2rem">Reference: Article 01 Scenario B (100 cameras, 40 doors, 600 users, 4 sites, 30-day retention)</h3>
+      <p class="scroll-hint">Scroll horizontally to see all columns →</p>
+      <div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Scenario B"><table class="data"><thead><tr><th scope="col">Cost Category (USD, 5-Year Horizon)</th><th scope="col" class="num">Proprietary Cloud (VSaaS/ACaaS)</th><th scope="col" class="num">Open-Hardware Hybrid (ONVIF + Mercury)</th><th scope="col" class="num">On-Premises Enterprise (Milestone Pro+ &amp; Mercury)</th></tr></thead><tbody><tr><th scope="row">1. Security &amp; Server Hardware (Year 1 CapEx)</th><td class="num">$157,848</td><td class="num">$119,800</td><td class="num">$141,100</td></tr><tr><th scope="row">2. Installation, Cabling, Locks &amp; PoE/UPS (Year 1)</th><td class="num">$142,000</td><td class="num">$146,000</td><td class="num">$156,000</td></tr><tr><th scope="row">3. Software, Cloud Licenses, SMA &amp; Credentials (5-Yr Total)</th><td class="num">$204,150</td><td class="num">$124,000</td><td class="num">$54,474</td></tr><tr><th scope="row">4. Mid-Lifecycle Server / Drive Refresh (Year 4)</th><td class="num">$0</td><td class="num">$3,200</td><td class="num">$10,000</td></tr><tr><th scope="row">Subtotal: Direct Vendor Cash Spend (Excl. Internal IT Labor)</th><td class="num"><strong>$503,998</strong></td><td class="num"><strong>$393,000</strong></td><td class="num"><strong>$361,574</strong></td></tr><tr><th scope="row">5. Internal IT / Security Admin Labor (5-Yr @ $85/hr)</th><td class="num">$51,000</td><td class="num">$81,600</td><td class="num">$163,200</td></tr><tr><th scope="row">5-Year Fully Burdened TCO (No Exit)</th><td class="num"><strong>$554,998</strong></td><td class="num"><strong>$474,600</strong></td><td class="num"><strong>$524,774</strong></td></tr><tr><th scope="row">6. Year-5 Exit / Vendor Switching Cost</th><td class="num">$155,000</td><td class="num">$37,000</td><td class="num">$30,000</td></tr><tr><th scope="row">5-Year Exit-Adjusted TCO (Total Risk-Weighted Cost)</th><td class="num"><strong>$709,998</strong></td><td class="num"><strong>$511,600</strong></td><td class="num"><strong>$554,774</strong></td></tr><tr><th scope="row">5-Year Cost per Endpoint (140 Total, No Exit)</th><td class="num">$3,964</td><td class="num">$3,390</td><td class="num">$3,748</td></tr></tbody></table></div>
+
+      <div class="prose" style="max-width:var(--measure);margin-top:2rem">
+        <h2 id="calc-sources">Sources</h2>
+        <ul><li><a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">Article 01 — 5-Year TCO for Physical Security (model, scenarios, sensitivity)</a></li><li><a href="https://www.verkada.com/docs/pricing-overview" rel="noopener">Verkada — Pricing &amp; Ordering Information (December 2026 MSRP)</a></li><li><a href="https://help.verkada.com/en/articles/6326326-manage-your-licenses" rel="noopener">Verkada Help Center — Manage Your Licenses</a></li><li><a href="https://www.ingramt.com/media/Milestone_XProtect_Price%20List_March_2026.pdf" rel="noopener">Milestone Systems — XProtect Price List (March 2026, Texas DIR-CPO-6121)</a></li><li><a href="https://campaigns.hidglobal.com/mobile-update" rel="noopener">HID Global — Standardized Mobile Pricing</a></li><li><a href="https://getsafeandsound.com/blog/cctv-camera-installation-cost/" rel="noopener">Safe and Sound Security — Commercial CCTV Camera Installation Cost Guide</a></li><li><a href="https://wcctechgroup.com/commercial-access-control-cost-southern-california/" rel="noopener">WCC Tech Group — Commercial Access Control Cost</a></li><li><a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">Cloud cancellation &amp; hardware lock-in audit (Article 02)</a></li></ul>
+        <p>Related: <a href="/matrices/cloud-cancellation-lock-in/">Cloud cancellation &amp; hardware lock-in matrix</a> · <a href="/articles/unifying-physical-security-enterprise-identity-integration/">Identity &amp; SCIM integration guide</a>.</p>
+      </div>
+      <div class="faq" style="margin-top:2rem">
+        <h2 id="cfaq">Frequently asked questions</h2>
+        <details><summary>Are the calculator&#x27;s default costs real vendor prices?</summary><p>They are Article 01&#x27;s illustrative modeled assumptions, built from verified 2026 public pricing benchmarks such as Verkada&#x27;s December 2026 MSRP and the March 2026 Milestone XProtect price list. They are not vendor quotes: dealer discounts (typically 10%–35% off list), geography, door construction, and labor rates change real totals. Substitute your own written quotes when budgeting.</p></details>
+        <details><summary>How is the 5-year total calculated?</summary><p>For each architecture, direct vendor cash spend = hardware + retention storage increment + installation and infrastructure + five years of software, licenses, SMA and credentials + the Year-4 refresh reserve. Fully burdened TCO adds five years of internal IT labor at $85/hr. Exit-adjusted TCO adds the Year-5 exit / switching cost. With the default Scenario A inputs the exit-adjusted totals are Cloud $185,647, Hybrid $138,100, and On-Prem $162,924, matching Article 01.</p></details>
+        <details><summary>What do the labor and exit toggles do?</summary><p>Unchecking internal IT labor shows direct vendor cash spend, which is how Article 01 compares architectures when in-house IT time is treated as fixed overhead. Unchecking exit cost shows the fully burdened 5-year TCO without Year-5 switching cost.</p></details>
+        <details><summary>How does retention change the result?</summary><p>The calculator adds Article 01&#x27;s incremental 5-year storage cost above the 30-day baseline, per camera, linearly interpolated between the article&#x27;s 30-, 90-, and 365-day points. For 25 cameras, moving to 365 days adds $107,500 on proprietary cloud onboard-SSD tiers versus $9,500 hybrid and $8,500 on-premises.</p></details>
+        <details><summary>What does the break-even year mean?</summary><p>It is the first year-end at which the architecture with the lowest 5-year total becomes the lowest cumulative cost, if a different architecture was cheapest at the end of Year 1. In Article 01 Scenario B, on-premises crosses below proprietary cloud in Year 2 ($400,204 vs. $401,908).</p></details>
+        <details><summary>Can I share or save my TCO breakdown?</summary><p>Yes. The page URL updates with your cameras, doors, users, sites, retention, and toggle inputs so you can bookmark or share it. You can also download the breakdown as CSV, copy a text summary, or request it by email using the form below the results.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- BEGIN:FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+        <p>Vendor-neutral, primary-source decision support for access control, CCTV / video surveillance, and physical security buyers.</p>
+        <div class="independence"><strong>Editorial independence:</strong> No vendor pays for placement, rankings, or conclusions. Illustrative models are labeled as such.</div>
+      </div>
+      <div>
+        <h2>Flagship guides</h2>
+        <ul>
+          <li><a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-Year TCO: Cloud vs. Hybrid vs. On-Premises</a></li>
+          <li><a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">Cloud Security Cancellation &amp; Hardware Lock-In Audit</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Cloud cancellation &amp; lock-in matrix</a></li>
+          <li><a href="/articles/unifying-physical-security-enterprise-identity-integration/">Unifying Physical Security with Enterprise Identity</a></li>
+          <li><a href="/articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/">125 kHz Prox &amp; Wiegand to DESFire EV3, Seos &amp; OSDP v2 Migration</a></li>
+          <li><a href="/articles/ndaa-section-889-video-surveillance-compliance/">NDAA Section 889 Video Surveillance Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Decision tools</h2>
+        <ul>
+          <li><a href="/tools/tco-calculator/">5-Year TCO Calculator</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Exit-cost matrix</a></li>
+          <li><a href="/guides/">Guides library</a></li>
+          <li><a href="/assets/downloads/physical-security-buyers-kit.md" download>Buyer's Kit (Markdown)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/about/">About &amp; methodology</a></li>
+          <li><a href="/design-system/">Design system</a></li>
+          <li><a href="/about/#privacy">Privacy note</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Newsletter</h2>
+        <p>Monthly, vendor-neutral briefings on licensing changes, standards, and TCO research.</p>
+        <form class="lead-form" name="newsletter" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thanks — you're on the list.">
+          <input type="hidden" name="form-name" value="newsletter">
+          <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field">
+            <label for="footer-email">Work email</label>
+            <input type="email" id="footer-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <button class="btn btn--primary" type="submit">Subscribe</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Physical Security Brief. Content licensed for citation with attribution.</span>
+      <span>Last site verification: <time datetime="2026-12-28">2026-12-28</time></span>
+    </div>
+  </div>
+</footer>
+<!-- END:FOOTER -->
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/tco-calculator.js" defer></script>
+</body>
+</html>

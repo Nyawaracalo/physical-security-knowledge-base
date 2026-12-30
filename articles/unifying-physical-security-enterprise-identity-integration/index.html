@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unifying Physical Security with Enterprise Identity &amp; SCIM | Physical Security Brief</title>
+  <meta name="description" content="Neutral 2026 guide to unifying video, access control, alarms and Okta or Microsoft Entra ID SCIM 2.0, with protocols, vendor gotchas and RFP checks.">
+  <link rel="canonical" href="https://example.com/articles/unifying-physical-security-enterprise-identity-integration/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Physical Security Brief">
+  <meta property="og:title" content="Unifying Physical Security with Enterprise Identity: Architecture Guide for Video, Access Control, Alarms, and Okta / Entra ID SCIM (2026)">
+  <meta property="og:description" content="Neutral 2026 guide to unifying video, access control, alarms and Okta or Microsoft Entra ID SCIM 2.0, with protocols, vendor gotchas and RFP checks.">
+  <meta property="og:url" content="https://example.com/articles/unifying-physical-security-enterprise-identity-integration/">
+  <meta property="og:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:modified_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unifying Physical Security with Enterprise Identity &amp; SCIM">
+  <meta name="twitter:description" content="Neutral 2026 guide to unifying video, access control, alarms and Okta or Microsoft Entra ID SCIM 2.0, with protocols, vendor gotchas and RFP checks.">
+  <meta name="twitter:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta name="theme-color" content="#0B1320">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://example.com/articles/unifying-physical-security-enterprise-identity-integration/#article",
+      "headline": "Unifying Physical Security with Enterprise Identity: Architecture Guide for Video, Access Control, Alarms, and Okta / Entra ID SCIM (2026)",
+      "description": "Neutral 2026 architecture guide to unifying video surveillance, access control, intrusion alarms, and Okta or Microsoft Entra ID SCIM 2.0—covering protocols (ONVIF Profile T/M, OSDP v2, SIA DC-09), vendor gotchas, failure modes, and RFP validation.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Physical Security Brief Editorial Team",
+        "url": "https://example.com/about/"
+      },
+      "publisher": {
+        "@id": "https://example.com/#organization"
+      },
+      "mainEntityOfPage": "https://example.com/articles/unifying-physical-security-enterprise-identity-integration/",
+      "proficiencyLevel": "Expert",
+      "articleSection": "Physical Security Architecture & Integration",
+      "wordCount": 6134,
+      "citation": [
+        "https://datatracker.ietf.org/doc/html/rfc7643",
+        "https://datatracker.ietf.org/doc/html/rfc7644",
+        "https://doc.developer.milestonesys.com/mipsdk/gettingstarted/scim_information.html",
+        "https://docs.kisi.io/marketplace/identity_management/scim/microsoft_entra_id",
+        "https://help.verkada.com/en/articles/8349052-azure-ad-scim-integration",
+        "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/how-provisioning-works",
+        "https://support.brivo.com/s/article/Okta-Configure-Identity-Connector-for-Okta",
+        "https://www.avigilon.com/integrations/okta-alta-access",
+        "https://www.genetec.com/a/some-soti-2026",
+        "https://www.genetec.com/product-releases/introducing-clearid-identity-request",
+        "https://www.mercury-security.com/resources/news-insights/why-open-architecture-matters/",
+        "https://www.onvif.org/profiles-2/profile-s/profile-s-deprecation-qna/",
+        "https://www.securityindustry.org/2024/10/31/security-industry-association-releases-version-2-2-2-of-sia-open-supervised-device-protocol-standard/",
+        "https://www.securityindustry.org/2026/12/16/security-industry-association-announces-the-2027-security-megatrends/",
+        "https://www.securityindustry.org/industry-standards/dc-09-2026/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://example.com/articles/unifying-physical-security-enterprise-identity-integration/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does enabling SAML or OIDC SSO automatically revoke a terminated employee's physical badge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SAML 2.0 and OIDC SSO only control interactive logins to web consoles and mobile apps. To automatically deactivate physical RFID/NFC badges and cached mobile credentials upon termination, you must configure SCIM 2.0 provisioning (RFC 7643/7644) from Okta or Microsoft Entra ID so the IdP pushes an inactive status to the access control platform and downstream door controllers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast does Microsoft Entra ID SCIM revoke physical building access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Microsoft Entra ID runs scheduled incremental SCIM provisioning cycles every 20 to 40 minutes, meaning standard revocations take up to 40 minutes plus a few seconds for door controller sync. For involuntary or high-risk terminations, IT should use Entra ID's single-user Provision on demand feature (or an automated SOAR workflow) to revoke physical access in under two minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a unified physical security platform and an integrated stack?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A unified platform runs video surveillance, access control, and alarm management on a single shared database, codebase, and interface. An integrated stack connects separate best-of-breed VMS and PACS products via REST APIs, webhooks, or SDK plugins—offering independent vendor selection at the cost of ongoing plugin compatibility and API maintenance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does ONVIF Profile S deprecation matter for 2026–2027 security architectures?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ONVIF officially ends support for Profile S on March 31, 2027 because Profile S mandates weak username-token authentication. Organizations procuring or integrating IP cameras in 2026 should require ONVIF Profile T (digest authentication and HTTPS/TLS streaming) and ONVIF Profile M (standardized AI analytics metadata and MQTT event transport)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to cloud-managed, SCIM-integrated doors if the internet or Okta goes down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enterprise door controllers cache authorized credentials and schedules locally in non-volatile memory. During a WAN, cloud, or IdP outage, existing valid badges continue opening doors normally and access events buffer locally. However, new badge revocations cannot reach an offline controller until connectivity restores, which is why critical sites deploy dual-WAN (fiber + cellular) failover."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you integrate physical security with a SIEM like Microsoft Sentinel or Splunk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Modern access control and VMS platforms export audit logs, badge events, and analytics alerts via webhooks, REST APIs, or syslog connectors into SIEM platforms. Correlating physical badge swipes with logical VPN or Entra ID sign-ins enables high-confidence detections for impossible travel, credential sharing, and unauthorized after-hours server-room entry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should organizations handle contractors and visitors who do not have Okta or Entra ID accounts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never create permanent, undated local badges for non-employees. Route short-term guests through a visitor management or PIAM system with automatic same-day expiration, and manage recurring contractors via an IdP guest/external directory tier or PIAM workflow enforcing mandatory 90-day sponsor re-attestation."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://example.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://example.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Unifying Physical Security with Enterprise Identity",
+          "item": "https://example.com/articles/unifying-physical-security-enterprise-identity-integration/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<!-- BEGIN:HEADER -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Physical Security Brief — home"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="/guides/">Guides</a></li><li><a href="/matrices/cloud-cancellation-lock-in/">Matrices</a></li><li><a href="/tools/tco-calculator/">TCO Calculator</a></li><li><a href="/design-system/">Design System</a></li><li><a href="/about/">About</a></li><li class="nav__cta"><a class="btn btn--primary btn--sm" href="/#buyers-kit">Get Buyer's Kit</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-haspopup="dialog" aria-label="Search the knowledge base"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search</span></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-dialog__inner">
+    <div class="search-dialog__head">
+      <h2 id="search-dialog-title">Search guides, matrices &amp; tools</h2>
+      <button class="btn btn--secondary btn--sm" type="button" data-search-close>Close</button>
+    </div>
+    <label class="visually-hidden" for="dialog-search-input">Search query</label>
+    <input type="search" id="dialog-search-input" placeholder="e.g. OSDP, NDAA 889, cloud TCO, lock-in" autocomplete="off">
+    <ul class="search-results" id="dialog-search-results" aria-live="polite"></ul>
+  </div>
+</dialog>
+<!-- END:HEADER -->
+<main id="main">
+  <!-- BLOCK 1: Article header -->
+  <header class="article-header">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li aria-current="page">Unifying Physical Security with Enterprise Identity</li>
+        </ol>
+      </nav>
+      <div class="card__meta"><span class="badge badge--brand">Physical Security Architecture &amp; Integration</span><span class="badge badge--utility">Flagship 03</span></div>
+      <h1>Unifying Physical Security with Enterprise Identity: Architecture Guide for Video, Access Control, Alarms, and Okta / Entra ID SCIM (2026)</h1>
+      <p class="article-subtitle">Architecture guide for video, access control, alarms, and Okta / Microsoft Entra ID SCIM.</p>
+      <dl class="meta-bar">
+        <div><dt>Last verified:</dt><dd><time datetime="2026-12-28">2026-12-28</time></dd></div>
+        <div><dt>Author:</dt><dd><a href="/about/">Editorial Team</a></dd></div>
+        <div><dt>Review:</dt><dd>Primary-source check</dd></div>
+        <div><dt>Reading time:</dt><dd>19 minutes</dd></div>
+        <div><dt>Primary sources:</dt><dd><a href="#sources">15</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="container article-layout">
+    <article class="article-main">
+      <details class="toc-mobile">
+        <summary>On this page</summary>
+        <nav aria-label="Table of contents (mobile)" class="toc">
+          <ol>
+              <li><a href="#executive-summary-the-direct-architectural-answer">Executive Summary: The Direct Architectural Answer</a></li>
+              <li><a href="#canonical-definitions">Canonical Definitions</a></li>
+              <li><a href="#the-3-physical-security-integration-architectural-patterns">The 3 Physical Security Integration Architectural Patterns</a></li>
+              <li class="toc-sub"><a href="#pattern-1-single-vendor-unified-cloud-suite">Pattern 1: Single-Vendor Unified Cloud Suite</a></li>
+              <li class="toc-sub"><a href="#pattern-2-open-core-unified-vms-pacs-platform">Pattern 2: Open-Core Unified VMS + PACS Platform</a></li>
+              <li class="toc-sub"><a href="#pattern-3-best-of-breed-api-webhook-mesh">Pattern 3: Best-of-Breed API / Webhook Mesh</a></li>
+              <li class="toc-sub"><a href="#table-1-integration-architecture-pattern-comparison-matrix">Table 1: Integration Architecture Pattern Comparison Matrix</a></li>
+              <li><a href="#reference-architecture-unified-physical-security-enterprise-identity">Reference Architecture: Unified Physical Security &amp; Enterprise Identity</a></li>
+              <li><a href="#automating-joiner-mover-leaver-jml-with-okta-and-microsoft-entra-id-scim">Automating Joiner-Mover-Leaver (JML) with Okta and Microsoft Entra ID SCIM</a></li>
+              <li class="toc-sub"><a href="#separating-authentication-samloidc-from-lifecycle-scim-20">Separating Authentication (SAML/OIDC) from Lifecycle (SCIM 2.0)</a></li>
+              <li class="toc-sub"><a href="#end-to-end-jml-provisioning-deprovisioning-sequence">End-to-End JML Provisioning &amp; Deprovisioning Sequence</a></li>
+              <li class="toc-sub"><a href="#real-world-deprovisioning-latency-sync-mechanics">Real-World Deprovisioning Latency &amp; Sync Mechanics</a></li>
+              <li class="toc-sub"><a href="#group-to-access-level-mapping-contractor-visitor-edge-cases">Group-to-Access-Level Mapping &amp; Contractor / Visitor Edge Cases</a></li>
+              <li class="toc-sub"><a href="#table-2-idp-scim-integration-capabilities-verified-gotchas-across-major-platforms-2026">Table 2: IdP / SCIM Integration Capabilities &amp; Verified Gotchas Across Major Platforms (2026)</a></li>
+              <li><a href="#connecting-access-control-events-to-video-verification-and-intrusion-alarms">Connecting Access Control Events to Video Verification and Intrusion Alarms</a></li>
+              <li class="toc-sub"><a href="#high-value-event-to-video-workflows">High-Value Event-to-Video Workflows</a></li>
+              <li class="toc-sub"><a href="#open-protocols-standards-that-future-proof-integration">Open Protocols &amp; Standards That Future-Proof Integration</a></li>
+              <li class="toc-sub"><a href="#table-3-physical-security-enterprise-identity-protocol-reference-table">Table 3: Physical Security &amp; Enterprise Identity Protocol Reference Table</a></li>
+              <li><a href="#multi-site-network-segmentation-offline-resilience-siem-correlation">Multi-Site Network Segmentation, Offline Resilience &amp; SIEM Correlation</a></li>
+              <li class="toc-sub"><a href="#network-segmentation-best-practices">Network Segmentation Best Practices</a></li>
+              <li class="toc-sub"><a href="#offline-resilience-what-happens-during-a-wan-or-cloud-outage">Offline Resilience: What Happens During a WAN or Cloud Outage?</a></li>
+              <li class="toc-sub"><a href="#siem-audit-log-correlation">SIEM &amp; Audit Log Correlation</a></li>
+              <li><a href="#top-6-real-world-integration-failure-modes-mitigation-playbook">Top 6 Real-World Integration Failure Modes &amp; Mitigation Playbook</a></li>
+              <li class="toc-sub"><a href="#table-4-integration-failure-modes-mitigation-playbook">Table 4: Integration Failure Modes &amp; Mitigation Playbook</a></li>
+              <li><a href="#citeable-graph-chart-concept-specifications">Citeable Graph &amp; Chart Concept Specifications</a></li>
+              <li><a href="#practical-integration-rfp-technical-validation-checklist-it-physical-security">Practical Integration RFP &amp; Technical Validation Checklist (IT + Physical Security)</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#sources">Sources &amp; changelog</a></li>
+          </ol>
+        </nav>
+      </details>
+
+      <!-- BLOCK 2: Answer-first summary, key findings, definitions -->
+      <section class="takeaways" id="executive-summary-the-direct-architectural-answer" aria-labelledby="executive-summary-the-direct-architectural-answer-title"><h2 id="executive-summary-the-direct-architectural-answer-title">Executive Summary: The Direct Architectural Answer</h2><p>Unifying physical security with enterprise identity means treating your Identity Provider (Okta or Microsoft Entra ID) as the single source of truth for who can enter a building, while linking door access events directly to video verification, intrusion alarms, and SIEM logs. Organizations achieve this through one of three architectures: a <strong>Single-Vendor Unified Cloud Suite</strong> (fastest deployment, highest hardware lock-in), an <strong>Open-Core Unified VMS + PACS Platform</strong> (native video/access correlation on open ONVIF and Mercury hardware), or a <strong>Best-of-Breed API/Webhook Mesh</strong> (maximum component flexibility, highest integration maintenance).</p>
+<p>For most mid-market and enterprise multi-site organizations in 2026, the highest-leverage integration milestone is automating Joiner-Mover-Leaver (JML) badge lifecycle via <strong>SCIM 2.0 (RFC 7643/7644)</strong> alongside <strong>SAML 2.0 or OIDC SSO</strong> for administrator consoles, while enforcing open edge standards—<strong>ONVIF Profile T/M</strong>, <strong>SIA OSDP v2 (IEC 60839-11-5)</strong>, and <strong>ANSI/SIA DC-09-2026</strong>—to avoid single-vendor lock-in.</p>
+<h3 id="key-architectural-findings-20252026-primary-data">Key Architectural Findings (2025–2026 Primary Data)</h3>
+<ul><li><strong>IT and physical security have operationally converged:</strong> In the <a href="https://www.genetec.com/a/some-soti-2026" rel="noopener">Genetec 2026 State of Physical Security Report</a> (n = 7,368 professionals worldwide), over <strong>60%</strong> of respondents report that physical security and IT already work together, and <strong>36%</strong> collaborate regularly in day-to-day operations.</li><li><strong>Hybrid environments are the empirical baseline:</strong> In the same Genetec 2026 survey, <strong>97%</strong> of end-user respondents report operating a hybrid cloud physical security environment, meaning identity and event integrations must span on-premises controllers and cloud consoles simultaneously.</li><li><strong>Interoperability is a non-negotiable procurement filter:</strong> In the <a href="https://www.mercury-security.com/resources/news-insights/why-open-architecture-matters/" rel="noopener">Mercury Security 2025 Trends in Access Controllers Report</a>, <strong>76%</strong> of respondents stated interoperability is important because their organizations rely on a wide range of devices and systems.</li><li><strong>Unified platforms and AI-driven integration lead executive priorities:</strong> The <a href="https://www.securityindustry.org/2026/12/16/security-industry-association-announces-the-2027-security-megatrends/" rel="noopener">SIA 2027 Security Megatrends</a> (published December 2026) ranks <em>Intelligent Video Disrupts Intrusion</em> (#3), <em>The Unified Security Experience and the Platform Model</em> (#4), and <em>AI Moves Integration Up the Value Stack</em> (#5) among the top industry shifts.</li><li><strong>SCIM is not instantaneous by default:</strong> Microsoft Entra ID runs incremental SCIM provisioning cycles every <strong>20 to 40 minutes</strong> (documented across <a href="https://learn.microsoft.com/en-us/entra/identity/app-provisioning/how-provisioning-works" rel="noopener">Microsoft Learn</a> and vendor integrations such as <a href="https://docs.kisi.io/marketplace/identity_management/scim/microsoft_entra_id" rel="noopener">Kisi</a>), requiring an explicit on-demand revocation runbook for involuntary terminations.</li><li><strong>Legacy camera authentication is being retired:</strong> ONVIF has formally announced that support for <strong>ONVIF Profile S ends on March 31, 2027</strong> due to weak username-token authentication, recommending migration to <strong>Profile T</strong> (digest authentication / TLS) and <strong>Profile M</strong> (analytics metadata) (<a href="https://www.onvif.org/profiles-2/profile-s/profile-s-deprecation-qna/" rel="noopener">ONVIF Profile S Deprecation Q&amp;A</a>).</li></ul>
+</section>
+      <div class="prose"></div>
+
+      <!-- BLOCK 3–5: Body sections, breakout tables, figures -->
+      <div class="article-body">
+      <h2 id="canonical-definitions">Canonical Definitions</h2>
+<div class="prose"><p>Clear terminology prevents scope misunderstandings between IT security architects and physical security integrators during RFP design.</p>
+<ul><li><strong>Unified Platform vs. Integrated Stack:</strong> A <strong>unified platform</strong> runs video management (VMS), physical access control (PACS), and alarm/intercom management on a single shared codebase, database, and user interface; an <strong>integrated stack</strong> connects separate best-of-breed applications (for example, a standalone VMS and a standalone PACS) through REST APIs, SDK plugins, or event webhooks.</li><li><strong>SCIM 2.0 (System for Cross-domain Identity Management):</strong> SCIM 2.0 is an open IETF standard defined in <a href="https://datatracker.ietf.org/doc/html/rfc7643" rel="noopener">RFC 7643</a> (Core Schema) and <a href="https://datatracker.ietf.org/doc/html/rfc7644" rel="noopener">RFC 7644</a> (Protocol) that automates user and group creation, attribute updates, and deprovisioning between an Identity Provider (IdP) and downstream applications over RESTful JSON APIs.</li><li><strong>SAML 2.0 / OIDC SSO (Single Sign-On):</strong> SAML 2.0 (Security Assertion Markup Language) and OIDC (OpenID Connect) are federated authentication protocols that allow administrators and mobile-credential users to sign into physical security consoles using central IdP credentials and MFA policies, without synchronizing user lifecycle state on their own.</li><li><strong>PIAM (Physical Identity and Access Management):</strong> PIAM is an enterprise governance layer sitting between HR/IdP systems and one or more physical access control systems to enforce policy-based access approvals, compliance audits, visitor/contractor lifecycle rules, and multi-PACS badge reconciliation.</li><li><strong>ONVIF (Open Network Video Interface Forum):</strong> ONVIF is an open industry standard for IP-based physical security interoperability, organized into feature profiles—notably <strong>Profile T</strong> (H.264/H.265 streaming, HTTPS/TLS, motion/tamper events, bidirectional audio) and <strong>Profile M</strong> (analytics metadata for objects, vehicles, license plates, faces, and MQTT event transport), replacing deprecated <strong>Profile S</strong> (end of support March 31, 2027).</li><li><strong>SIA OSDP v2 (Open Supervised Device Protocol):</strong> OSDP v2 (current release v2.2.2; standardized internationally as <strong>IEC 60839-11-5</strong>) is a bidirectional RS-485 communications protocol between card readers and access controllers supporting <strong>AES-128</strong> Secure Channel encryption and continuous supervision, replacing unencrypted legacy Wiegand wiring (<a href="https://www.securityindustry.org/2024/10/31/security-industry-association-releases-version-2-2-2-of-sia-open-supervised-device-protocol-standard/" rel="noopener">SIA OSDP v2.2.2 Release</a>).</li><li><strong>Event-Driven Webhooks &amp; ANSI/SIA DC-09-2026:</strong> <strong>Webhooks</strong> are outbound HTTP POST callbacks triggered in near real time when a physical event occurs (such as a Door Forced Open or invalid credential swipe) to notify SIEM, SOAR, or ticketing tools; <strong>ANSI/SIA DC-09-2026</strong> is the standardized IP alarm reporting protocol used to transmit supervised intrusion and security events from premises equipment to UL-listed central monitoring stations over IP networks (<a href="https://www.securityindustry.org/industry-standards/dc-09-2026/" rel="noopener">SIA DC-09-2026</a>).</li></ul>
+</div>
+<h2 id="the-3-physical-security-integration-architectural-patterns">The 3 Physical Security Integration Architectural Patterns</h2>
+<div class="prose"><p>Choosing the right integration model determines your five-year operational overhead, upgrade velocity, and vendor exit flexibility. Every enterprise deployment falls into one of three structural patterns.</p>
+<h3 id="pattern-1-single-vendor-unified-cloud-suite">Pattern 1: Single-Vendor Unified Cloud Suite</h3>
+<p>A single-vendor unified cloud suite consolidates cameras, door controllers, intercoms, environmental sensors, and cloud alarm monitoring under one SaaS control plane (examples include Verkada Command and Avigilon Alta combining Alta Access and Alta Video).</p>
+<ul><li><strong>How it works:</strong> Edge cameras and door controllers establish outbound TLS connections to the vendor's cloud. Linking a door swipe to a camera clip requires selecting a camera from a dropdown menu—no middleware, no NVR-to-PACS plugin, and no version-matrix testing.</li><li><strong>Identity integration:</strong> Modern cloud suites ship pre-built marketplace connectors for Okta and Microsoft Entra ID supporting both SAML/OIDC SSO and SCIM 2.0 user/group sync.</li><li><strong>Operational reality:</strong> A lean IT team can bring a new branch office online in days, manage firmware automatically from one browser tab, and grant regional office managers scoped RBAC permissions without deploying Windows servers or SQL databases.</li><li><strong>Architectural trade-off:</strong> Deployment speed and operator simplicity are unmatched, but hardware is frequently proprietary or tightly bound to active per-device SaaS subscriptions. Exiting the vendor later often requires replacing edge hardware or forfeiting cloud management.</li></ul>
+<h3 id="pattern-2-open-core-unified-vms-pacs-platform">Pattern 2: Open-Core Unified VMS + PACS Platform</h3>
+<p>An open-core unified platform provides a single software architecture for video, access control, and intrusion monitoring while deliberately decoupling software from proprietary edge hardware (for example, Genetec Security Center / Security Center SaaS paired with ONVIF Profile T/M cameras and Mercury Security controllers).</p>
+<ul><li><strong>How it works:</strong> Video, access control, and intrusion modules share one unified database, client interface, and event engine. Because the edge layer adheres to open standards (ONVIF, OSDP v2, Mercury hardware), organizations can standardize operations across diverse legacy sites acquired via M&amp;A without ripping out existing wiring or cameras.</li><li><strong>Identity integration:</strong> Enterprise platforms combine Active Directory / Entra ID federation with dedicated PIAM or SCIM modules (such as Genetec ClearID SCIM integration with Microsoft Entra ID) to govern cardholder rights, manager approval workflows, and temporary visitor badges.</li><li><strong>Operational reality:</strong> Well-suited for hybrid enterprises—recall that <strong>97%</strong> of end users in Genetec's 2026 survey operate hybrid environments—where headquarters requires on-premises video retention and local failover while regional offices run cloud-managed appliances.</li><li><strong>Architectural trade-off:</strong> Higher initial design and integrator commissioning effort than turnkey cloud suites, but dramatically lower long-term hardware lock-in and stronger governance for regulated industries (finance, healthcare, critical infrastructure).</li></ul>
+<h3 id="pattern-3-best-of-breed-api-webhook-mesh">Pattern 3: Best-of-Breed API / Webhook Mesh</h3>
+<p>A best-of-breed mesh pairs independent category leaders—such as an open-platform VMS (Milestone XProtect), a cloud or enterprise PACS (Brivo Access, Kisi, or LenelS2 OnGuard), an enterprise IdP (Okta or Entra ID), a UL-listed intrusion panel, and a SIEM (Splunk, Microsoft Sentinel, or CrowdStrike Falcon Next-Gen SIEM)—connected via native plugins, REST APIs, and event webhooks.</p>
+<ul><li><strong>How it works:</strong> Each subsystem excels in its domain. The PACS handles SCIM provisioning from the IdP and pushes access events via webhook or plugin to the VMS (creating video bookmarks) and to the SIEM (correlating physical badge swipes with logical VPN logins to detect impossible travel or credential sharing).</li><li><strong>Identity integration:</strong> Because each application maintains its own IdP connector, IT must configure and monitor separate SCIM/SSO integrations for the PACS (cardholders + admins) and the VMS (operators/admins).</li><li><strong>Operational reality:</strong> Organizations with mature security engineering teams can tailor every layer—for example, keeping an existing Milestone XProtect VMS while migrating doors to cloud ACaaS—and replace any single vendor at renewal without touching adjacent subsystems.</li><li><strong>Architectural trade-off:</strong> Maximum flexibility and zero forced suite bundling, but IT and security teams own the integration lifecycle: when one vendor upgrades an API version or deprecates a plugin, cross-system workflows can silently break unless actively monitored.</li></ul>
+<h3 id="table-1-integration-architecture-pattern-comparison-matrix">Table 1: Integration Architecture Pattern Comparison Matrix</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Architectural Dimension</th><th scope="col">Pattern 1: Single-Vendor Unified Cloud Suite</th><th scope="col">Pattern 2: Open-Core Unified VMS + PACS</th><th scope="col">Pattern 3: Best-of-Breed API / Webhook Mesh</th></tr></thead><tbody><tr><th scope="row"><strong>Core Topology</strong></th><td>Single SaaS control plane; vendor-matched edge devices</td><td>Single unified software engine (cloud, hybrid, or on-prem); open edge hardware</td><td>Independent VMS, PACS, intrusion, and IdP linked via plugins/APIs/webhooks</td></tr><tr><th scope="row"><strong>Deployment Speed (Multi-Site)</strong></th><td>Fast (days to weeks; minimal server/middleware setup)</td><td>Moderate (weeks to months; integrator design and commissioning)</td><td>Moderate to Slow (requires cross-vendor testing and API mapping)</td></tr><tr><th scope="row"><strong>Video-to-Access Correlation</strong></th><td>Native (single click; zero plugin maintenance)</td><td>Native (shared database and unified alarm/event engine)</td><td>Plugin or webhook-coupled (must validate on every software upgrade)</td></tr><tr><th scope="row"><strong>Edge Hardware Portability</strong></th><td>Low to Moderate (often proprietary cloud-bound hardware)</td><td>High (ONVIF Profile T/M cameras, Mercury controllers, OSDP v2 readers)</td><td>High (independent selection per layer; swap one subsystem at a time)</td></tr><tr><th scope="row"><strong>Identity (IdP / SCIM) Complexity</strong></th><td>Low (single SCIM + SSO connector for video, doors, and alarms)</td><td>Moderate (unified directory/PIAM module; supports complex approval workflows)</td><td>Moderate to High (separate SSO/SCIM pipelines for PACS vs. VMS vs. visitor tools)</td></tr><tr><th scope="row"><strong>Ongoing Maintenance Burden</strong></th><td>Low (vendor-managed cloud updates)</td><td>Moderate (scheduled firmware/software lifecycle across open devices)</td><td>High (API token rotation, webhook uptime monitoring, version compatibility)</td></tr><tr><th scope="row"><strong>Best-Fit Organization Profile</strong></th><td>Distributed commercial offices, retail, lean IT teams prioritizing speed</td><td>Regulated enterprises, campuses, M&amp;A-heavy portfolios, hybrid mandates</td><td>High-security enterprises with dedicated security engineering / DevSecOps teams</td></tr></tbody></table></div></div>
+<div class="prose"></div>
+<h2 id="reference-architecture-unified-physical-security-enterprise-identity">Reference Architecture: Unified Physical Security &amp; Enterprise Identity</h2>
+<div class="prose"><p>The diagram below illustrates a production-grade hybrid architecture separating the <strong>Enterprise Identity &amp; SecOps Layer</strong>, the <strong>Physical Security Control Plane</strong>, and <strong>Segmented Edge Security VLANs</strong>.</p></div>
+<figure class="figure diagram-figure"><div class="diagram" role="group" aria-label="Architecture diagram"><div class="dg-group"><p class="dg-group-title">Enterprise Identity &amp; SecOps Layer</p><div class="dg-nodes"><span class="dg-node">HRIS (Workday / BambooHR)</span><span class="dg-node">Identity Provider (Okta / Microsoft Entra ID)</span><span class="dg-node">Enterprise SIEM / SOAR (Sentinel / Splunk)</span></div></div><div class="dg-group"><p class="dg-group-title">Physical Security Control Plane (Cloud or Hybrid)</p><div class="dg-nodes"><span class="dg-node">Access Control (PACS / ACaaS)</span><span class="dg-node">Video Management (VMS / VSaaS)</span><span class="dg-node">Intrusion &amp; Alarm Engine</span><span class="dg-node">PIAM / Visitor Management</span></div></div><div class="dg-group"><p class="dg-group-title">Site Edge — Segmented Security VLANs (Outbound TLS / No Inbound Ports)</p><div class="dg-nodes"><span class="dg-node">Door Controllers (Local Credential Cache)</span><span class="dg-node">Readers (SIA OSDP v2 / AES-128)</span><span class="dg-node">IP Cameras (ONVIF Profile T / M)</span><span class="dg-node">Intrusion Panel (ANSI/SIA DC-09-2026)</span><span class="dg-node">UL-Listed Central Monitoring Station</span></div></div><p class="dg-edges-title">Connections</p><ol class="dg-edges"><li><span class="dg-node">HRIS (Workday / BambooHR)</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Identity Provider (Okta / Microsoft Entra ID)</span> <span class="dg-edge-label">Hire / Role Change / Termination</span></li><li><span class="dg-node">Identity Provider (Okta / Microsoft Entra ID)</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Access Control (PACS / ACaaS)</span> <span class="dg-edge-label">SCIM 2.0 (RFC 7643/7644): Users &amp; Groups</span></li><li><span class="dg-node">Identity Provider (Okta / Microsoft Entra ID)</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Access Control (PACS / ACaaS)</span> <span class="dg-edge-label">SAML 2.0 / OIDC SSO: Admin &amp; Mobile Auth</span></li><li><span class="dg-node">Identity Provider (Okta / Microsoft Entra ID)</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Video Management (VMS / VSaaS)</span> <span class="dg-edge-label">SAML 2.0 / OIDC SSO: Operator Auth</span></li><li><span class="dg-node">PIAM / Visitor Management</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Access Control (PACS / ACaaS)</span> <span class="dg-edge-label">Contractor / Visitor Temp Credentials</span></li><li><span class="dg-node">Access Control (PACS / ACaaS)</span> <span class="dg-arrow" aria-hidden="true">↔</span><span class="visually-hidden"> connects to </span><span class="dg-node">Video Management (VMS / VSaaS)</span> <span class="dg-edge-label">Native Event Bus or REST/Webhook: Door Events -&gt; Video Bookmarks</span></li><li><span class="dg-node">Access Control (PACS / ACaaS)</span> <span class="dg-arrow" aria-hidden="true">↔</span><span class="visually-hidden"> connects to </span><span class="dg-node">Intrusion &amp; Alarm Engine</span> <span class="dg-edge-label">Partition Arm/Disarm &amp; Forced-Door Triggers</span></li><li><span class="dg-node">Access Control (PACS / ACaaS)</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Enterprise SIEM / SOAR (Sentinel / Splunk)</span> <span class="dg-edge-label">Audit &amp; Access Logs (Webhook / Syslog / API)</span></li><li><span class="dg-node">Video Management (VMS / VSaaS)</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Enterprise SIEM / SOAR (Sentinel / Splunk)</span> <span class="dg-edge-label">Analytics Alerts (ONVIF Profile M / Webhook)</span></li><li><span class="dg-node">Access Control (PACS / ACaaS)</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Door Controllers (Local Credential Cache)</span> <span class="dg-edge-label">Encrypted Credential Sync (Outbound TLS)</span></li><li><span class="dg-node">Door Controllers (Local Credential Cache)</span> <span class="dg-arrow" aria-hidden="true">↔</span><span class="visually-hidden"> connects to </span><span class="dg-node">Readers (SIA OSDP v2 / AES-128)</span> <span class="dg-edge-label">RS-485 OSDP v2 Secure Channel</span></li><li><span class="dg-node">Video Management (VMS / VSaaS)</span> <span class="dg-arrow" aria-hidden="true">↔</span><span class="visually-hidden"> connects to </span><span class="dg-node">IP Cameras (ONVIF Profile T / M)</span> <span class="dg-edge-label">RTSP over TLS / HTTPS / MQTT Metadata</span></li><li><span class="dg-node">Intrusion &amp; Alarm Engine</span> <span class="dg-arrow" aria-hidden="true">↔</span><span class="visually-hidden"> connects to </span><span class="dg-node">Intrusion Panel (ANSI/SIA DC-09-2026)</span> <span class="dg-edge-label">Supervised IP Link</span></li><li><span class="dg-node">Intrusion Panel (ANSI/SIA DC-09-2026)</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">UL-Listed Central Monitoring Station</span> <span class="dg-edge-label">SIA DC-09 IP Event Reporting + Cellular Failover</span></li></ol></div><details class="dg-source"><summary>Diagram source (Mermaid)</summary><pre><code>    subgraph ID[&quot;Enterprise Identity &amp; SecOps Layer&quot;]
+        HRIS[&quot;HRIS (Workday / BambooHR)&quot;]
+        IDP[&quot;Identity Provider (Okta / Microsoft Entra ID)&quot;]
+        SIEM[&quot;Enterprise SIEM / SOAR (Sentinel / Splunk)&quot;]
+        HRIS --&gt;|&quot;Hire / Role Change / Termination&quot;| IDP
+    end
+    subgraph CP[&quot;Physical Security Control Plane (Cloud or Hybrid)&quot;]
+        PACS[&quot;Access Control (PACS / ACaaS)&quot;]
+        VMS[&quot;Video Management (VMS / VSaaS)&quot;]
+        ALM[&quot;Intrusion &amp; Alarm Engine&quot;]
+        PIAM[&quot;PIAM / Visitor Management&quot;]
+        IDP --&gt;|&quot;SCIM 2.0 (RFC 7643/7644): Users &amp; Groups&quot;| PACS
+        IDP --&gt;|&quot;SAML 2.0 / OIDC SSO: Admin &amp; Mobile Auth&quot;| PACS
+        IDP --&gt;|&quot;SAML 2.0 / OIDC SSO: Operator Auth&quot;| VMS
+        PIAM --&gt;|&quot;Contractor / Visitor Temp Credentials&quot;| PACS
+        PACS &lt;--&gt;|&quot;Native Event Bus or REST/Webhook: Door Events -&gt; Video Bookmarks&quot;| VMS
+        PACS &lt;--&gt;|&quot;Partition Arm/Disarm &amp; Forced-Door Triggers&quot;| ALM
+        PACS --&gt;|&quot;Audit &amp; Access Logs (Webhook / Syslog / API)&quot;| SIEM
+        VMS --&gt;|&quot;Analytics Alerts (ONVIF Profile M / Webhook)&quot;| SIEM
+    end
+    subgraph EDGE[&quot;Site Edge — Segmented Security VLANs (Outbound TLS / No Inbound Ports)&quot;]
+        CTRL[&quot;Door Controllers (Local Credential Cache)&quot;]
+        RDR[&quot;Readers (SIA OSDP v2 / AES-128)&quot;]
+        CAM[&quot;IP Cameras (ONVIF Profile T / M)&quot;]
+        PANEL[&quot;Intrusion Panel (ANSI/SIA DC-09-2026)&quot;]
+        UL[&quot;UL-Listed Central Monitoring Station&quot;]
+        PACS --&gt;|&quot;Encrypted Credential Sync (Outbound TLS)&quot;| CTRL
+        CTRL &lt;--&gt;|&quot;RS-485 OSDP v2 Secure Channel&quot;| RDR
+        VMS &lt;--&gt;|&quot;RTSP over TLS / HTTPS / MQTT Metadata&quot;| CAM
+        ALM &lt;--&gt;|&quot;Supervised IP Link&quot;| PANEL
+        PANEL --&gt;|&quot;SIA DC-09 IP Event Reporting + Cellular Failover&quot;| UL
+    end</code></pre></details></figure>
+<div class="prose"></div>
+<aside class="lead lead--light lead--inline" aria-labelledby="inline-kit-title">
+        <h2 id="inline-kit-title" style="font-size:1.25rem">Get the RFP &amp; 5-Year TCO Buyer's Kit</h2>
+        <p>Contract clauses for exit, data export, and renewal caps, plus a TCO line-item worksheet you can fill with your own quotes.</p>
+        <form class="lead-form" name="buyers-kit-article-inline" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you — the Buyer's Kit link is on its way.">
+        <input type="hidden" name="form-name" value="buyers-kit-article-inline">
+        
+        <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="lead-form__row">
+          <div class="field">
+            <label for="kit-inline-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="kit-inline-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="kit-inline-role">Your role (optional)</label>
+            <select id="kit-inline-role" name="role">
+              <option value="">Select a role</option>
+              <option>Facilities / Operations</option>
+              <option>IT / InfoSec</option>
+              <option>Physical Security</option>
+              <option>Finance / Procurement</option>
+              <option>Integrator / Consultant</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Send me the kit</button>
+        </div>
+        <p class="form-note form-note--light">Free. No vendor sales calls. Unsubscribe anytime. See our <a href="/about/#privacy">privacy note</a>.</p>
+        <p class="form-status form-status--light" role="status" aria-live="polite"></p>
+      </form>
+      </aside>
+<h2 id="automating-joiner-mover-leaver-jml-with-okta-and-microsoft-entra-id-scim">Automating Joiner-Mover-Leaver (JML) with Okta and Microsoft Entra ID SCIM</h2>
+<div class="prose"><p>Eliminating orphaned physical badges is the single highest-ROI security improvement when connecting IT and physical security. When badge provisioning relies on manual IT helpdesk tickets, terminated employees routinely retain building access for hours, days, or weeks—creating an unlogged insider threat and a recurring SOC 2 / ISO 27001 audit finding.</p>
+<h3 id="separating-authentication-samloidc-from-lifecycle-scim-20">Separating Authentication (SAML/OIDC) from Lifecycle (SCIM 2.0)</h3>
+<p>A common architectural misconception is assuming that enabling SAML 2.0 or OIDC SSO automatically revokes physical door access upon termination. <strong>It does not.</strong></p>
+<ul><li><strong>SAML 2.0 / OIDC SSO</strong> governs interactive sign-in to the security management console (for administrators) and initial sign-in to mobile credential apps (for employees). If a user already holds a physical NFC/RFID badge—or a cached mobile credential stored in Apple Wallet, Google Wallet, or a local Bluetooth/NFC app—disabling their SSO login alone does not immediately purge their badge number from the local door controller.</li><li><strong>SCIM 2.0 (RFC 7643/7644)</strong> governs lifecycle state. When HR marks an employee terminated in the HRIS, the IdP sets <code>active: false</code> (or sends a <code>DELETE</code>/<code>PATCH</code> request) to the PACS SCIM endpoint. The PACS then revokes the user's physical and mobile credentials and pushes an updated revocation list down to every connected door controller.</li></ul>
+<h3 id="end-to-end-jml-provisioning-deprovisioning-sequence">End-to-End JML Provisioning &amp; Deprovisioning Sequence</h3></div>
+<figure class="figure diagram-figure"><div class="table-scroll" tabindex="0" role="region" aria-label="Sequence diagram steps"><table class="data seq"><thead><tr><th scope="col">Step</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Message</th></tr></thead><tbody><tr class="seq-note"><th scope="row" colspan="4">JOINER / MOVER FLOW</th></tr><tr><td class="num">1</td><td>HRIS (System of Record)</td><td><span aria-hidden="true">→</span> Okta / Microsoft Entra ID</td><td>New hire or department transfer event</td></tr><tr><td class="num">2</td><td>Okta / Microsoft Entra ID</td><td><span aria-hidden="true">→</span> Okta / Microsoft Entra ID</td><td>Evaluate dynamic group rules (e.g., Site-NYC + Eng)</td></tr><tr><td class="num">3</td><td>Okta / Microsoft Entra ID</td><td><span aria-hidden="true">→</span> Access Control Platform</td><td>SCIM 2.0 POST/PATCH /Users &amp; /Groups</td></tr><tr><td class="num">4</td><td>Access Control Platform</td><td><span aria-hidden="true">→</span> Access Control Platform</td><td>Map IdP Group -&gt; Access Level + Issue Mobile/Badge Credential</td></tr><tr><td class="num">5</td><td>Access Control Platform</td><td><span aria-hidden="true">→</span> Local Door Controller (Edge)</td><td>Push encrypted credential + schedule update (TLS)</td></tr><tr><td class="num">6</td><td>Access Control Platform</td><td><span aria-hidden="true">→</span> Enterprise SIEM</td><td>Emit audit log (UserProvisioned, GroupAssigned)</td></tr><tr class="seq-note"><th scope="row" colspan="4">LEAVER (OFFBOARDING) FLOW</th></tr><tr><td class="num">7</td><td>HRIS (System of Record)</td><td><span aria-hidden="true">→</span> Okta / Microsoft Entra ID</td><td>Termination triggered (Immediate / Scheduled)</td></tr><tr class="seq-branch"><td colspan="4"><em>alt Standard Scheduled Sync (Entra ID)</em></td></tr><tr><td class="num">8</td><td>Okta / Microsoft Entra ID</td><td><span aria-hidden="true">→</span> Access Control Platform</td><td>Incremental SCIM cycle (20-40 min) PATCH active=false</td></tr><tr class="seq-branch"><td colspan="4"><em>else High-Risk Involuntary Termination</em></td></tr><tr><td class="num">9</td><td>Okta / Microsoft Entra ID</td><td><span aria-hidden="true">→</span> Access Control Platform</td><td>On-Demand SCIM Provisioning / Okta Real-Time Push (Seconds)</td></tr><tr><td class="num">10</td><td>Access Control Platform</td><td><span aria-hidden="true">→</span> Access Control Platform</td><td>Revoke mobile + physical credentials immediately</td></tr><tr><td class="num">11</td><td>Access Control Platform</td><td><span aria-hidden="true">→</span> Local Door Controller (Edge)</td><td>Push credential deletion to local cache</td></tr><tr><td class="num">12</td><td>Local Door Controller (Edge)</td><td><span aria-hidden="true">⇢</span> Access Control Platform</td><td>Acknowledge revocation</td></tr><tr><td class="num">13</td><td>Access Control Platform</td><td><span aria-hidden="true">→</span> Enterprise SIEM</td><td>Emit audit log (CredentialRevoked)</td></tr><tr class="seq-note"><th scope="row" colspan="4">POST-TERMINATION ACCESS ATTEMPT</th></tr><tr><td class="num">14</td><td>Local Door Controller (Edge)</td><td><span aria-hidden="true">→</span> Access Control Platform</td><td>Access Denied (Revoked Credential at Door 4)</td></tr><tr><td class="num">15</td><td>Access Control Platform</td><td><span aria-hidden="true">→</span> Video Management (VMS)</td><td>Trigger 30-sec video bookmark (Pre-10s / Post-20s)</td></tr><tr><td class="num">16</td><td>Access Control Platform</td><td><span aria-hidden="true">→</span> Enterprise SIEM</td><td>High-Severity Alert (TerminatedUserBadgeAttempt + Clip URL)</td></tr></tbody></table></div><details class="dg-source"><summary>Diagram source (Mermaid)</summary><pre><code>    autonumber
+    participant HR as HRIS (System of Record)
+    participant IdP as Okta / Microsoft Entra ID
+    participant PACS as Access Control Platform
+    participant Ctrl as Local Door Controller (Edge)
+    participant VMS as Video Management (VMS)
+    participant SIEM as Enterprise SIEM
+    Note over HR,SIEM: JOINER / MOVER FLOW
+    HR-&gt;&gt;IdP: New hire or department transfer event
+    IdP-&gt;&gt;IdP: Evaluate dynamic group rules (e.g., Site-NYC + Eng)
+    IdP-&gt;&gt;PACS: SCIM 2.0 POST/PATCH /Users &amp; /Groups
+    PACS-&gt;&gt;PACS: Map IdP Group -&gt; Access Level + Issue Mobile/Badge Credential
+    PACS-&gt;&gt;Ctrl: Push encrypted credential + schedule update (TLS)
+    PACS-&gt;&gt;SIEM: Emit audit log (UserProvisioned, GroupAssigned)
+    Note over HR,SIEM: LEAVER (OFFBOARDING) FLOW
+    HR-&gt;&gt;IdP: Termination triggered (Immediate / Scheduled)
+    alt Standard Scheduled Sync (Entra ID)
+        IdP-&gt;&gt;PACS: Incremental SCIM cycle (20-40 min) PATCH active=false
+    else High-Risk Involuntary Termination
+        IdP-&gt;&gt;PACS: On-Demand SCIM Provisioning / Okta Real-Time Push (Seconds)
+    end
+    PACS-&gt;&gt;PACS: Revoke mobile + physical credentials immediately
+    PACS-&gt;&gt;Ctrl: Push credential deletion to local cache
+    Ctrl--&gt;&gt;PACS: Acknowledge revocation
+    PACS-&gt;&gt;SIEM: Emit audit log (CredentialRevoked)
+    Note over HR,SIEM: POST-TERMINATION ACCESS ATTEMPT
+    Ctrl-&gt;&gt;PACS: Access Denied (Revoked Credential at Door 4)
+    PACS-&gt;&gt;VMS: Trigger 30-sec video bookmark (Pre-10s / Post-20s)
+    PACS-&gt;&gt;SIEM: High-Severity Alert (TerminatedUserBadgeAttempt + Clip URL)</code></pre></details></figure>
+<div class="prose"><h3 id="real-world-deprovisioning-latency-sync-mechanics">Real-World Deprovisioning Latency &amp; Sync Mechanics</h3>
+<p>Understanding exact IdP timing prevents false confidence during security incident response:</p>
+<ol><li><strong>Microsoft Entra ID Incremental Cycles (20–40 Minutes):</strong> As documented in <a href="https://learn.microsoft.com/en-us/entra/identity/app-provisioning/how-provisioning-works" rel="noopener">Microsoft Learn's Application Provisioning architecture</a> and confirmed in vendor documentation such as <a href="https://docs.kisi.io/marketplace/identity_management/scim/microsoft_entra_id" rel="noopener">Kisi's Microsoft Entra ID SCIM guide</a>, Entra ID runs an initial sync upon activation and subsequent incremental delta cycles every <strong>20 to 40 minutes</strong> depending on tenant and group volume.</li><li><strong>On-Demand Provisioning Limits:</strong> Entra ID supports <strong>Provision on demand</strong> for a single user (pushing a revocation in seconds), which should be mandatory in every involuntary termination SOP. However, <strong>groups cannot be synced on demand</strong> in Entra ID (<a href="https://docs.kisi.io/marketplace/identity_management/scim/microsoft_entra_id" rel="noopener">Kisi Entra ID Docs</a>), meaning bulk role/group changes wait for the next incremental cycle.</li><li><strong>Okta Real-Time Push vs. Scheduled Import:</strong> Okta SCIM 2.0 outbound provisioning pushes user creation, deactivation, and group-membership updates near real time when triggered by lifecycle events, subject to the target PACS API rate limits and downstream controller sync intervals.</li><li><strong>Controller Propagation Latency:</strong> Even after the cloud PACS marks a user inactive, the revocation must traverse the WAN to the site's door controller. In healthy cloud-connected deployments, this takes seconds; if a site's WAN link is down, the cached badge remains valid locally until connectivity restores (see Offline Resilience below).</li></ol>
+<h3 id="group-to-access-level-mapping-contractor-visitor-edge-cases">Group-to-Access-Level Mapping &amp; Contractor / Visitor Edge Cases</h3>
+<p>Clean directory hygiene is essential before turning on SCIM:</p>
+<ul><li><strong>Dedicated Security Groups Over Organizational Units:</strong> Never bind physical door access directly to broad HR distribution lists (e.g., <code>All-Employees</code>). Create dedicated, flat, RBAC-aligned IdP groups following a strict naming convention—such as <code>PHYS-NYC-HQ-General</code>, <code>PHYS-NYC-HQ-ServerRoom</code>, and <code>PHYS-LON-Lab-24x7</code>—so IT admins cannot accidentally grant server-room access when adding someone to a mailing list.</li><li><strong>Avoid Nested Groups:</strong> Many physical access SCIM endpoints do not recursively resolve nested IdP groups, or they silently drop users inside sub-groups. Flatten group memberships in Okta/Entra ID using dynamic membership rules tied to HRIS attributes (<code>officeLocation</code>, <code>department</code>, <code>employeeType</code>).</li><li><strong>Separation of Duties for High-Risk Zones:</strong> For server rooms, cash vaults, or pharmaceutical labs, SCIM alone is often insufficient because an IT helpdesk ticket could add a user to a group without physical security sign-off. Pair SCIM with a <strong>PIAM approval layer</strong> (such as Genetec ClearID or Entra ID Access Packages) requiring dual approval from both the user's manager and the facility security owner before the credential activates.</li><li><strong>Contractors, Vendors, and Visitors (The Non-IdP Gap):</strong> Janitorial crews, HVAC technicians, delivery drivers, and temporary guests rarely hold full Okta or Entra ID licenses. Do not bypass governance by creating permanent "shared" local badges. Instead:<ul><li>Route short-term visitors (1–5 days) through a visitor management / PIAM workflow with <strong>mandatory automatic expiration timestamps</strong> (e.g., expire at 18:00 local time).</li><li>Route recurring contractors through a dedicated IdP external/guest identity tier (such as Entra External ID / B2B or an Okta contractor directory) with a <strong>maximum 90-day renewal attestation</strong> tied to an internal sponsor.</li></ul></li></ul>
+<h3 id="table-2-idp-scim-integration-capabilities-verified-gotchas-across-major-platforms-2026">Table 2: IdP / SCIM Integration Capabilities &amp; Verified Gotchas Across Major Platforms (2026)</h3>
+<p><em>All entries below are verified directly against official vendor documentation as of December 2026.</em></p></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Platform</th><th scope="col">Category</th><th scope="col">SSO Protocols</th><th scope="col">SCIM 2.0 Support</th><th scope="col">Verified Architectural Nuances &amp; Operational Gotchas</th><th scope="col">Primary Documentation</th></tr></thead><tbody><tr><th scope="row"><strong>Verkada Command</strong></th><td>Single-Vendor Unified Cloud</td><td>OIDC (recommended), SAML 2.0</td><td>Yes (Users &amp; Groups)</td><td>Explicitly recommends OIDC over SAML for Entra ID; OIDC is required to enable Enterprise Controlled Encryption (ECE); strict callback URI formatting (no trailing slash).</td><td><a href="https://help.verkada.com/en/articles/8349052-azure-ad-scim-integration" rel="noopener">Verkada Entra ID Docs</a></td></tr><tr><th scope="row"><strong>Brivo Access</strong></th><td>Cloud Access Control (ACaaS)</td><td>SAML 2.0 / Okta &amp; Entra ID Connectors</td><td>Yes (via Identity Connector)</td><td>Included in Professional/Enterprise tiers, <strong>not enabled automatically</strong>—requires Brivo API Support activation and a pre-sync consult to prevent duplicate-user collisions; requires a dedicated Brivo Service Admin ID (not email); separate EU connector for EU database tenants.</td><td><a href="https://support.brivo.com/s/article/Okta-Configure-Identity-Connector-for-Okta" rel="noopener">Brivo Okta Identity Connector</a></td></tr><tr><th scope="row"><strong>Kisi</strong></th><td>Cloud Access Control (ACaaS)</td><td>SAML 2.0 / OIDC SSO</td><td>Yes (<code>api.kisi.io/scim/v2</code>; Users &amp; Groups)</td><td>Requires SSO configured prior to SCIM; supports custom user metadata attribute mapping (<code>metadata.*</code>); Entra ID incremental sync runs every 20–40 min; single-user on-demand sync supported, group on-demand sync not supported.</td><td><a href="https://docs.kisi.io/marketplace/identity_management/scim/microsoft_entra_id" rel="noopener">Kisi Entra ID SCIM Docs</a></td></tr><tr><th scope="row"><strong>Avigilon Alta (Openpath)</strong></th><td>Cloud Unified Access &amp; Video</td><td>SAML 2.0 SSO (Control Center &amp; Mobile App)</td><td>Yes (Okta &amp; Entra ID / OAuth Service Principal)</td><td>Supports Okta SAML SSO for both Alta Control Center admins and mobile access app users, plus automated user/credential sync; verify separate namespace handling (<code>Local</code> vs. IdP) when migrating existing CSV-imported users.</td><td><a href="https://www.avigilon.com/integrations/okta-alta-access" rel="noopener">Avigilon Alta Okta Integration</a></td></tr><tr><th scope="row"><strong>Genetec Security Center / ClearID</strong></th><td>Open-Core Unified VMS + PACS</td><td>Federated IdP / Entra ID / Okta</td><td>Yes (via ClearID SCIM in Security Center SaaS)</td><td>ClearID acts as a unified PIAM layer over Synergis ACS, adding identity request/approval workflows on top of Entra ID SCIM synchronization—ideal for regulated enterprises needing manager sign-off before badge issuance.</td><td><a href="https://www.genetec.com/product-releases/introducing-clearid-identity-request" rel="noopener">Genetec ClearID &amp; SCIM Docs</a></td></tr><tr><th scope="row"><strong>Milestone XProtect</strong></th><td>Open-Platform Enterprise VMS</td><td>External IdP / OIDC Federation</td><td>Yes (XProtect <strong>2025R1 or later</strong>)</td><td><strong>Critical limitation:</strong> Official MIP SDK documentation states <em>"Currently, only user synchronization is supported"</em> (no SCIM group sync); requires PowerShell setup of a client with the <code>scim</code> scope linked to an external provider.</td><td><a href="https://doc.developer.milestonesys.com/mipsdk/gettingstarted/scim_information.html" rel="noopener">Milestone XProtect SCIM Docs</a></td></tr></tbody></table></div></div>
+<div class="prose"></div>
+<h2 id="connecting-access-control-events-to-video-verification-and-intrusion-alarms">Connecting Access Control Events to Video Verification and Intrusion Alarms</h2>
+<div class="prose"><p>Identity automation secures <em>who</em> holds credentials; linking access control to video surveillance and intrusion alarms secures <em>what actually happens at the door</em>.</p>
+<h3 id="high-value-event-to-video-workflows">High-Value Event-to-Video Workflows</h3>
+<p>Instead of forcing operators to scrub hours of footage after an incident, unified or API-coupled systems convert discrete door events into indexed, searchable video clips:</p>
+<ol><li><strong>Door Forced Open (DFO) &amp; Door Held Open (DHO) Bookmarks:</strong> When a door contact opens without a valid badge swipe (DFO) or remains propped past a configurable threshold (e.g., 30 seconds), the PACS immediately triggers the associated entry and exit cameras to bookmark a <strong>pre-event (10–15 sec) and post-event (20–30 sec)</strong> clip and push an alert to the SOC or mobile app.</li><li><strong>Revoked / Invalid Credential Verification:</strong> Pairing an <code>Access Denied — Revoked Credential</code> event with an automatic snapshot or video clip allows security teams to immediately distinguish between a confused former employee, a stolen badge, or a cloning attempt.</li><li><strong>Tailgating &amp; Piggybacking Detection:</strong> Using <strong>ONVIF Profile M</strong> metadata streams (human/body detection and object counting) from an overhead or vestibule camera, the VMS or analytics engine compares the count of people crossing a door threshold against the number of valid PACS badge reads within a 5-second window, flagging tailgating events without requiring proprietary turnstiles at every interior door.</li><li><strong>Intrusion Partition Arming / Disarming &amp; Video-Verified Dispatch:</strong> Integrating the PACS with the intrusion panel enables authorized first-in / last-out cardholders (e.g., double-badging at the main entrance) to disarm or arm specific building partitions—eliminating shared keypad PINs that cannot be attributed to an individual during an audit. Pairing intrusion triggers with live video verification via <strong>ANSI/SIA DC-09-2026</strong> central station links drastically reduces false-alarm dispatch fines, aligning directly with SIA's 2027 Megatrend #3 (<em>Intelligent Video Disrupts Intrusion</em>).</li></ol>
+<h3 id="open-protocols-standards-that-future-proof-integration">Open Protocols &amp; Standards That Future-Proof Integration</h3>
+<p>To avoid building brittle, single-vendor integrations, specify open protocols at every layer of the stack.</p>
+<h3 id="table-3-physical-security-enterprise-identity-protocol-reference-table">Table 3: Physical Security &amp; Enterprise Identity Protocol Reference Table</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Layer</th><th scope="col">Standard / Protocol</th><th scope="col">Governing Body</th><th scope="col">Current Status (2026)</th><th scope="col">Primary Role in Unified Architecture</th><th scope="col">Key Security / Interoperability Requirement</th></tr></thead><tbody><tr><th scope="row"><strong>Identity Provisioning</strong></th><td><strong>SCIM 2.0</strong> (RFC 7643 / 7644)</td><td>IETF</td><td>Active industry standard</td><td>Automated JML user and group lifecycle sync from Okta / Entra ID</td><td>Enforce bearer token rotation, HTTPS/TLS 1.2+, and failure alerting before quarantine</td></tr><tr><th scope="row"><strong>Authentication (SSO)</strong></th><td><strong>OIDC / SAML 2.0</strong></td><td>OpenID Foundation / OASIS</td><td>Active industry standards</td><td>Federated admin console login &amp; mobile credential app authentication</td><td>Require phishing-resistant MFA (FIDO2/WebAuthn) for security admins; prefer OIDC where supported</td></tr><tr><th scope="row"><strong>Reader-to-Controller</strong></th><td><strong>SIA OSDP v2</strong> (v2.2.2 / IEC 60839-11-5)</td><td>SIA / IEC</td><td>Active international standard</td><td>Bidirectional RS-485 reader-to-controller communication</td><td>Mandate OSDP v2 Secure Channel (<strong>AES-128</strong> encryption) + line supervision; reject legacy Wiegand</td></tr><tr><th scope="row"><strong>IP Video Streaming</strong></th><td><strong>ONVIF Profile T</strong></td><td>ONVIF</td><td>Active (Replaces Profile S)</td><td>H.264/H.265 video, HTTPS streaming, motion/tamper events, audio</td><td>Use Profile T with digest auth or TLS; <strong>ONVIF Profile S support ends March 31, 2027</strong></td></tr><tr><th scope="row"><strong>Video Analytics &amp; Events</strong></th><td><strong>ONVIF Profile M</strong></td><td>ONVIF</td><td>Active</td><td>Standardized analytics metadata (person, vehicle, LPR, face) &amp; MQTT events</td><td>Enables vendor-neutral edge AI alerts to trigger PACS/VMS/SIEM rules</td></tr><tr><th scope="row"><strong>Central Station Alarms</strong></th><td><strong>ANSI/SIA DC-09-2026</strong></td><td>ANSI / SIA</td><td>Active (2026 revision)</td><td>Supervised IP alarm reporting from premises panels to UL central stations</td><td>Require AES encryption, dual-path IP + cellular failover, and heartbeat supervision</td></tr><tr><th scope="row"><strong>Cross-App Automation</strong></th><td><strong>REST APIs &amp; Webhooks</strong></td><td>Vendor / OpenAPI</td><td>Active</td><td>Near-real-time event push to SIEM, Slack/Teams, IT ticketing, visitor apps</td><td>Enforce HMAC webhook signature verification, idempotency, and documented rate limits</td></tr></tbody></table></div></div>
+<div class="prose"></div>
+<h2 id="multi-site-network-segmentation-offline-resilience-siem-correlation">Multi-Site Network Segmentation, Offline Resilience &amp; SIEM Correlation</h2>
+<div class="prose"><p>Physical security devices are embedded computers attached directly to corporate networks and physical building perimeters. Unifying them with enterprise identity increases value—and expands the blast radius if network hygiene is neglected.</p>
+<h3 id="network-segmentation-best-practices">Network Segmentation Best Practices</h3>
+<ul><li><strong>Dedicated Security VLANs:</strong> Isolate IP cameras, door controllers, and intercoms onto dedicated VLANs (<code>VLAN-CAM</code>, <code>VLAN-PACS</code>) with zero direct routing to corporate user workstations or guest Wi-Fi.</li><li><strong>Port-Level Authentication (IEEE 802.1X) &amp; MAC Locking:</strong> Outdoor cameras and exterior intercoms represent exposed Ethernet drops. Enforce 802.1X certificate-based port authentication (or strict port-security + VLAN ACLs where legacy devices lack 802.1X supplicants) so an attacker cannot unplug a parking-lot camera and gain corporate LAN access.</li><li><strong>Outbound-Only TLS Connections:</strong> Modern cloud and hybrid controllers should communicate outbound over TCP 443 (TLS 1.2/1.3) to allowlisted vendor endpoints. Never open inbound firewall ports (<code>port forwarding</code>) to NVRs or door controllers.</li><li><strong>Time Synchronization (NTP/NTS):</strong> Accurate correlation between a PACS badge swipe, a VMS video frame, and a SIEM authentication log requires every controller, camera, and server to sync against the same internal NTP stratum source (sub-second drift tolerance).</li></ul>
+<h3 id="offline-resilience-what-happens-during-a-wan-or-cloud-outage">Offline Resilience: What Happens During a WAN or Cloud Outage?</h3>
+<p>A frequent IT objection to cloud-managed access control and SCIM-driven identity is: <em>"If our ISP or Okta goes down, are employees locked out?"</em></p>
+<p>In properly architected enterprise systems, <strong>no</strong>:</p>
+<ul><li><strong>Local Controller Caching:</strong> Enterprise door controllers (such as Mercury LP/MP series or modern cloud-managed edge controllers) cache authorized credential lists, access schedules, and holidays locally in non-volatile memory. During a WAN or IdP outage, existing valid badges continue unlocking doors normally, and access events are buffered locally until connectivity restores.</li><li><strong>The Real Risk During Outages:</strong> While <em>existing</em> employees are not locked out, <strong>new revocations cannot reach an offline controller</strong>. If a site loses WAN connectivity simultaneously with a high-risk termination, the local controller retains the stale cache until the link returns. High-security sites mitigate this with <strong>dual-WAN failover (fiber + 5G/LTE cellular)</strong> on the security VLAN gateway.</li></ul>
+<h3 id="siem-audit-log-correlation">SIEM &amp; Audit Log Correlation</h3>
+<p>Exporting physical access and video admin logs into your enterprise SIEM (via native connector, webhook, or syslog/API polling) unlocks high-signal security detections impossible in siloed tools:</p>
+<ul><li><strong>Impossible Travel / Credential Sharing:</strong> Correlate a physical badge swipe in London with an interactive VPN or Entra ID login from Chicago 10 minutes later.</li><li><strong>After-Hours Server Room Access Without a Change Ticket:</strong> Flag physical entry into MDF/IDF closets outside maintenance windows when no corresponding ServiceNow/Jira change ticket is open.</li><li><strong>Admin Privilege Abuse:</strong> Alert when a physical security administrator exports bulk video clips, disables a camera, or manually overrides a SCIM-managed user's access level.</li><li><strong>API Rate Limit &amp; Webhook Health Monitoring:</strong> Track HTTP 429 (Too Many Requests) and 5xx responses on integration endpoints so a burst of bulk HR updates or camera motion alerts does not silently drop high-priority access revocations.</li></ul>
+</div>
+<h2 id="top-6-real-world-integration-failure-modes-mitigation-playbook">Top 6 Real-World Integration Failure Modes &amp; Mitigation Playbook</h2>
+<div class="prose"><p>Most physical security integration failures are not dramatic software crashes—they are silent configuration drifts discovered months later during an audit or security incident.</p>
+<h3 id="table-4-integration-failure-modes-mitigation-playbook">Table 4: Integration Failure Modes &amp; Mitigation Playbook</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">#</th><th scope="col">Failure Mode</th><th scope="col">Root Cause</th><th scope="col">Security / Operational Impact</th><th scope="col">Proven Architectural Mitigation</th></tr></thead><tbody><tr><th scope="row"><strong>1</strong></th><td><strong>Silent SCIM Quarantine / Expired Token</strong></td><td>Expired SCIM bearer token, rotated service-account password, or repeated target 4xx/5xx errors; Microsoft Entra ID places jobs in quarantine and auto-disables them after 4 weeks (<a href="https://learn.microsoft.com/en-us/entra/identity/app-provisioning/how-provisioning-works" rel="noopener">Microsoft Learn</a>).</td><td>New hires cannot enter buildings; <strong>terminated employees remain active indefinitely</strong> without anyone noticing.</td><td>Configure mandatory Entra ID/Okta provisioning failure alerts to a monitored SecOps/IT distribution list; automate token rotation calendar reminders; run a weekly automated reconciliation script comparing active IdP users vs. active PACS users.</td></tr><tr><th scope="row"><strong>2</strong></th><td><strong>Duplicate-User / Namespace Collisions on Initial Sync</strong></td><td>Enabling SCIM on a PACS that already contains manually created or CSV-imported cardholders whose email/UPN or external ID does not match the IdP schema (explicitly flagged in <a href="https://support.brivo.com/s/article/Okta-Configure-Identity-Connector-for-Okta" rel="noopener">Brivo's Okta guide</a>).</td><td>Users end up with two profiles—SCIM revokes the synced profile upon termination while the legacy local profile (and physical badge) stays active.</td><td>Conduct a pre-sync directory audit; normalize <code>userName</code>/<code>email</code> matching attributes; test SCIM in a staging group of 10 users first; explicitly purge or link legacy local accounts before broad rollout.</td></tr><tr><th scope="row"><strong>3</strong></th><td><strong>20–40 Minute Revocation Lag on Involuntary Termination</strong></td><td>Relying solely on Microsoft Entra ID's standard incremental SCIM cycle (20–40 min) during a contentious firing.</td><td>Terminated employee can re-enter sensitive facilities or server rooms during the sync window.</td><td>Embed <strong>Entra ID "Provision on demand"</strong> (single-user push) or an automated HR-triggered SOAR playbook into the involuntary termination checklist; verify controller sync confirmation before the HR exit meeting concludes.</td></tr><tr><th scope="row"><strong>4</strong></th><td><strong>Nested Group Flattening &amp; Sync Loops</strong></td><td>Assigning access via nested IdP groups not resolved by the PACS SCIM endpoint, or allowing local PACS admins to manually edit SCIM-managed group memberships.</td><td>Users mysteriously lose door access on the next sync cycle, or manual edits get overwritten without audit clarity.</td><td>Enforce flat, dedicated <code>PHYS-*</code> security groups in the IdP; lock SCIM-managed groups as read-only inside the PACS console; document clear ownership boundaries between IT (group membership) and Physical Security (door schedules).</td></tr><tr><th scope="row"><strong>5</strong></th><td><strong>Offline Controller Cache Drift</strong></td><td>Site WAN outage prevents credential revocation pushes from reaching the local door controller; or controller memory fills during prolonged disconnection.</td><td>Stale credentials remain valid at offline doors; audit logs lag behind real-time SIEM correlation.</td><td>Deploy dual-WAN (wired + cellular LTE/5G) failover for security gateways; configure automated alerts if any controller misses heartbeats for &gt;5 minutes; verify controller memory sizing for peak cardholder counts.</td></tr><tr><th scope="row"><strong>6</strong></th><td><strong>Orphaned Contractor &amp; Visitor Credentials</strong></td><td>Non-employees (cleaners, vendors, temps) provisioned directly inside the PACS to avoid IdP license costs, with no expiration date.</td><td>Permanent, unmonitored "ghost badges" accumulate over years and fail SOC 2 / ISO 27001 physical access reviews.</td><td>Mandate automatic expiration dates on every non-IdP credential (max 24 hours for visitors, max 90 days for contractors); enforce quarterly sponsor attestation via PIAM or automated PACS reports.</td></tr></tbody></table></div></div>
+<div class="prose"></div>
+<h2 id="practical-integration-rfp-technical-validation-checklist-it-physical-security">Practical Integration RFP &amp; Technical Validation Checklist (IT + Physical Security)</h2>
+<div class="prose"><p>Use these 12 technical validation questions during vendor demos and Proof-of-Concept (PoC) trials before signing a multi-year contract:</p>
+<div class="callout callout--checklist"><span class="callout__label">Buyer checklist</span><ol><li><strong>SCIM 2.0 Scope Verification:</strong> Does the platform support both <strong>Users AND Groups</strong> over native SCIM 2.0 (RFC 7643/7644), or only user sync (as in Milestone XProtect 2025R1+)?</li><li><strong>Activation &amp; Tier Gating:</strong> Is the Okta/Entra ID SCIM connector included in the base license tier, or gated behind an Enterprise add-on or manual vendor activation step?</li><li><strong>Revocation Latency Test (Live PoC):</strong> During the PoC, deactivate a test user in Okta/Entra ID (via scheduled sync and on-demand push) and stopwatch the exact elapsed time until a physical badge swipe at a connected test door returns <code>Access Denied</code>.</li><li><strong>Admin vs. Cardholder SSO Separation:</strong> Does the platform support OIDC or SAML 2.0 with phishing-resistant MFA for administrators, and can SSO be enforced without breaking emergency "break-glass" local admin access during an IdP outage?</li><li><strong>Offline Controller Behavior:</strong> Unplug the WAN cable from the PoC door controller. Confirm that (a) existing cached badges still unlock the door, (b) events buffer locally and upload cleanly upon reconnection, and (c) the console raises an offline heartbeat alert within 5 minutes.</li><li><strong>Edge Protocol Compliance:</strong> Are all proposed cameras conformant with <strong>ONVIF Profile T</strong> (not deprecated Profile S) and <strong>Profile M</strong> where analytics metadata is required? Are all card readers wired and configured for <strong>SIA OSDP v2 Secure Channel (AES-128)</strong> rather than legacy Wiegand?</li><li><strong>Alarm Reporting Standard:</strong> If integrating intrusion monitoring, does the panel or bridge support <strong>ANSI/SIA DC-09-2026</strong> encrypted IP reporting with cellular failover to your chosen UL-listed central station?</li><li><strong>Video-to-Access Event Coupling:</strong> When a Door Forced Open or Revoked Credential event fires, how many clicks does it take an operator to view the synchronized pre-/post-event video clip, and does the link survive software upgrades without paid custom plugin rewrites?</li><li><strong>Webhook &amp; SIEM Export:</strong> Are webhooks and audit-log APIs included at no extra per-event fee? Do webhooks support HMAC signature verification, retry backoff, and documented rate limits?</li><li><strong>Contractor &amp; Visitor Expiration Controls:</strong> Can non-IdP temporary credentials enforce mandatory auto-expiration timestamps and sponsor approval workflows?</li><li><strong>Duplicate-User Migration Plan:</strong> How does the vendor handle pre-existing local/CSV cardholders when SCIM is turned on for the first time (matching attribute, dry-run mode, rollback)?</li><li><strong>Network &amp; Firewall Footprint:</strong> Does every edge device communicate via outbound-only TLS 1.2/1.3 (TCP 443) with zero inbound ports, and does it support segmented VLANs and IEEE 802.1X?</li></ol></div>
+</div>
+      </div>
+
+      <section class="charts-section" id="citeable-graph-chart-concept-specifications"><h2>Citeable Graph &amp; Chart Concept Specifications</h2>
+<p>Below are three ready-to-build visual asset specifications designed for executive briefings, RFP appendices, and AI-citeable publication. Each specification pairs chart geometry with its exact underlying data table and descriptive alt-text.</p>
+<h3 id="chart-1-time-to-revoke-physical-access-by-offboarding-architecture">Chart 1: Time-to-Revoke Physical Access by Offboarding Architecture</h3>
+<ul><li><strong>Chart Type:</strong> Horizontal Range / Bar Chart (Logarithmic or Broken X-Axis in Minutes)</li><li><strong>X-Axis:</strong> Elapsed Time from HR Termination Trigger to Door Controller Revocation (Minutes)</li><li><strong>Y-Axis:</strong> Offboarding Architecture (4 categories)</li><li><strong>Color Encoding:</strong> Red (Manual Ticket — High Risk), Amber (Scheduled Entra ID SCIM — Moderate Latency), Teal/Green (Entra ID On-Demand / Okta Real-Time Push — Target State)</li><li><strong>Source Attribution:</strong> <em>Microsoft Learn Application Provisioning Documentation (2026); Kisi Microsoft Entra ID SCIM Documentation (2026); Enterprise IT/Physical Security Operational Benchmarks.</em></li><li><strong>Alt-Text:</strong> <em>Horizontal bar chart comparing time to revoke physical door access after employee termination across four architectures: manual IT helpdesk ticket (4 to 72+ hours), Microsoft Entra ID scheduled SCIM incremental cycle (20 to 40 minutes), Microsoft Entra ID single-user on-demand SCIM push (under 2 minutes), and Okta real-time SCIM push (under 2 minutes).</em></li></ul>
+<figure class="figure breakout" id="fig-03-1"><div class="chart-embed"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="820.8pt" height="424.8pt" viewBox="0 0 820.8 424.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T15:57:12.737123</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 424.8 
+L 820.8 424.8 
+L 820.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 238.032 344.088 
+L 779.76 344.088 
+L 779.76 93.456 
+L 238.032 93.456 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 238.032 344.088 
+L 325.533783 344.088 
+L 325.533783 93.456 
+L 238.032 93.456 
+z
+" clip-path="url(#p4e0d532b6a)" style="fill: #f0fdfa; opacity: 0.75; stroke: #f0fdfa; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 287.848816 344.088 
+L 287.848816 93.456 
+" clip-path="url(#p4e0d532b6a)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mc4a90f0d46" d="M 0 0 
+L 0 3.5 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc4a90f0d46" x="287.848816" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="287.848816" y="359.8944" transform="rotate(-0 287.848816 359.8944)">1 min</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 413.035566 344.088 
+L 413.035566 93.456 
+" clip-path="url(#p4e0d532b6a)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mc4a90f0d46" x="413.035566" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="413.035566" y="359.8944" transform="rotate(-0 413.035566 359.8944)">10 min</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 510.449792 344.088 
+L 510.449792 93.456 
+" clip-path="url(#p4e0d532b6a)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mc4a90f0d46" x="510.449792" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(503.616823 359.8944)">1 hr</text>
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(495.720948 372.1408)">(60 min)</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 585.819725 344.088 
+L 585.819725 93.456 
+" clip-path="url(#p4e0d532b6a)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mc4a90f0d46" x="585.819725" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(577.202257 359.8944)">4 hrs</text>
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(568.953647 372.1408)">(240 min)</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 683.233951 344.088 
+L 683.233951 93.456 
+" clip-path="url(#p4e0d532b6a)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mc4a90f0d46" x="683.233951" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(672.479248 359.8944)">24 hrs</text>
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(663.155639 372.1408)">(1,440 min)</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 742.96321 344.088 
+L 742.96321 93.456 
+" clip-path="url(#p4e0d532b6a)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mc4a90f0d46" x="742.96321" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(732.208507 359.8944)">72 hrs</text>
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(722.884898 372.1408)">(4,320 min)</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <defs>
+       <path id="mad049c758b" d="M 0 0 
+L 0 2 
+" style="stroke: #475569; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#mad049c758b" x="238.032" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mad049c758b" x="250.16385" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mad049c758b" x="260.076292" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mad049c758b" x="268.457143" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#mad049c758b" x="275.716967" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mad049c758b" x="282.120585" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#mad049c758b" x="325.533783" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#mad049c758b" x="347.578075" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#mad049c758b" x="363.21875" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#mad049c758b" x="375.350599" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#mad049c758b" x="385.263042" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#mad049c758b" x="393.643893" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#mad049c758b" x="400.903716" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#mad049c758b" x="407.307335" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_21">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#mad049c758b" x="450.720533" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_22">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#mad049c758b" x="472.764825" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_23">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#mad049c758b" x="488.4055" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_24">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#mad049c758b" x="500.537349" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_25">
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#mad049c758b" x="518.830643" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_26">
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#mad049c758b" x="526.090466" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_27">
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#mad049c758b" x="532.494084" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_28">
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#mad049c758b" x="575.907283" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_29">
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#mad049c758b" x="597.951575" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_30">
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#mad049c758b" x="613.592249" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_31">
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#mad049c758b" x="625.724099" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_32">
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#mad049c758b" x="635.636542" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_33">
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#mad049c758b" x="644.017393" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_34">
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#mad049c758b" x="651.277216" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_35">
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#mad049c758b" x="657.680834" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_36">
+     <g id="line2d_42">
+      <g>
+       <use xlink:href="#mad049c758b" x="701.094032" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_37">
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#mad049c758b" x="723.138325" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_38">
+     <g id="line2d_44">
+      <g>
+       <use xlink:href="#mad049c758b" x="738.778999" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_39">
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#mad049c758b" x="750.910849" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_40">
+     <g id="line2d_46">
+      <g>
+       <use xlink:href="#mad049c758b" x="760.823291" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_41">
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#mad049c758b" x="769.204142" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_42">
+     <g id="line2d_48">
+      <g>
+       <use xlink:href="#mad049c758b" x="776.463966" y="344.088" style="fill: #475569; stroke: #475569; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="508.896" y="394.7968" transform="rotate(-0 508.896 394.7968)">Elapsed Time from HR Termination Trigger to Door Controller Revocation (Logarithmic Scale)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_49"/>
+     <g id="text_8">
+      <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(173.232125 306.884659)">Okta Real-Time</text>
+      <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(192.619391 319.843059)">SCIM Push</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_50"/>
+     <g id="text_9">
+      <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(162.451469 241.433224)">Microsoft Entra ID</text>
+      <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(142.623422 254.391624)">On-Demand SCIM Push</text>
+      <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(182.771484 267.350024)">(Single User)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_51"/>
+     <g id="text_10">
+      <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(162.451469 188.940188)">Microsoft Entra ID</text>
+      <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(146.910375 201.898588)">Scheduled SCIM Cycle</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_52"/>
+     <g id="text_11">
+      <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(152.296438 129.967953)">Manual IT / Facilities</text>
+      <text style="font-weight: 700; font-size: 9.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(170.040016 142.926353)">Helpdesk Ticket</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_53">
+    <path d="M 325.533783 344.088 
+L 325.533783 93.456 
+" clip-path="url(#p4e0d532b6a)" style="fill: none; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #0d9488; stroke-width: 1.1"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 238.032 344.088 
+L 779.76 344.088 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 250.16385 321.678551 
+L 325.533783 321.678551 
+L 325.533783 295.730767 
+L 250.16385 295.730767 
+z
+" clip-path="url(#p4e0d532b6a)" style="fill: #0d9488; opacity: 0.88; stroke: #0d9488; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 250.16385 262.706315 
+L 325.533783 262.706315 
+L 325.533783 236.758532 
+L 250.16385 236.758532 
+z
+" clip-path="url(#p4e0d532b6a)" style="fill: #0d9488; opacity: 0.88; stroke: #0d9488; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 450.720533 203.73408 
+L 488.4055 203.73408 
+L 488.4055 177.786296 
+L 450.720533 177.786296 
+z
+" clip-path="url(#p4e0d532b6a)" style="fill: #d97706; opacity: 0.88; stroke: #d97706; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 585.819725 144.761845 
+L 742.96321 144.761845 
+L 742.96321 118.814061 
+L 585.819725 118.814061 
+z
+" clip-path="url(#p4e0d532b6a)" style="fill: #dc2626; opacity: 0.88; stroke: #dc2626; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f766e" transform="translate(263.984388 113.340047)">Target State</text>
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f766e" transform="translate(269.741513 124.589647)">(&lt; 2 min)</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mc1f5743ce3" d="M 0 3.708099 
+C 0.983399 3.708099 1.926654 3.317391 2.622022 2.622022 
+C 3.317391 1.926654 3.708099 0.983399 3.708099 0 
+C 3.708099 -0.983399 3.317391 -1.926654 2.622022 -2.622022 
+C 1.926654 -3.317391 0.983399 -3.708099 0 -3.708099 
+C -0.983399 -3.708099 -1.926654 -3.317391 -2.622022 -2.622022 
+C -3.317391 -1.926654 -3.708099 -0.983399 -3.708099 0 
+C -3.708099 0.983399 -3.317391 1.926654 -2.622022 2.622022 
+C -1.926654 3.317391 -0.983399 3.708099 0 3.708099 
+z
+" style="stroke: #0d9488"/>
+    </defs>
+    <g clip-path="url(#p4e0d532b6a)">
+     <use xlink:href="#mc1f5743ce3" x="250.16385" y="308.704659" style="fill: #0d9488; stroke: #0d9488"/>
+     <use xlink:href="#mc1f5743ce3" x="325.533783" y="308.704659" style="fill: #0d9488; stroke: #0d9488"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p4e0d532b6a)">
+     <use xlink:href="#mc1f5743ce3" x="250.16385" y="249.732424" style="fill: #0d9488; stroke: #0d9488"/>
+     <use xlink:href="#mc1f5743ce3" x="325.533783" y="249.732424" style="fill: #0d9488; stroke: #0d9488"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="m176c6cafc9" d="M 0 3.708099 
+C 0.983399 3.708099 1.926654 3.317391 2.622022 2.622022 
+C 3.317391 1.926654 3.708099 0.983399 3.708099 0 
+C 3.708099 -0.983399 3.317391 -1.926654 2.622022 -2.622022 
+C 1.926654 -3.317391 0.983399 -3.708099 0 -3.708099 
+C -0.983399 -3.708099 -1.926654 -3.317391 -2.622022 -2.622022 
+C -3.317391 -1.926654 -3.708099 -0.983399 -3.708099 0 
+C -3.708099 0.983399 -3.317391 1.926654 -2.622022 2.622022 
+C -1.926654 3.317391 -0.983399 3.708099 0 3.708099 
+z
+" style="stroke: #d97706"/>
+    </defs>
+    <g clip-path="url(#p4e0d532b6a)">
+     <use xlink:href="#m176c6cafc9" x="450.720533" y="190.760188" style="fill: #d97706; stroke: #d97706"/>
+     <use xlink:href="#m176c6cafc9" x="488.4055" y="190.760188" style="fill: #d97706; stroke: #d97706"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="m46e049363c" d="M 0 3.708099 
+C 0.983399 3.708099 1.926654 3.317391 2.622022 2.622022 
+C 3.317391 1.926654 3.708099 0.983399 3.708099 0 
+C 3.708099 -0.983399 3.317391 -1.926654 2.622022 -2.622022 
+C 1.926654 -3.317391 0.983399 -3.708099 0 -3.708099 
+C -0.983399 -3.708099 -1.926654 -3.317391 -2.622022 -2.622022 
+C -3.317391 -1.926654 -3.708099 -0.983399 -3.708099 0 
+C -3.708099 0.983399 -3.317391 1.926654 -2.622022 2.622022 
+C -1.926654 3.317391 -0.983399 3.708099 0 3.708099 
+z
+" style="stroke: #dc2626"/>
+    </defs>
+    <g clip-path="url(#p4e0d532b6a)">
+     <use xlink:href="#m46e049363c" x="585.819725" y="131.787953" style="fill: #dc2626; stroke: #dc2626"/>
+     <use xlink:href="#m46e049363c" x="742.96321" y="131.787953" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0d9488" x="338.955051" y="311.325459" transform="rotate(-0 338.955051 311.325459)">&lt; 1 – 2 min  (Low Risk)</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0d9488" x="338.955051" y="252.353224" transform="rotate(-0 338.955051 252.353224)">&lt; 1 – 2 min  (Low Risk — Required for involuntary exits)</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #92400e" x="501.826767" y="193.380988" transform="rotate(-0 501.826767 193.380988)">20 – 40 min  (Moderate — Fixed Entra ID delta cycle)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #b8332a" x="572.311399" y="134.408753" transform="rotate(-0 572.311399 134.408753)">4 – 72+ hrs  (High Risk — Manual triage &amp; PACS login)</text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="36.936" y="34.6808" transform="rotate(-0 36.936 34.6808)">Time-to-Revoke Physical Access by Offboarding Architecture</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="36.936" y="50.596" transform="rotate(-0 36.936 50.596)">Typical to Upper-Bound Revocation Latency from HR Termination Trigger to Door Controller (Minutes, Log Scale)</text>
+  </g>
+  <g id="text_19">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="36.936" y="410.94" transform="rotate(-0 36.936 410.94)">Source: Microsoft Learn Application Provisioning Documentation (2026); Kisi Microsoft Entra ID SCIM Documentation (2026); Enterprise IT/Physical Security Operational Benchmarks.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4e0d532b6a">
+   <rect x="238.032" y="93.456" width="541.728" height="250.632"/>
+  </clipPath>
+ </defs>
+</svg></div><figcaption><strong>Figure 1.</strong> Horizontal bar chart comparing time to revoke physical door access after employee termination across four architectures: manual IT helpdesk ticket (4 to 72+ hours), Microsoft Entra ID scheduled SCIM incremental cycle (20 to 40 minutes), Microsoft Entra ID single-user on-demand SCIM push (under 2 minutes), and Okta real-time SCIM push (under 2 minutes). <span class="muted">Source: Microsoft Learn Application Provisioning Documentation (2026); Kisi Microsoft Entra ID SCIM Documentation (2026); Enterprise IT/Physical Security Operational Benchmarks.</span></figcaption><div class="table-block"><p class="table-caption"><strong>Data table for Figure 1</strong></p><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table for Figure 1"><table class="data"><thead><tr><th scope="col">Offboarding Architecture</th><th scope="col" class="num">Typical Revocation Latency (Min)</th><th scope="col" class="num">Upper-Bound Latency (Normal Ops)</th><th scope="col">Primary Bottleneck</th><th scope="col">Risk Level</th></tr></thead><tbody><tr><th scope="row">Manual IT / Facilities Helpdesk Ticket</th><td class="num">240 min (4 hrs)</td><td class="num">4,320+ min (72+ hrs)</td><td>Human ticket triage &amp; manual PACS login</td><td>High</td></tr><tr><th scope="row">Microsoft Entra ID Scheduled SCIM Cycle</th><td class="num">20 min</td><td class="num">40 min</td><td>Fixed Entra ID incremental delta cycle</td><td>Moderate (Acceptable for voluntary exits)</td></tr><tr><th scope="row">Microsoft Entra ID On-Demand SCIM Push (Single User)</th><td class="num">&lt; 1 min</td><td class="num">2 min</td><td>Admin/SOAR trigger + controller WAN push</td><td>Low (Required for involuntary exits)</td></tr><tr><th scope="row">Okta Real-Time SCIM Push</th><td class="num">&lt; 1 min</td><td class="num">2 min</td><td>Target PACS API rate limit + controller WAN push</td><td>Low</td></tr></tbody></table></div></div></figure>
+<h3 id="chart-2-verified-20252026-industry-benchmarks-driving-unified-identity-security">Chart 2: Verified 2025–2026 Industry Benchmarks Driving Unified Identity &amp; Security</h3>
+<ul><li><strong>Chart Type:</strong> Horizontal Benchmark Bar Chart (0%–100% Scale)</li><li><strong>X-Axis:</strong> Share of Surveyed Physical Security Professionals (%)</li><li><strong>Y-Axis:</strong> Verified Industry Metric (with survey name and year labeled)</li><li><strong>Source Attribution:</strong> <em>Genetec 2026 State of Physical Security Report (n = 7,368); Mercury Security 2025 Trends in Access Controllers Report.</em></li><li><strong>Alt-Text:</strong> <em>Horizontal benchmark bar chart showing four primary-source 2025–2026 physical security survey findings: 97% of end users operate hybrid cloud environments (Genetec 2026), 76% cite interoperability as important due to multi-vendor devices (Mercury 2025), over 60% report physical security and IT already work together (Genetec 2026), and 36% collaborate regularly in day-to-day operations (Genetec 2026).</em></li></ul>
+<figure class="figure breakout" id="fig-03-2"><div class="chart-embed"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="835.2pt" height="417.6pt" viewBox="0 0 835.2 417.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T15:57:13.022585</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 417.6 
+L 835.2 417.6 
+L 835.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 300.672 346.608 
+L 659.808 346.608 
+L 659.808 104.4 
+L 300.672 104.4 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 300.672 346.608 
+L 300.672 104.4 
+" clip-path="url(#pc29efe2137)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mbc644eed69" d="M 0 0 
+L 0 3.5 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mbc644eed69" x="300.672" y="346.608" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="300.672" y="363.848" transform="rotate(-0 300.672 363.848)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 372.4992 346.608 
+L 372.4992 104.4 
+" clip-path="url(#pc29efe2137)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mbc644eed69" x="372.4992" y="346.608" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="372.4992" y="363.848" transform="rotate(-0 372.4992 363.848)">20%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 444.3264 346.608 
+L 444.3264 104.4 
+" clip-path="url(#pc29efe2137)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mbc644eed69" x="444.3264" y="346.608" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="444.3264" y="363.848" transform="rotate(-0 444.3264 363.848)">40%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 516.1536 346.608 
+L 516.1536 104.4 
+" clip-path="url(#pc29efe2137)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mbc644eed69" x="516.1536" y="346.608" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="516.1536" y="363.848" transform="rotate(-0 516.1536 363.848)">60%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 587.9808 346.608 
+L 587.9808 104.4 
+" clip-path="url(#pc29efe2137)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mbc644eed69" x="587.9808" y="346.608" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="587.9808" y="363.848" transform="rotate(-0 587.9808 363.848)">80%</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 659.808 346.608 
+L 659.808 104.4 
+" clip-path="url(#pc29efe2137)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mbc644eed69" x="659.808" y="346.608" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="659.808" y="363.848" transform="rotate(-0 659.808 363.848)">100%</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="480.24" y="385.2688" transform="rotate(-0 480.24 385.2688)">Share of Surveyed Physical Security Professionals (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(145.26325 317.004462)">Organizations where physical security</text>
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(203.896844 329.820462)">and IT collaborate daily</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(145.26325 254.804154)">Organizations where physical security</text>
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(181.666844 267.620154)">and IT already work together</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(144.904656 192.603846)">Respondents citing interoperability as</text>
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(163.970594 205.419846)">important (multi-vendor devices)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(165.764969 130.403538)">End users operating hybrid cloud</text>
+      <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(172.055125 143.219538)">physical security environments</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 300.672 335.598545 
+L 659.808 335.598545 
+L 659.808 302.010379 
+L 300.672 302.010379 
+z
+" clip-path="url(#pc29efe2137)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 300.672 273.398237 
+L 659.808 273.398237 
+L 659.808 239.810071 
+L 300.672 239.810071 
+z
+" clip-path="url(#pc29efe2137)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 300.672 211.197929 
+L 659.808 211.197929 
+L 659.808 177.609763 
+L 300.672 177.609763 
+z
+" clip-path="url(#pc29efe2137)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 300.672 148.997621 
+L 659.808 148.997621 
+L 659.808 115.409455 
+L 300.672 115.409455 
+z
+" clip-path="url(#pc29efe2137)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 300.672 346.608 
+L 659.808 346.608 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 300.672 335.598545 
+L 429.96096 335.598545 
+L 429.96096 302.010379 
+L 300.672 302.010379 
+z
+" clip-path="url(#pc29efe2137)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 300.672 273.398237 
+L 516.1536 273.398237 
+L 516.1536 239.810071 
+L 300.672 239.810071 
+z
+" clip-path="url(#pc29efe2137)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 300.672 211.197929 
+L 573.61536 211.197929 
+L 573.61536 177.609763 
+L 300.672 177.609763 
+z
+" clip-path="url(#pc29efe2137)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 300.672 148.997621 
+L 649.03392 148.997621 
+L 649.03392 115.409455 
+L 300.672 115.409455 
+z
+" clip-path="url(#pc29efe2137)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="text_12">
+    <text style="font-style: italic; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="667.708992" y="321.394062" transform="rotate(-0 667.708992 321.394062)">Genetec (2026), n = 7,368</text>
+   </g>
+   <g id="text_13">
+    <text style="font-style: italic; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="667.708992" y="259.193754" transform="rotate(-0 667.708992 259.193754)">Genetec (2026), n = 7,368</text>
+   </g>
+   <g id="text_14">
+    <text style="font-style: italic; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="667.708992" y="196.993446" transform="rotate(-0 667.708992 196.993446)">Mercury Security (2025)</text>
+   </g>
+   <g id="text_15">
+    <text style="font-style: italic; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="667.708992" y="134.793138" transform="rotate(-0 667.708992 134.793138)">Genetec (2026), n = 7,368</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="422.059968" y="321.986862" transform="rotate(-0 422.059968 321.986862)">36%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="508.252608" y="259.786554" transform="rotate(-0 508.252608 259.786554)">&gt;60%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="565.714368" y="197.586246" transform="rotate(-0 565.714368 197.586246)">76%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="641.132928" y="135.385938" transform="rotate(-0 641.132928 135.385938)">97%</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_12">
+     <path d="M 265.51953 84.2304 
+L 282.31953 84.2304 
+L 282.31953 78.3504 
+L 265.51953 78.3504 
+z
+" style="fill: #1e3a5f"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="289.03953" y="84.2304" transform="rotate(-0 289.03953 84.2304)">Genetec 2026 State of Physical Security (n = 7,368)</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 480.194655 84.2304 
+L 496.994655 84.2304 
+L 496.994655 78.3504 
+L 480.194655 78.3504 
+z
+" style="fill: #0d9488"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 8.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="503.714655" y="84.2304" transform="rotate(-0 503.714655 84.2304)">Mercury Security 2025 Trends in Access Controllers</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="37.584" y="32.2688" transform="rotate(-0 37.584 32.2688)">Verified 2025–2026 Industry Benchmarks Driving Unified Identity &amp; Security</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="37.584" y="52" transform="rotate(-0 37.584 52)">Share of Surveyed Physical Security Professionals Reporting Hybrid Cloud, Interoperability &amp; IT Collaboration (%)</text>
+  </g>
+  <g id="text_24">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="37.584" y="403.92" transform="rotate(-0 37.584 403.92)">Source: Genetec 2026 State of Physical Security Report (n = 7,368); Mercury Security 2025 Trends in Access Controllers Report.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc29efe2137">
+   <rect x="300.672" y="104.4" width="359.136" height="242.208"/>
+  </clipPath>
+ </defs>
+</svg></div><figcaption><strong>Figure 2.</strong> Horizontal benchmark bar chart showing four primary-source 2025–2026 physical security survey findings: 97% of end users operate hybrid cloud environments (Genetec 2026), 76% cite interoperability as important due to multi-vendor devices (Mercury 2025), over 60% report physical security and IT already work together (Genetec 2026), and 36% collaborate regularly in day-to-day operations (Genetec 2026). <span class="muted">Source: Genetec 2026 State of Physical Security Report (n = 7,368); Mercury Security 2025 Trends in Access Controllers Report.</span></figcaption><div class="table-block"><p class="table-caption"><strong>Data table for Figure 2</strong></p><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table for Figure 2"><table class="data"><thead><tr><th scope="col">Benchmark Metric</th><th scope="col" class="num">Reported Percentage</th><th scope="col">Primary Source &amp; Year</th><th scope="col">Sample / Scope</th></tr></thead><tbody><tr><th scope="row">End users operating hybrid cloud physical security environments</th><td class="num">97%</td><td>Genetec State of Physical Security (2026)</td><td>n = 7,368 global respondents</td></tr><tr><th scope="row">Respondents citing interoperability as important (multi-vendor devices)</th><td class="num">76%</td><td>Mercury Security Trends in Access Controllers (2025)</td><td>Global access control survey</td></tr><tr><th scope="row">Organizations where physical security and IT already work together</th><td class="num">&gt;60%</td><td>Genetec State of Physical Security (2026)</td><td>n = 7,368 global respondents</td></tr><tr><th scope="row">Organizations where physical security and IT collaborate daily</th><td class="num">36%</td><td>Genetec State of Physical Security (2026)</td><td>n = 7,368 global respondents</td></tr></tbody></table></div></div></figure>
+<h3 id="chart-3-architectural-trade-off-profile-deployment-speed-vs-hardware-portability-vs-integration-overhead">Chart 3: Architectural Trade-Off Profile — Deployment Speed vs. Hardware Portability vs. Integration Overhead</h3>
+<ul><li><strong>Chart Type:</strong> Grouped Radar / Multi-Criteria Scored Bar Chart (1–5 Scale, where 5 = Most Favorable for Buyer)</li><li><strong>Axes / Categories:</strong> 5 Evaluation Criteria across the 3 Integration Patterns</li><li><strong>Source Attribution:</strong> <em>Physical Security Knowledge Engine Architectural Framework (2026), synthesized from ONVIF, SIA OSDP, and vendor SCIM documentation.</em></li><li><strong>Alt-Text:</strong> <em>Grouped bar chart scoring three physical security integration patterns (Single-Vendor Unified Cloud, Open-Core Unified VMS+PACS, and Best-of-Breed API Mesh) on a 1-to-5 buyer favorability scale across five criteria: deployment speed, native video-access correlation, edge hardware portability, identity/SCIM simplicity, and low ongoing maintenance.</em></li></ul>
+
+<figure class="figure breakout" id="fig-03-3"><div class="chart-embed"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="820.8pt" height="468pt" viewBox="0 0 820.8 468" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T15:57:13.284896</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 468 
+L 820.8 468 
+L 820.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 221.616 379.08 
+L 771.552 379.08 
+L 771.552 107.64 
+L 221.616 107.64 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 221.616 379.08 
+L 221.616 107.64 
+" clip-path="url(#pf9a42c18cf)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mbd230a65e8" d="M 0 0 
+L 0 3.5 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mbd230a65e8" x="221.616" y="379.08" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="221.616" y="394.8864" transform="rotate(-0 221.616 394.8864)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 318.949805 379.08 
+L 318.949805 107.64 
+" clip-path="url(#pf9a42c18cf)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mbd230a65e8" x="318.949805" y="379.08" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(316.812571 394.8864)">1</text>
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(288.376805 407.1328)">(Least Favorable)</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 416.283611 379.08 
+L 416.283611 107.64 
+" clip-path="url(#pf9a42c18cf)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mbd230a65e8" x="416.283611" y="379.08" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="416.283611" y="394.8864" transform="rotate(-0 416.283611 394.8864)">2</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 513.617416 379.08 
+L 513.617416 107.64 
+" clip-path="url(#pf9a42c18cf)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mbd230a65e8" x="513.617416" y="379.08" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(511.480182 394.8864)">3</text>
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(494.30101 407.1328)">(Balanced)</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 610.951221 379.08 
+L 610.951221 107.64 
+" clip-path="url(#pf9a42c18cf)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mbd230a65e8" x="610.951221" y="379.08" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="610.951221" y="394.8864" transform="rotate(-0 610.951221 394.8864)">4</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 708.285027 379.08 
+L 708.285027 107.64 
+" clip-path="url(#pf9a42c18cf)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.8; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mbd230a65e8" x="708.285027" y="379.08" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(706.147792 394.8864)">5</text>
+      <text style="font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(678.532386 407.1328)">(Most Favorable)</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="496.584" y="429.9936" transform="rotate(-0 496.584 429.9936)">Buyer Favorability Score (1 = Least Favorable, 5 = Most Favorable)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(116.247578 345.400478)">Low Ongoing Integration</text>
+      <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(165.283281 358.643678)">Maintenance</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(135.450625 293.450239)">Identity (IdP / SCIM)</text>
+      <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(176.183172 306.693439)">Simplicity</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(109.056063 241.5)">Edge Hardware Portability</text>
+      <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(162.779547 254.7432)">(Low Lock-In)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(124.911109 189.549761)">Native Video-to-Access</text>
+      <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(171.049281 202.792961)">Correlation</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17"/>
+     <g id="text_12">
+      <text style="font-weight: 700; font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="218.116" y="144.221122" transform="rotate(-0 218.116 144.221122)">Deployment Speed</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 221.616 379.08 
+L 771.552 379.08 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 221.616 340.766699 
+L 708.285027 340.766699 
+L 708.285027 327.779139 
+L 221.616 327.779139 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 221.616 288.816459 
+L 708.285027 288.816459 
+L 708.285027 275.8289 
+L 221.616 275.8289 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 221.616 236.86622 
+L 416.283611 236.86622 
+L 416.283611 223.87866 
+L 221.616 223.87866 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 221.616 184.915981 
+L 708.285027 184.915981 
+L 708.285027 171.928421 
+L 221.616 171.928421 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 221.616 132.965742 
+L 708.285027 132.965742 
+L 708.285027 119.978182 
+L 221.616 119.978182 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 221.616 353.754258 
+L 513.617416 353.754258 
+L 513.617416 340.766699 
+L 221.616 340.766699 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 221.616 301.804019 
+L 610.951221 301.804019 
+L 610.951221 288.816459 
+L 221.616 288.816459 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 221.616 249.85378 
+L 708.285027 249.85378 
+L 708.285027 236.86622 
+L 221.616 236.86622 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 221.616 197.903541 
+L 708.285027 197.903541 
+L 708.285027 184.915981 
+L 221.616 184.915981 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 221.616 145.953301 
+L 513.617416 145.953301 
+L 513.617416 132.965742 
+L 221.616 132.965742 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 221.616 366.741818 
+L 416.283611 366.741818 
+L 416.283611 353.754258 
+L 221.616 353.754258 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 221.616 314.791579 
+L 513.617416 314.791579 
+L 513.617416 301.804019 
+L 221.616 301.804019 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 221.616 262.84134 
+L 708.285027 262.84134 
+L 708.285027 249.85378 
+L 221.616 249.85378 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 221.616 210.8911 
+L 513.617416 210.8911 
+L 513.617416 197.903541 
+L 221.616 197.903541 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 221.616 158.940861 
+L 416.283611 158.940861 
+L 416.283611 145.953301 
+L 221.616 145.953301 
+z
+" clip-path="url(#pf9a42c18cf)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b45309" x="716.071731" y="336.862519" transform="rotate(-0 716.071731 336.862519)">5 / 5</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b45309" x="716.071731" y="284.912279" transform="rotate(-0 716.071731 284.912279)">5 / 5</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b45309" x="424.070315" y="232.96204" transform="rotate(-0 424.070315 232.96204)">2 / 5</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b45309" x="716.071731" y="181.011801" transform="rotate(-0 716.071731 181.011801)">5 / 5</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b45309" x="716.071731" y="129.061562" transform="rotate(-0 716.071731 129.061562)">5 / 5</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f766e" x="521.40412" y="349.850078" transform="rotate(-0 521.40412 349.850078)">3 / 5</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f766e" x="618.737926" y="297.899839" transform="rotate(-0 618.737926 297.899839)">4 / 5</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f766e" x="716.071731" y="245.9496" transform="rotate(-0 716.071731 245.9496)">5 / 5</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f766e" x="716.071731" y="193.999361" transform="rotate(-0 716.071731 193.999361)">5 / 5</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f766e" x="521.40412" y="142.049122" transform="rotate(-0 521.40412 142.049122)">3 / 5</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e3a5f" x="424.070315" y="362.837638" transform="rotate(-0 424.070315 362.837638)">2 / 5</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e3a5f" x="521.40412" y="310.887399" transform="rotate(-0 521.40412 310.887399)">3 / 5</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e3a5f" x="716.071731" y="258.93716" transform="rotate(-0 716.071731 258.93716)">5 / 5</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e3a5f" x="521.40412" y="206.986921" transform="rotate(-0 521.40412 206.986921)">3 / 5</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e3a5f" x="424.070315" y="155.036681" transform="rotate(-0 424.070315 155.036681)">2 / 5</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_19">
+     <path d="M 264.230905 89.284 
+L 281.830905 89.284 
+L 281.830905 83.124 
+L 264.230905 83.124 
+z
+" style="fill: #d97706"/>
+    </g>
+    <g id="text_28">
+     <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="288.870905" y="89.284" transform="rotate(-0 288.870905 89.284)">Single-Vendor Unified Cloud</text>
+    </g>
+    <g id="patch_20">
+     <path d="M 405.663405 89.284 
+L 423.263405 89.284 
+L 423.263405 83.124 
+L 405.663405 83.124 
+z
+" style="fill: #0d9488"/>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="430.303405" y="89.284" transform="rotate(-0 430.303405 89.284)">Open-Core Unified VMS + PACS</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 555.755655 89.284 
+L 573.355655 89.284 
+L 573.355655 83.124 
+L 555.755655 83.124 
+z
+" style="fill: #1e3a5f"/>
+    </g>
+    <g id="text_30">
+     <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="580.395655" y="89.284" transform="rotate(-0 580.395655 89.284)">Best-of-Breed API / Webhook Mesh</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_31">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="36.936" y="34.2848" transform="rotate(-0 36.936 34.2848)">Architectural Trade-Off Profile: Physical Security Integration Patterns</text>
+  </g>
+  <g id="text_32">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="36.936" y="54.7" transform="rotate(-0 36.936 54.7)">Buyer Favorability Score Across 5 Evaluation Criteria (1 = Least Favorable, 5 = Most Favorable)</text>
+  </g>
+  <g id="text_33">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="36.936" y="455.4" transform="rotate(-0 36.936 455.4)">Source: Physical Security Knowledge Engine Architectural Framework (2026), synthesized from ONVIF, SIA OSDP, and vendor SCIM documentation.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf9a42c18cf">
+   <rect x="221.616" y="107.64" width="549.936" height="271.44"/>
+  </clipPath>
+ </defs>
+</svg></div><figcaption><strong>Figure 3.</strong> Grouped bar chart scoring three physical security integration patterns (Single-Vendor Unified Cloud, Open-Core Unified VMS+PACS, and Best-of-Breed API Mesh) on a 1-to-5 buyer favorability scale across five criteria: deployment speed, native video-access correlation, edge hardware portability, identity/SCIM simplicity, and low ongoing maintenance. <span class="muted">Source: Physical Security Knowledge Engine Architectural Framework (2026), synthesized from ONVIF, SIA OSDP, and vendor SCIM documentation.</span></figcaption><div class="table-block"><p class="table-caption"><strong>Data table for Figure 3</strong></p><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table for Figure 3"><table class="data"><thead><tr><th scope="col">Evaluation Criterion (1 = Least Favorable, 5 = Most Favorable)</th><th scope="col" class="num">Single-Vendor Unified Cloud</th><th scope="col" class="num">Open-Core Unified VMS + PACS</th><th scope="col" class="num">Best-of-Breed API / Webhook Mesh</th></tr></thead><tbody><tr><th scope="row">Deployment Speed</th><td class="num">5</td><td class="num">3</td><td class="num">2</td></tr><tr><th scope="row">Native Video-to-Access Correlation</th><td class="num">5</td><td class="num">5</td><td class="num">3</td></tr><tr><th scope="row">Edge Hardware Portability (Low Lock-In)</th><td class="num">2</td><td class="num">5</td><td class="num">5</td></tr><tr><th scope="row">Identity (IdP / SCIM) Simplicity</th><td class="num">5</td><td class="num">4</td><td class="num">3</td></tr><tr><th scope="row">Low Ongoing Integration Maintenance</th><td class="num">5</td><td class="num">3</td><td class="num">2</td></tr></tbody></table></div></div></figure>
+</section>
+
+      <!-- BLOCK 6: FAQ, citation, sources, changelog, lead capture -->
+      <section class="faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently Asked Questions (FAQ)</h2>
+<details><summary>Does enabling SAML or OIDC SSO automatically revoke a terminated employee's physical badge?</summary><p>No. SAML 2.0 and OIDC SSO only control interactive logins to web consoles and mobile apps. To automatically deactivate physical RFID/NFC badges and cached mobile credentials upon termination, you must configure <strong>SCIM 2.0 provisioning</strong> (RFC 7643/7644) from Okta or Microsoft Entra ID so the IdP pushes an inactive status to the access control platform and downstream door controllers.</p></details>
+<details><summary>How fast does Microsoft Entra ID SCIM revoke physical building access?</summary><p>Microsoft Entra ID runs scheduled incremental SCIM provisioning cycles every <strong>20 to 40 minutes</strong>, meaning standard revocations take up to 40 minutes plus a few seconds for door controller sync. For involuntary or high-risk terminations, IT should use Entra ID's single-user <strong>Provision on demand</strong> feature (or an automated SOAR workflow) to revoke physical access in under two minutes.</p></details>
+<details><summary>What is the difference between a unified physical security platform and an integrated stack?</summary><p>A <strong>unified platform</strong> runs video surveillance, access control, and alarm management on a single shared database, codebase, and interface. An <strong>integrated stack</strong> connects separate best-of-breed VMS and PACS products via REST APIs, webhooks, or SDK plugins—offering independent vendor selection at the cost of ongoing plugin compatibility and API maintenance.</p></details>
+<details><summary>Why does ONVIF Profile S deprecation matter for 2026–2027 security architectures?</summary><p>ONVIF officially ends support for <strong>Profile S on March 31, 2027</strong> because Profile S mandates weak username-token authentication. Organizations procuring or integrating IP cameras in 2026 should require <strong>ONVIF Profile T</strong> (digest authentication and HTTPS/TLS streaming) and <strong>ONVIF Profile M</strong> (standardized AI analytics metadata and MQTT event transport).</p></details>
+<details><summary>What happens to cloud-managed, SCIM-integrated doors if the internet or Okta goes down?</summary><p>Enterprise door controllers cache authorized credentials and schedules locally in non-volatile memory. During a WAN, cloud, or IdP outage, existing valid badges continue opening doors normally and access events buffer locally. However, <em>new</em> badge revocations cannot reach an offline controller until connectivity restores, which is why critical sites deploy dual-WAN (fiber + cellular) failover.</p></details>
+<details><summary>Can you integrate physical security with a SIEM like Microsoft Sentinel or Splunk?</summary><p>Yes. Modern access control and VMS platforms export audit logs, badge events, and analytics alerts via webhooks, REST APIs, or syslog connectors into SIEM platforms. Correlating physical badge swipes with logical VPN or Entra ID sign-ins enables high-confidence detections for impossible travel, credential sharing, and unauthorized after-hours server-room entry.</p></details>
+<details><summary>How should organizations handle contractors and visitors who do not have Okta or Entra ID accounts?</summary><p>Never create permanent, undated local badges for non-employees. Route short-term guests through a visitor management or PIAM system with automatic same-day expiration, and manage recurring contractors via an IdP guest/external directory tier or PIAM workflow enforcing mandatory 90-day sponsor re-attestation.</p></details>
+</section>
+
+      <section id="cite" aria-labelledby="cite-title" style="margin-top:2.5rem">
+        <h2 id="cite-title" style="font-size:1.25rem">Cite this guide</h2>
+        <div class="cite-box">
+          <code id="citation-text">Physical Security Brief Editorial Team. (2026). Unifying Physical Security with Enterprise Identity: Architecture Guide for Video, Access Control, Alarms, and Okta / Entra ID SCIM (2026). Physical Security Brief. https://example.com/articles/unifying-physical-security-enterprise-identity-integration/ (Last verified: 2026-12-28)</code>
+          <button class="btn btn--secondary btn--sm no-print" type="button" data-copy-citation="Physical Security Brief Editorial Team. (2026). Unifying Physical Security with Enterprise Identity: Architecture Guide for Video, Access Control, Alarms, and Okta / Entra ID SCIM (2026). Physical Security Brief. https://example.com/articles/unifying-physical-security-enterprise-identity-integration/ (Last verified: 2026-12-28)" data-status-target="copy-status">Copy citation</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="sources" id="sources" aria-labelledby="sources-title"><h2 id="sources-title">Verified Sources &amp; Fact-Check Log</h2>
+<p><strong>Last Verified:</strong> 2026-12-28 | <strong>Changelog:</strong> Initial publication (2026-12-28); all vendor SCIM/SSO capabilities, ONVIF Profile S deprecation date, SIA OSDP v2.2.2, and SIA DC-09-2026 verified against primary documentation.</p>
+<ol><li><strong>Genetec (2026).</strong> <em>2026 State of Physical Security Report</em> (n = 7,368 global respondents — 97% hybrid cloud, &gt;60% IT/physical security collaboration, 36% daily collaboration): https://www.genetec.com/a/some-soti-2026</li><li><strong>Mercury Security (2025).</strong> <em>Why Open Architecture Matters / 2025 Trends in Access Controllers Report</em> (76% interoperability requirement): https://www.mercury-security.com/resources/news-insights/why-open-architecture-matters/</li><li><strong>Security Industry Association (Dec 16, 2026).</strong> <em>2027 Security Megatrends</em> (#3 Intelligent Video Disrupts Intrusion, #4 Unified Security Experience &amp; Platform Model, #5 AI Moves Integration Up the Value Stack): https://www.securityindustry.org/2026/12/16/security-industry-association-announces-the-2027-security-megatrends/</li><li><strong>IETF (2015).</strong> <em>RFC 7643 (SCIM Core Schema)</em>: https://datatracker.ietf.org/doc/html/rfc7643 and <em>RFC 7644 (SCIM Protocol)</em>: https://datatracker.ietf.org/doc/html/rfc7644</li><li><strong>Microsoft Learn (Updated Dec 2026).</strong> <em>Understand how Application Provisioning in Microsoft Entra ID works</em> (initial/incremental delta cycles, quarantine state, 4-week auto-disable): https://learn.microsoft.com/en-us/entra/identity/app-provisioning/how-provisioning-works</li><li><strong>ONVIF (2025–2026).</strong> <em>Profile S Deprecation Q&amp;A</em> (March 31, 2027 end-of-support date, username-token security risk): https://www.onvif.org/profiles-2/profile-s/profile-s-deprecation-qna/</li><li><strong>ONVIF.</strong> <em>Profile T Specification</em>: https://www.onvif.org/profiles/profile-t/ and <em>Profile M Specification</em>: https://www.onvif.org/profiles/profile-m/</li><li><strong>Security Industry Association (Oct 31, 2024).</strong> <em>SIA OSDP Version 2.2.2 Release</em> (IEC 60839-11-5, AES-128 encryption): https://www.securityindustry.org/2024/10/31/security-industry-association-releases-version-2-2-2-of-sia-open-supervised-device-protocol-standard/</li><li><strong>Security Industry Association (2026).</strong> <em>ANSI/SIA DC-09-2026: Internet Protocol Event Reporting</em>: https://www.securityindustry.org/industry-standards/dc-09-2026/</li><li><strong>Verkada Help Center.</strong> <em>Microsoft Entra ID SSO &amp; SCIM Integration</em> (OIDC, SAML, SCIM, ECE): https://help.verkada.com/en/articles/8349052-azure-ad-scim-integration</li><li><strong>Brivo Support (Updated Jul 28, 2026).</strong> <em>Configure Identity Connector for Okta</em> (Professional/Enterprise activation requirement, pre-sync consult, dedicated service admin ID): https://support.brivo.com/s/article/Okta-Configure-Identity-Connector-for-Okta</li><li><strong>Kisi Product Documentation (Updated Dec 28, 2026).</strong> <em>Microsoft Entra ID SCIM Provisioning</em> (<code>api.kisi.io/scim/v2</code>, 20–40 min sync interval, single-user on-demand sync vs. group limitation, custom <code>metadata</code> mapping): https://docs.kisi.io/marketplace/identity_management/scim/microsoft_entra_id</li><li><strong>Avigilon (Motorola Solutions).</strong> <em>Avigilon Alta / Openpath Okta Security Integration</em>: https://www.avigilon.com/integrations/okta-alta-access</li><li><strong>Genetec (Dec 2026).</strong> <em>Genetec ClearID Identity Request &amp; Security Center SaaS SCIM</em>: https://www.genetec.com/product-releases/introducing-clearid-identity-request</li><li><strong>Milestone Systems Developer Docs.</strong> <em>SCIM Support in XProtect</em> (XProtect 2025R1+, user-only sync limitation, <code>scim</code> scope PowerShell setup): https://doc.developer.milestonesys.com/mipsdk/gettingstarted/scim_information.html</li></ol>
+</section>
+
+      <aside class="lead lead--inline" aria-labelledby="end-kit-title">
+        <h2 id="end-kit-title" style="font-size:1.25rem">Download the 2026 Physical Security RFP &amp; 5-Year TCO Buyer's Kit</h2>
+        <p>Get the RFP clause checklist and TCO worksheet, plus occasional vendor-neutral briefings.</p>
+        <form class="lead-form" name="buyers-kit-article-end" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you — the Buyer's Kit link is on its way.">
+        <input type="hidden" name="form-name" value="buyers-kit-article-end">
+        
+        <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="lead-form__row">
+          <div class="field">
+            <label for="kit-end-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="kit-end-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="kit-end-role">Your role (optional)</label>
+            <select id="kit-end-role" name="role">
+              <option value="">Select a role</option>
+              <option>Facilities / Operations</option>
+              <option>IT / InfoSec</option>
+              <option>Physical Security</option>
+              <option>Finance / Procurement</option>
+              <option>Integrator / Consultant</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Send me the kit</button>
+        </div>
+        <p class="form-note">Free. No vendor sales calls. Unsubscribe anytime. See our <a href="/about/#privacy">privacy note</a>.</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      </aside>
+
+      <nav aria-labelledby="related-title" style="margin-top:2.5rem"><h2 id="related-title" style="font-size:1.25rem">Related decision tools &amp; guides</h2><ul><li><a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">Cloud cancellation &amp; hardware lock-in audit</a> — hardware portability behind integration choices</li><li><a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-Year TCO guide</a> — cost implications of architecture choices</li><li><a href="/matrices/cloud-cancellation-lock-in/">Cloud Cancellation Lock-In Matrix</a> — vendor-by-vendor exit behavior</li><li><a href="/articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/">Prox &amp; Wiegand to DESFire EV3 / OSDP v2 migration</a> — credential and reader security that identity automation depends on</li></ul></nav>
+    </article>
+
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc__desktop">
+        <p class="toc__title">On this page</p>
+        <nav aria-label="Table of contents">
+          <ol>
+              <li><a href="#executive-summary-the-direct-architectural-answer">Executive Summary: The Direct Architectural Answer</a></li>
+              <li><a href="#canonical-definitions">Canonical Definitions</a></li>
+              <li><a href="#the-3-physical-security-integration-architectural-patterns">The 3 Physical Security Integration Architectural Patterns</a></li>
+              <li class="toc-sub"><a href="#pattern-1-single-vendor-unified-cloud-suite">Pattern 1: Single-Vendor Unified Cloud Suite</a></li>
+              <li class="toc-sub"><a href="#pattern-2-open-core-unified-vms-pacs-platform">Pattern 2: Open-Core Unified VMS + PACS Platform</a></li>
+              <li class="toc-sub"><a href="#pattern-3-best-of-breed-api-webhook-mesh">Pattern 3: Best-of-Breed API / Webhook Mesh</a></li>
+              <li class="toc-sub"><a href="#table-1-integration-architecture-pattern-comparison-matrix">Table 1: Integration Architecture Pattern Comparison Matrix</a></li>
+              <li><a href="#reference-architecture-unified-physical-security-enterprise-identity">Reference Architecture: Unified Physical Security &amp; Enterprise Identity</a></li>
+              <li><a href="#automating-joiner-mover-leaver-jml-with-okta-and-microsoft-entra-id-scim">Automating Joiner-Mover-Leaver (JML) with Okta and Microsoft Entra ID SCIM</a></li>
+              <li class="toc-sub"><a href="#separating-authentication-samloidc-from-lifecycle-scim-20">Separating Authentication (SAML/OIDC) from Lifecycle (SCIM 2.0)</a></li>
+              <li class="toc-sub"><a href="#end-to-end-jml-provisioning-deprovisioning-sequence">End-to-End JML Provisioning &amp; Deprovisioning Sequence</a></li>
+              <li class="toc-sub"><a href="#real-world-deprovisioning-latency-sync-mechanics">Real-World Deprovisioning Latency &amp; Sync Mechanics</a></li>
+              <li class="toc-sub"><a href="#group-to-access-level-mapping-contractor-visitor-edge-cases">Group-to-Access-Level Mapping &amp; Contractor / Visitor Edge Cases</a></li>
+              <li class="toc-sub"><a href="#table-2-idp-scim-integration-capabilities-verified-gotchas-across-major-platforms-2026">Table 2: IdP / SCIM Integration Capabilities &amp; Verified Gotchas Across Major Platforms (2026)</a></li>
+              <li><a href="#connecting-access-control-events-to-video-verification-and-intrusion-alarms">Connecting Access Control Events to Video Verification and Intrusion Alarms</a></li>
+              <li class="toc-sub"><a href="#high-value-event-to-video-workflows">High-Value Event-to-Video Workflows</a></li>
+              <li class="toc-sub"><a href="#open-protocols-standards-that-future-proof-integration">Open Protocols &amp; Standards That Future-Proof Integration</a></li>
+              <li class="toc-sub"><a href="#table-3-physical-security-enterprise-identity-protocol-reference-table">Table 3: Physical Security &amp; Enterprise Identity Protocol Reference Table</a></li>
+              <li><a href="#multi-site-network-segmentation-offline-resilience-siem-correlation">Multi-Site Network Segmentation, Offline Resilience &amp; SIEM Correlation</a></li>
+              <li class="toc-sub"><a href="#network-segmentation-best-practices">Network Segmentation Best Practices</a></li>
+              <li class="toc-sub"><a href="#offline-resilience-what-happens-during-a-wan-or-cloud-outage">Offline Resilience: What Happens During a WAN or Cloud Outage?</a></li>
+              <li class="toc-sub"><a href="#siem-audit-log-correlation">SIEM &amp; Audit Log Correlation</a></li>
+              <li><a href="#top-6-real-world-integration-failure-modes-mitigation-playbook">Top 6 Real-World Integration Failure Modes &amp; Mitigation Playbook</a></li>
+              <li class="toc-sub"><a href="#table-4-integration-failure-modes-mitigation-playbook">Table 4: Integration Failure Modes &amp; Mitigation Playbook</a></li>
+              <li><a href="#citeable-graph-chart-concept-specifications">Citeable Graph &amp; Chart Concept Specifications</a></li>
+              <li><a href="#practical-integration-rfp-technical-validation-checklist-it-physical-security">Practical Integration RFP &amp; Technical Validation Checklist (IT + Physical Security)</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#sources">Sources &amp; changelog</a></li>
+          </ol>
+        </nav>
+      </div>
+    </aside>
+  </div>
+</main>
+<!-- BEGIN:FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+        <p>Vendor-neutral, primary-source decision support for access control, CCTV / video surveillance, and physical security buyers.</p>
+        <div class="independence"><strong>Editorial independence:</strong> No vendor pays for placement, rankings, or conclusions. Illustrative models are labeled as such.</div>
+      </div>
+      <div>
+        <h2>Flagship guides</h2>
+        <ul>
+          <li><a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-Year TCO: Cloud vs. Hybrid vs. On-Premises</a></li>
+          <li><a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">Cloud Security Cancellation &amp; Hardware Lock-In Audit</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Cloud cancellation &amp; lock-in matrix</a></li>
+          <li><a href="/articles/unifying-physical-security-enterprise-identity-integration/">Unifying Physical Security with Enterprise Identity</a></li>
+          <li><a href="/articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/">125 kHz Prox &amp; Wiegand to DESFire EV3, Seos &amp; OSDP v2 Migration</a></li>
+          <li><a href="/articles/ndaa-section-889-video-surveillance-compliance/">NDAA Section 889 Video Surveillance Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Decision tools</h2>
+        <ul>
+          <li><a href="/tools/tco-calculator/">5-Year TCO Calculator</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Exit-cost matrix</a></li>
+          <li><a href="/guides/">Guides library</a></li>
+          <li><a href="/assets/downloads/physical-security-buyers-kit.md" download>Buyer's Kit (Markdown)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/about/">About &amp; methodology</a></li>
+          <li><a href="/design-system/">Design system</a></li>
+          <li><a href="/about/#privacy">Privacy note</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Newsletter</h2>
+        <p>Monthly, vendor-neutral briefings on licensing changes, standards, and TCO research.</p>
+        <form class="lead-form" name="newsletter" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thanks — you're on the list.">
+          <input type="hidden" name="form-name" value="newsletter">
+          <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field">
+            <label for="footer-email">Work email</label>
+            <input type="email" id="footer-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <button class="btn btn--primary" type="submit">Subscribe</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Physical Security Brief. Content licensed for citation with attribution.</span>
+      <span>Last site verification: <time datetime="2026-12-28">2026-12-28</time></span>
+    </div>
+  </div>
+</footer>
+<!-- END:FOOTER -->
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

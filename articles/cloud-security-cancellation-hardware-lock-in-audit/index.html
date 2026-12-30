@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Happens If You Cancel Your Cloud Security Subscription? | Physical Security Brief</title>
+  <meta name="description" content="What happens to cameras, door controllers, credentials and video archives when you cancel a cloud physical security subscription: a vendor-by-vendor audit.">
+  <link rel="canonical" href="https://example.com/articles/cloud-security-cancellation-hardware-lock-in-audit/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Physical Security Brief">
+  <meta property="og:title" content="What Happens If You Cancel Your Cloud Security Subscription? A Technical Audit of Hardware Lock-In">
+  <meta property="og:description" content="What happens to cameras, door controllers, credentials and video archives when you cancel a cloud physical security subscription: a vendor-by-vendor audit.">
+  <meta property="og:url" content="https://example.com/articles/cloud-security-cancellation-hardware-lock-in-audit/">
+  <meta property="og:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:modified_time" content="2026-12-28">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Happens If You Cancel Your Cloud Security Subscription?">
+  <meta name="twitter:description" content="What happens to cameras, door controllers, credentials and video archives when you cancel a cloud physical security subscription: a vendor-by-vendor audit.">
+  <meta name="twitter:image" content="https://example.com/assets/img/og-cover.svg">
+  <meta name="theme-color" content="#0B1320">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://example.com/articles/cloud-security-cancellation-hardware-lock-in-audit/#article",
+      "headline": "What Happens If You Cancel Your Cloud Security Subscription? A Technical Audit of Hardware Lock-In",
+      "description": "A factual technical audit of what happens to cameras, door controllers, credentials, and video archives when you cancel cloud physical security subscriptions across Verkada, Cisco Meraki MV, Rhombus, Avigilon Alta, Brivo, UniFi, and open ONVIF + Mercury stacks.",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Organization",
+        "name": "Physical Security Brief Editorial Team",
+        "url": "https://example.com/about/"
+      },
+      "publisher": {
+        "@id": "https://example.com/#organization"
+      },
+      "mainEntityOfPage": "https://example.com/articles/cloud-security-cancellation-hardware-lock-in-audit/",
+      "proficiencyLevel": "Expert",
+      "articleSection": "TCO & Vendor Lock-In",
+      "wordCount": 6939,
+      "citation": [
+        "https://beta-aware.docs.alta.avigilon.com/Products/cameras/onvif.htm",
+        "https://docs.avigilon.com/bundle/alta-video/page/MoreInfo/licenses.htm",
+        "https://documentation.meraki.com/IoT/MV_-_Smart_Cameras/Design_and_Configure/Advanced_Configuration/External_RTSP",
+        "https://documentation.meraki.com/Platform_Management/Product_Information/Licensing/Co-Term_Out-of-Licensing_Compliance_Warnings_and_Solutions",
+        "https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Co-Termination_Licensing/Co-Termination_Licensing_FAQs",
+        "https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Subscription_Licensing/Subscription_-_License_Compliance_Cloud_Experience",
+        "https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Subscription_Licensing/Subscription_-_MV_Licensing",
+        "https://help.ui.com/hc/en-us/articles/26301104828439-Third-Party-Cameras-in-UniFi-Protect",
+        "https://help.verkada.com/access-control/troubleshooting/access-control-hardware-checks/verkada-access-offline-operation",
+        "https://help.verkada.com/en/articles/6326326-manage-your-licenses",
+        "https://help.verkada.com/en/articles/6422089-low-latency-rtsp-streaming",
+        "https://legal.rhombus.com/end-user-tos/eula",
+        "https://support.brivo.com/s/article/How-do-I-cancel-my-Brivo-Account",
+        "https://support.brivo.com/s/article/Mercury-Brivo-Mercury-Solutions-FAQs",
+        "https://www.genetec.com/a/some-soti-2026",
+        "https://www.mercury-security.com/resources/news-insights/why-open-architecture-matters/",
+        "https://www.onvif.org/profiles/",
+        "https://www.rhombus.com/blog/rhombus-open-architecture-no-hardware-lock-in/",
+        "https://www.rhombus.com/blog/rhombus-third-party-camera-integration-guide/",
+        "https://www.rhombus.com/blog/secure-raw-streaming/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://example.com/articles/cloud-security-cancellation-hardware-lock-in-audit/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do Verkada cameras work without a license?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. According to Verkada's official license management documentation, valid licenses are required for all active Verkada products to access Verkada Command, and organizations lose access to Command if they do not renew within 30 days after the expiration date. Verkada cameras do not run standalone ONVIF server firmware independent of Command."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when a Cisco Meraki MV camera license expires?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cisco Meraki requires valid licensing for all current products to operate. Under Meraki's Subscription Licensing model, non-compliant devices receive a 30-day grace period before automated enforcement disables management using a Last-In, First-Out (LIFO) order; under legacy Co-Termination, an unrenewed organization faces organization-wide dashboard shutdown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does local RTSP streaming let me bypass cloud security vendor lock-in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. While Verkada (Low-Latency RTSP) and Cisco Meraki MV (External RTSP on port 9000) offer local RTSP streams, both are live-only, lack edge SSD playback and AI metadata, and must be configured through the vendor's cloud dashboard. Once your license expires and dashboard access is revoked, you cannot manage, patch, or re-adopt the cameras as standalone ONVIF devices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which cloud security cameras can actually be reused on another VMS if I cancel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Avigilon Alta provides a documented hardware exit path: Avigilon Ava cameras can be switched into standalone ONVIF Profile S mode, and Avigilon Alta cloud-native cameras can be loaded with Avigilon Unity firmware (via Avigilon technical support) for ONVIF compatibility. Alternatively, deploying third-party ONVIF Profile T/M cameras (Axis, Hanwha, Bosch) behind a cloud gateway (such as Rhombus Relay) keeps 100% of your cameras portable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to my access control doors if my cloud subscription expires?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "During a temporary internet outage while licensed, cloud controllers (including Verkada AC41/AC42/AC62) continue operating on their last-known cached badge list for 1–3 months. However, when a subscription expires or is cancelled, cloud management access is revoked—meaning you cannot add new hires, revoke terminated employees' badges, update unlock schedules, or pull compliance audit logs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do cloud security vendors keep my data after I cancel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Retention windows vary sharply and can be extremely short. Brivo's official cancellation documentation states that customer data is permanently deleted 14 days after account cancellation unless legally prohibited. Rhombus's EULA states that cloud data is purged under standard retention policies upon termination and local hardware storage remains encrypted unless decryption keys are requested for a reasonable fee. Always export data before submitting a cancellation notice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I get cloud management convenience without hardware lock-in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pair a cloud-managed software platform with open-standard field hardware: deploy ONVIF Profile T/M cameras and Authentic Mercury Security MP/LP access controllers (supported natively by platforms such as Brivo Access, Genetec Security Center SaaS, and Feenics). You gain modern cloud administration and mobile credentials while retaining 85%–100% hardware salvage value if you ever switch software vendors."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://example.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://example.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cloud Security Cancellation & Hardware Lock-In Audit",
+          "item": "https://example.com/articles/cloud-security-cancellation-hardware-lock-in-audit/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<!-- BEGIN:HEADER -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Physical Security Brief — home"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="/guides/">Guides</a></li><li><a href="/matrices/cloud-cancellation-lock-in/">Matrices</a></li><li><a href="/tools/tco-calculator/">TCO Calculator</a></li><li><a href="/design-system/">Design System</a></li><li><a href="/about/">About</a></li><li class="nav__cta"><a class="btn btn--primary btn--sm" href="/#buyers-kit">Get Buyer's Kit</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-open aria-haspopup="dialog" aria-label="Search the knowledge base"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="visually-hidden">Search</span></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="search-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+  <div class="search-dialog__inner">
+    <div class="search-dialog__head">
+      <h2 id="search-dialog-title">Search guides, matrices &amp; tools</h2>
+      <button class="btn btn--secondary btn--sm" type="button" data-search-close>Close</button>
+    </div>
+    <label class="visually-hidden" for="dialog-search-input">Search query</label>
+    <input type="search" id="dialog-search-input" placeholder="e.g. OSDP, NDAA 889, cloud TCO, lock-in" autocomplete="off">
+    <ul class="search-results" id="dialog-search-results" aria-live="polite"></ul>
+  </div>
+</dialog>
+<!-- END:HEADER -->
+<main id="main">
+  <!-- BLOCK 1: Article header -->
+  <header class="article-header">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li aria-current="page">Cloud Security Cancellation &amp; Hardware Lock-In Audit</li>
+        </ol>
+      </nav>
+      <div class="card__meta"><span class="badge badge--brand">TCO &amp; Vendor Lock-In</span><span class="badge badge--utility">Flagship 02</span></div>
+      <h1>What Happens If You Cancel Your Cloud Security Subscription? A Technical Audit of Hardware Lock-In</h1>
+      <p class="article-subtitle">A technical audit of hardware lock-in across Verkada, Cisco Meraki, Rhombus, Brivo, Avigilon Alta, UniFi, and open ONVIF + Mercury stacks.</p>
+      <dl class="meta-bar">
+        <div><dt>Last verified:</dt><dd><time datetime="2026-12-28">2026-12-28</time></dd></div>
+        <div><dt>Author:</dt><dd><a href="/about/">Editorial Team</a></dd></div>
+        <div><dt>Review:</dt><dd>Primary-source check</dd></div>
+        <div><dt>Reading time:</dt><dd>19 minutes</dd></div>
+        <div><dt>Primary sources:</dt><dd><a href="#sources">18</a></dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="container article-layout">
+    <article class="article-main">
+      <details class="toc-mobile">
+        <summary>On this page</summary>
+        <nav aria-label="Table of contents (mobile)" class="toc">
+          <ol>
+              <li><a href="#answer-first-executive-summary">Answer-First Executive Summary</a></li>
+              <li><a href="#canonical-definitions">Canonical Definitions</a></li>
+              <li><a href="#the-4-layers-of-physical-security-lock-in">The 4 Layers of Physical Security Lock-In</a></li>
+              <li class="toc-sub"><a href="#layer-1-camera-firmware-outbound-protocol-lock-in-inbound-vs-outbound-onvif">Layer 1: Camera Firmware &amp; Outbound Protocol Lock-In (Inbound vs. Outbound ONVIF)</a></li>
+              <li class="toc-sub"><a href="#layer-2-access-controller-firmware-mdfidf-wiring-lock-in">Layer 2: Access Controller Firmware &amp; MDF/IDF Wiring Lock-In</a></li>
+              <li class="toc-sub"><a href="#layer-3-credential-reader-mobile-wallet-lock-in">Layer 3: Credential, Reader &amp; Mobile Wallet Lock-In</a></li>
+              <li class="toc-sub"><a href="#layer-4-video-archive-audit-log-local-storage-encryption-lock-in">Layer 4: Video Archive, Audit Log &amp; Local Storage Encryption Lock-In</a></li>
+              <li><a href="#how-co-termination-vs-subscription-licensing-creates-renewal-leverage">How Co-Termination vs. Subscription Licensing Creates Renewal Leverage</a></li>
+              <li><a href="#vendor-by-vendor-technical-audit">Vendor-by-Vendor Technical Audit</a></li>
+              <li class="toc-sub"><a href="#1-verkada-command-ip-cameras-access-control">1. Verkada (Command, IP Cameras &amp; Access Control)</a></li>
+              <li class="toc-sub"><a href="#2-cisco-meraki-mv-smart-cameras">2. Cisco Meraki MV (Smart Cameras)</a></li>
+              <li class="toc-sub"><a href="#3-rhombus-systems-cameras-access-control">3. Rhombus Systems (Cameras &amp; Access Control)</a></li>
+              <li class="toc-sub"><a href="#4-avigilon-alta-alta-video-formerly-ava-security-alta-access-formerly-openpath">4. Avigilon Alta (Alta Video / formerly Ava Security &amp; Alta Access / formerly Openpath)</a></li>
+              <li class="toc-sub"><a href="#5-brivo-access-cloud-access-control">5. Brivo Access (Cloud Access Control)</a></li>
+              <li class="toc-sub"><a href="#6-ubiquiti-unifi-protect-unifi-access-zero-subscription-benchmark">6. Ubiquiti UniFi Protect &amp; UniFi Access (Zero-Subscription Benchmark)</a></li>
+              <li class="toc-sub"><a href="#7-open-platform-stack-onvif-profile-stm-cameras-authentic-mercury-mplp-controllers-milestone-genetec-hybrid-vms">7. Open-Platform Stack (ONVIF Profile S/T/M Cameras + Authentic Mercury MP/LP Controllers + Milestone / Genetec / Hybrid VMS)</a></li>
+              <li><a href="#machine-readable-comparison-matrices">Machine-Readable Comparison Matrices</a></li>
+              <li class="toc-sub"><a href="#table-1-vendor-lock-in-post-expiration-behavior-matrix-verified-december-28-2026">Table 1: Vendor Lock-In &amp; Post-Expiration Behavior Matrix (Verified December 28, 2026)</a></li>
+              <li class="toc-sub"><a href="#table-2-hardware-portability-matrix-by-component-layer">Table 2: Hardware Portability Matrix by Component Layer</a></li>
+              <li class="toc-sub"><a href="#table-3-video-export-data-ownership-matrix">Table 3: Video Export &amp; Data Ownership Matrix</a></li>
+              <li><a href="#visual-architecture-open-vs-proprietary-hardware-switching-paths">Visual Architecture: Open vs. Proprietary Hardware Switching Paths</a></li>
+              <li><a href="#financial-impact-of-hardware-stranded-costs-at-year-5">Financial Impact of Hardware Stranded Costs at Year 5</a></li>
+              <li class="toc-sub"><a href="#standardized-2026-hardware-installation-baseline-50-cameras-20-doors">Standardized 2026 Hardware &amp; Installation Baseline (50 Cameras / 20 Doors)</a></li>
+              <li class="toc-sub"><a href="#year-5-switching-penalty-comparison">Year-5 Switching Penalty Comparison</a></li>
+              <li><a href="#citeable-graph-chart-concept-specifications">Citeable Graph &amp; Chart Concept Specifications</a></li>
+              <li><a href="#practical-procurement-contract-negotiation-checklist">Practical Procurement &amp; Contract Negotiation Checklist</a></li>
+              <li class="toc-sub"><a href="#table-4-contract-exit-clause-msa-protection-checklist">Table 4: Contract Exit-Clause &amp; MSA Protection Checklist</a></li>
+              <li class="toc-sub"><a href="#6-mandatory-rfp-questions-to-ask-every-cloud-security-vendor">6 Mandatory RFP Questions to Ask Every Cloud Security Vendor</a></li>
+              <li class="toc-sub"><a href="#pre-cancellation-operational-runbook-90-days-before-exit">Pre-Cancellation Operational Runbook (90 Days Before Exit)</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#sources">Sources &amp; changelog</a></li>
+          </ol>
+        </nav>
+      </details>
+
+      <!-- BLOCK 2: Answer-first summary, key findings, definitions -->
+      <section class="takeaways" id="answer-first-executive-summary" aria-labelledby="answer-first-executive-summary-title"><h2 id="answer-first-executive-summary-title">Answer-First Executive Summary</h2><p><strong>If you cancel a proprietary cloud-managed physical security subscription, your cameras and door controllers do not physically break, but you lose access to the cloud management plane required to view footage, configure devices, or manage badges—effectively stranding 70% to 100% of proprietary camera and panel hardware capital.</strong> Across closed-firmware Video Surveillance as a Service (VSaaS) and Access Control as a Service (ACaaS) platforms, stopping license renewals revokes dashboard access after a vendor-defined grace period (30 days post-expiration on Verkada Command and Cisco Meraki Subscription compliance enforcement, or immediately upon termination under Rhombus's EULA and Brivo's cancellation terms), leaving on-device solid-state storage encrypted and unmanageable.</p>
+<p>By contrast, <strong>open-platform deployments built on ONVIF Profile S/T/M cameras and Authentic Mercury Security LP/MP access controllers retain 85% to 100% of their hardware value during a software vendor switch</strong>, because the same cameras and door panels can be re-pointed to competing VMS and PACS software without replacing field hardware or low-voltage cabling.</p>
+<h3 id="key-audit-findings-verified-december-28-2026">Key Audit Findings (Verified December 28, 2026)</h3>
+<ul><li><strong>Cloud lock-in is an architectural spectrum, not a binary:</strong> Pure closed-firmware clouds (Verkada, Cisco Meraki MV, Rhombus native R-series) require active SaaS licenses for device administration, whereas hybrid-capable clouds such as <strong>Avigilon Alta</strong> (via ONVIF mode on Ava cameras or Unity firmware on Alta cloud-native cameras) and <strong>Brivo Mercury</strong> (via Authentic Mercury LP/MP panels) provide documented hardware exit paths.</li><li><strong>Offline failover is not license-expiration survival:</strong> Buyers frequently confuse <em>internet outage resilience</em> (where door controllers cache badges locally for 1–3 months while licensed) with <em>subscription cancellation</em>. When a license expires, cloud control-plane access is revoked, halting badge revocations for terminated employees, schedule changes, firmware patching, and video exports.</li><li><strong>Post-cancellation data deletion windows can be as short as 14 days:</strong> Brivo's official cancellation policy states that customer data is permanently deleted <strong>14 days after account cancellation</strong> unless legally prohibited. Rhombus's EULA specifies that local hardware storage remains encrypted after termination and requires a written request—and payment of a reasonable fee—to obtain device decryption keys.</li><li><strong>Interoperability is an enterprise procurement priority:</strong> According to the <a href="https://www.mercury-security.com/resources/news-insights/why-open-architecture-matters/" rel="noopener">Mercury Security 2025 Trends in Access Controllers Report</a>, <strong>76%</strong> of physical security respondents state interoperability is critical because their organizations rely on a wide range of devices and systems, while the <a href="https://www.genetec.com/a/some-soti-2026" rel="noopener">Genetec 2026 State of Physical Security Report</a> (n = 7,368) found <strong>97%</strong> of end-user organizations operate hybrid cloud environments rather than single-vendor pure clouds.</li></ul>
+</section>
+      <div class="prose"></div>
+
+      <!-- BLOCK 3–5: Body sections, breakout tables, figures -->
+      <div class="article-body">
+      <h2 id="canonical-definitions">Canonical Definitions</h2>
+<div class="prose"><p>To eliminate ambiguity during Request for Proposal (RFP) scoring and Master Services Agreement (MSA) redlines, this technical audit uses six standardized definitions:</p>
+<ul><li><strong>Proprietary Cloud Lock-In</strong> is defined as a physical security architecture in which field hardware (IP cameras, door controllers, or readers) runs vendor-signed firmware that authenticates exclusively to one vendor's cloud control plane and cannot be adopted by third-party Video Management Systems (VMS) or Physical Access Control Systems (PACS) when the subscription ends.</li><li><strong>Open-Platform Hardware</strong> is defined as physical security field equipment engineered to open industry specifications—primarily ONVIF for IP video and Authentic Mercury Security hardware/firmware for access control—enabling field equipment to migrate between competing software vendors without physical rip-and-replace.</li><li><strong>ONVIF Profiles S, T, and M</strong> are defined by <a href="https://www.onvif.org/profiles/" rel="noopener">ONVIF</a> as standardized interoperability specifications for IP video: <strong>Profile S</strong> covers basic H.264 video streaming, audio, and PTZ control (currently on ONVIF's long-term deprecation roadmap in favor of Profile T); <strong>Profile T</strong> covers H.265/H.264 streaming, imaging configuration, motion/tampering events, and HTTPS streaming; and <strong>Profile M</strong> standardizes metadata and event interfaces for edge AI analytics, including generic object classification and metadata for geolocation, vehicles, license plates, human faces, and human bodies.</li><li><strong>Authentic Mercury Security Controllers</strong> are defined as open-architecture intelligent access control panels manufactured by HID Global's Mercury Security business unit (currently the <strong>LP</strong> and <strong>MP</strong> series: 1501, 1502, 2500, and 4502) that support 20+ independent OEM access control software platforms via standard firmware provisioning.</li><li><strong>Co-Termination Licensing</strong> is defined as a SaaS billing model—used by Verkada and legacy Cisco Meraki organizations—that pools all device licenses in an organization or license group into a single weighted-average expiration date, causing the entire fleet to reach renewal simultaneously.</li><li><strong>Local Failover vs. License Expiration</strong> distinguishes two separate operational states: <strong>Local Failover</strong> is temporary autonomous operation during an internet/WAN outage while subscriptions remain active; <strong>License Expiration</strong> is the contractual and technical revocation of cloud control-plane access after non-renewal, which terminates administration, credential lifecycle management, and cloud archive retrieval regardless of internet uptime.</li></ul>
+</div>
+<h2 id="the-4-layers-of-physical-security-lock-in">The 4 Layers of Physical Security Lock-In</h2>
+<div class="prose"><p>When IT directors or CFOs ask <em>"What happens if we cancel our cloud security subscription?"</em>, vendor sales teams typically focus on a single talking point—often citing API availability or inbound third-party camera connectors. In real multi-site deployments, vendor lock-in operates across <strong>four distinct technical layers</strong>. A platform that appears open at one layer can still impose severe stranded-capital penalties at another.</p>
+<h3 id="layer-1-camera-firmware-outbound-protocol-lock-in-inbound-vs-outbound-onvif">Layer 1: Camera Firmware &amp; Outbound Protocol Lock-In (Inbound vs. Outbound ONVIF)</h3>
+<p>The most consequential procurement misconception in cloud video surveillance is conflating <strong>inbound</strong> third-party camera support with <strong>outbound</strong> hardware portability:</p>
+<ul><li><strong>Inbound compatibility</strong> means a cloud vendor's gateway or bridge appliance (such as Verkada Command Connector, Rhombus N100 Relay Core, or Avigilon Alta Cloud Connector) can ingest ONVIF/RTSP streams from your existing Axis, Hanwha, or Bosch cameras. Inbound compatibility reduces <em>switching-in</em> friction.</li><li><strong>Outbound portability</strong> means the vendor's own branded cameras can run standalone ONVIF Profile S/T/M server firmware and connect directly to a <em>competing</em> VMS (such as Milestone XProtect, Genetec Security Center, or Eagle Eye Networks) after you cancel the original SaaS subscription. Outbound portability reduces <em>switching-out</em> friction.</li></ul>
+<p>Even when a proprietary cloud camera supports local <strong>RTSP (Real-Time Streaming Protocol)</strong>—as Verkada and Cisco Meraki MV both do—local RTSP does <strong>not</strong> eliminate vendor lock-in. Both Verkada's Low-Latency RTSP and Meraki's External RTSP are enabled, rotated, and configured exclusively through their respective cloud dashboards. They output live video only (no edge SSD playback, no AI analytics metadata, no PTZ or resolution reconfiguration), and once your license expires and cloud dashboard access is revoked, the camera cannot be administered, patched for CVEs, or re-adopted as a standard ONVIF device.</p>
+<h3 id="layer-2-access-controller-firmware-mdfidf-wiring-lock-in">Layer 2: Access Controller Firmware &amp; MDF/IDF Wiring Lock-In</h3>
+<p>In physical access control, the hardware installed at the physical door—electric strikes, magnetic locks, electrified mortise locks, request-to-exit (REX) motion sensors, door position switches (DPS), and low-voltage composite cabling—is virtually always vendor-agnostic (standard 12V/24V DC relays and dry contacts). <strong>Hardware lock-in resides in the intelligent access control unit (ACU) mounted inside the MDF/IDF telecom closet.</strong></p>
+<ul><li><strong>Proprietary Cloud Controllers</strong> (such as Verkada AC12/AC41/AC42/AC62, Brivo ACS300/ACS6000, or Avigilon Alta/Openpath Smart Hubs) run cloud-specific firmware tied to one vendor's authentication servers. Leaving the vendor requires purchasing new door panels, paying a licensed low-voltage integrator to unwire and re-terminate every lock, REX, DPS, and reader conductor (typically $400–$900 per door in panel hardware plus labor), and re-certifying life-safety fire-alarm fail-safe drop relays.</li><li><strong>Authentic Mercury MP/LP Controllers</strong> (1501, 1502, 2500, 4502, paired with MR52 downstream SIO boards) decouple the closet hardware from the cloud software. Switching from one Mercury-compatible PACS to another is a software provisioning migration ("takeover") requiring zero panel replacement and zero door rewiring.</li></ul>
+<h3 id="layer-3-credential-reader-mobile-wallet-lock-in">Layer 3: Credential, Reader &amp; Mobile Wallet Lock-In</h3>
+<p>Credential lock-in is rarely budgeted in initial RFPs, yet for a 1,000-employee organization it can add <strong>$15,000 to $50,000+ in re-badging, reader swaps, and IT helpdesk labor</strong> at cancellation:</p>
+<ul><li><strong>Proprietary Mobile Apps:</strong> Vendor-specific Bluetooth/NFC apps (Verkada Pass, Brivo Mobile Pass, Alta Open) stop working the moment your subscription terminates. Migrating requires enrolling every employee into a replacement mobile app unless the organization deploys vendor-neutral <strong>Apple Wallet / Google Wallet NFC</strong> backed by open credential standards.</li><li><strong>Locked Reader Protocols &amp; Encryption Keys:</strong> Legacy Wiegand readers are easy to move between panels, but Wiegand transmits unencrypted card numbers vulnerable to cloning. Modern deployments use <strong>OSDP v2 Secure Channel (AES-128)</strong> with high-frequency encrypted smart cards (<strong>MIFARE DESFire EV3</strong>, <strong>HID Seos</strong>, or <strong>LEAF</strong>). If the incumbent vendor holds the card encryption keys rather than assigning <strong>customer-owned custom keys</strong>, leaving that vendor forces you to replace every physical badge—and sometimes every wall reader—across all sites.</li></ul>
+<h3 id="layer-4-video-archive-audit-log-local-storage-encryption-lock-in">Layer 4: Video Archive, Audit Log &amp; Local Storage Encryption Lock-In</h3>
+<p>Physical security records are legal evidence governed by litigation holds, workers' compensation timelines, insurance underwriting, and regulatory frameworks (SOC 2, HIPAA, PCI-DSS, ISO 27001, and state-level mandates in healthcare, pharmaceuticals, and cannabis). Cancelling a cloud subscription introduces three data-custody hazards:</p>
+<ol><li><strong>Short Cloud Purge Deadlines:</strong> Cloud vendors do not maintain inactive customer databases indefinitely. As verified below, Brivo permanently deletes customer data <strong>14 days after cancellation</strong>.</li><li><strong>Encrypted Edge SSDs:</strong> Cloud-native cameras encrypt footage on their internal solid-state drives using vendor-managed keys. Even though you physically own the camera chassis after cancellation, pulling the SD/SSD storage yields unreadable ciphertext unless the vendor supplies per-device decryption keys.</li><li><strong>Export Bottlenecks:</strong> Exporting 30 to 365 days of multi-camera continuous footage via a browser-based clip exporter is operationally slow. Without an automated bulk-export API or pre-negotiated archive transfer SLA, organizations frequently discover in Week 3 of a 30-day notice period that they cannot extract all evidentiary video in time.</li></ol>
+</div>
+<h2 id="how-co-termination-vs-subscription-licensing-creates-renewal-leverage">How Co-Termination vs. Subscription Licensing Creates Renewal Leverage</h2>
+<div class="prose"><p>Licensing structure is not merely an accounting detail; it is the primary commercial mechanism that amplifies hardware lock-in during Year-5 renewal negotiations.</p>
+<p>Under <strong>Co-Termination (Co-Term) Licensing</strong>—used by <a href="https://help.verkada.com/en/articles/6326326-manage-your-licenses" rel="noopener">Verkada Command</a> and legacy <a href="https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Co-Termination_Licensing/Co-Termination_Licensing_FAQs" rel="noopener">Cisco Meraki organizations</a>—every device license in an organization or license group is mathematically pooled into a <strong>single weighted-average expiration date</strong>. For example, Cisco Meraki's documentation illustrates an organization that purchases 1-year licenses for 10 devices and, four months later, adds 1-year licenses for 6 more devices; rather than tracking two renewal dates, the system calculates 1.5 months of weighted credit and assigns one shared expiration date for all 16 devices.</p>
+<p>While co-termination simplifies invoice administration during growth, it creates <strong>two structural exit barriers</strong>:</p>
+<ol><li><strong>All-or-Nothing Compliance Risk:</strong> When the shared co-term date arrives, every camera, door controller, and sensor in the organization expires simultaneously. You cannot phase out 30% of your fleet over six months while migrating sites one by one unless you actively delete decommissioned devices from the dashboard (which, on Verkada Command, immediately and permanently destroys all footage and settings tied to those devices) or segment sites into separate license groups from Day 1.</li><li><strong>Bridge-Term Cost Exposure:</strong> Because migrating 50+ cameras and 20+ doors across multiple buildings typically takes 60 to 120 days of integrator scheduling, a single fleet-wide expiration date forces buyers who miss their migration window to purchase an unbudgeted 1-year renewal at list price just to avoid a complete security blackout.</li></ol>
+<p>By contrast, <strong>1:1 Per-Device Subscription Licensing</strong> (Cisco Meraki's newer Subscription Licensing model and Avigilon Alta's per-device term licenses) isolates compliance to individual product classes or devices, and <strong>Perpetual VMS/PACS + Optional Software Maintenance Agreements (SMA)</strong> (such as Milestone XProtect or Genetec Security Center on-premises/hybrid) decouple software operation from renewal entirely: if an SMA lapses, software version upgrades and vendor support pause, but <strong>local recording, live view, playback, and badge administration continue running indefinitely</strong>.</p>
+</div>
+<aside class="lead lead--light lead--inline" aria-labelledby="inline-kit-title">
+        <h2 id="inline-kit-title" style="font-size:1.25rem">Get the RFP &amp; 5-Year TCO Buyer's Kit</h2>
+        <p>Contract clauses for exit, data export, and renewal caps, plus a TCO line-item worksheet you can fill with your own quotes.</p>
+        <form class="lead-form" name="buyers-kit-article-inline" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you — the Buyer's Kit link is on its way.">
+        <input type="hidden" name="form-name" value="buyers-kit-article-inline">
+        
+        <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="lead-form__row">
+          <div class="field">
+            <label for="kit-inline-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="kit-inline-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="kit-inline-role">Your role (optional)</label>
+            <select id="kit-inline-role" name="role">
+              <option value="">Select a role</option>
+              <option>Facilities / Operations</option>
+              <option>IT / InfoSec</option>
+              <option>Physical Security</option>
+              <option>Finance / Procurement</option>
+              <option>Integrator / Consultant</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Send me the kit</button>
+        </div>
+        <p class="form-note form-note--light">Free. No vendor sales calls. Unsubscribe anytime. See our <a href="/about/#privacy">privacy note</a>.</p>
+        <p class="form-status form-status--light" role="status" aria-live="polite"></p>
+      </form>
+      </aside>
+<h2 id="vendor-by-vendor-technical-audit">Vendor-by-Vendor Technical Audit</h2>
+<div class="prose"><p>Every policy, grace period, and technical limitation below was verified against official vendor help centers, EULAs, and product documentation as of December 28, 2026. Where a vendor does not publicly disclose an exact technical grace period or post-expiration purge timeline, this audit states so explicitly rather than speculating.</p>
+<h3 id="1-verkada-command-ip-cameras-access-control">1. Verkada (Command, IP Cameras &amp; Access Control)</h3>
+<ul><li><strong>Licensing Architecture:</strong> Applied per Command organization or license group; all licenses <strong>co-term to a single weighted-average expiration date</strong>, per <a href="https://help.verkada.com/en/articles/6326326-manage-your-licenses" rel="noopener">Verkada Help Center: Manage Your Licenses</a>. Every Verkada camera, every non-Verkada camera channel connected via a Command Connector, and every access control door (on AC12, AC41, AC42, AC62) requires an active claimed license.</li><li><strong>Expiration &amp; Grace Period:</strong> Verkada emails administrators and displays a Command banner <strong>30 days before expiry</strong>. Per Verkada's official documentation: <em>"You will lose access to Command if you haven't renewed your license within 30 days after your expiration date."</em> Separately, under Verkada's <strong>Overcap Policy</strong> (when active commissioned devices exceed claimed licenses, triggering an <em>Invalid</em> state), organizations receive a <strong>90-day grace period</strong> with emails and banners before Command access is restricted to only the License Manager, Devices, and Technical Support pages.</li><li><strong>Camera Hardware Portability (Outbound vs. Inbound):</strong> Verkada cameras do <strong>not</strong> run standalone ONVIF Profile S/T/M server firmware independent of Verkada Command. While Verkada supports <a href="https://help.verkada.com/en/articles/6422089-low-latency-rtsp-streaming" rel="noopener">Low-Latency RTSP Streaming</a>—allowing up to <strong>2 concurrent unencrypted RTSP 1.0 streams</strong> (HQ and SQ) over local private RFC 1918 IP networks (excluded on CR63-E/CR63-TE remote cameras)—RTSP settings, codecs, and device administration depend on Command. Once Command access is revoked post-expiration, Verkada cameras cannot be reconfigured, patched, or adopted as ONVIF cameras by a third-party VMS. <em>(Inbound third-party ONVIF Profile S/RTSP cameras are supported via Verkada Command Connector, though each channel still requires a Verkada camera license.)</em></li><li><strong>Access Control Offline Operation vs. License Expiration:</strong> Per <a href="https://help.verkada.com/access-control/troubleshooting/access-control-hardware-checks/verkada-access-offline-operation" rel="noopener">Verkada Help Center: Offline Operation</a>, during an <em>internet outage</em> Verkada access controllers continue executing their last-known cloud configuration (persisting even through power loss and reboot) and buffer <strong>1–3 months</strong> of local door events before overwriting the oldest entries. However, during <em>license expiration</em>, losing Command access prevents administrators from revoking terminated employees' badges, enrolling new hires, modifying door schedules, or retrieving audit logs. Verkada AC controllers are proprietary and cannot be converted to Mercury or third-party PACS software.</li><li><strong>Data Export &amp; Purge Policy:</strong> Exact post-lockout cloud archive purge timelines beyond the 30-day post-expiration cutoff are <strong>not publicly documented in the vendor help center; confirm in written MSA before signing</strong>. Crucially, Verkada warns that deleting an uninstalled or overcap device from Command immediately and permanently removes all footage and settings associated with that device.</li></ul>
+<h3 id="2-cisco-meraki-mv-smart-cameras">2. Cisco Meraki MV (Smart Cameras)</h3>
+<ul><li><strong>Licensing Architecture:</strong> Legacy deployments operate under organization-wide <strong>Co-Termination</strong> (<a href="https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Co-Termination_Licensing/Co-Termination_Licensing_FAQs" rel="noopener">Cisco Meraki Co-Termination Licensing FAQs</a>), where MV cameras share a single expiration date with Meraki switches, APs, and security appliances in the same organization. Cisco is actively transitioning customers to <strong>Subscription Licensing</strong> (a 1:1 device-to-license model documented in <a href="https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Subscription_Licensing/Subscription_-_MV_Licensing" rel="noopener">Subscription - MV Licensing</a>, covering <code>LIC-MV</code> base licenses plus optional Cloud Archive add-ons).</li><li><strong>Expiration &amp; Grace Period:</strong> Cisco Meraki's foundational licensing policy states that all current Meraki products require valid licensing to operate. Under Meraki's <a href="https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Subscription_Licensing/Subscription_-_License_Compliance_Cloud_Experience" rel="noopener">Subscription License Compliance Cloud Experience</a>, non-compliant product classes receive a <strong>30-day grace period</strong>, after which automated enforcement disables management of non-compliant devices using a <strong>Last-In, First-Out (LIFO)</strong> methodology (disabling the most recently added devices first). Under legacy Co-Termination, out-of-compliance organizations receive compliance warning emails (<a href="https://documentation.meraki.com/Platform_Management/Product_Information/Licensing/Co-Term_Out-of-Licensing_Compliance_Warnings_and_Solutions" rel="noopener">Co-Term Out-of-Licensing Compliance Warnings</a>) and face organization-wide dashboard shutdown if not remediated.</li><li><strong>Camera Hardware Portability (Outbound):</strong> Cisco Meraki MV cameras are <strong>proprietary cloud-managed devices</strong> without standalone ONVIF Profile S/T/M server firmware. <a href="https://documentation.meraki.com/IoT/MV_-_Smart_Cameras/Design_and_Configure/Advanced_Configuration/External_RTSP" rel="noopener">Meraki External RTSP</a> is available on 2nd-, 3rd-, and 4th-generation MV cameras running firmware 4.2+ (excluded on MV21 and MV71), but carries strict limits: <strong>live video only, 1 concurrent stream per camera</strong> (1 per imager on MV84X), <strong>TCP port 9000</strong>, and <strong>no metadata attached</strong>. Because resolution, privacy windows, and RTSP enablement are controlled via Meraki Dashboard, MV cameras cannot be independently managed or re-adopted by a third-party VMS once licensing terminates.</li><li><strong>Data Export &amp; Purge Policy:</strong> Video exports require active Dashboard access. Exact post-shutdown cloud archive retention periods for expired MV Cloud Archive add-ons are <strong>not publicly documented in the vendor help center; confirm in written MSA before signing</strong>.</li></ul>
+<h3 id="3-rhombus-systems-cameras-access-control">3. Rhombus Systems (Cameras &amp; Access Control)</h3>
+<ul><li><strong>Licensing Architecture:</strong> Per-device recurring SaaS licenses (Professional and Enterprise tiers, plus optional Cloud Archiving) applying to both native Rhombus R-series cameras and third-party cameras bridged via the Rhombus N100 Relay Core (<a href="https://www.rhombus.com/blog/rhombus-third-party-camera-integration-guide/" rel="noopener">Rhombus Third-Party Camera Integration Guide</a>).</li><li><strong>Expiration &amp; Grace Period:</strong> Section 10.4 (<em>Effect of Termination</em>) of the <a href="https://legal.rhombus.com/end-user-tos/eula" rel="noopener">Rhombus End User License Agreement (EULA)</a> states unambiguously: <em>"Notwithstanding any other term of this EULA to the contrary, no Service shall be used by Customer or any of its End Users after the expiration or termination of the License Term for such Service."</em> Exact automated billing grace periods before console lockout are <strong>not publicly documented in the vendor help center; confirm in written MSA before signing</strong>.</li><li><strong>Camera Hardware Portability (Inbound vs. Outbound Distinction):</strong> Rhombus positions its platform around open APIs, 50+ native integrations, <em>inbound</em> third-party ONVIF/RTSP camera ingestion via Relay Core, and hardware-agnostic access control (<a href="https://www.rhombus.com/blog/rhombus-open-architecture-no-hardware-lock-in/" rel="noopener">Rhombus Open Architecture</a>). However, buyers must separate <strong>inbound openness</strong> from <strong>outbound camera portability</strong>: native Rhombus R-series cameras stream to third-party applications using <a href="https://www.rhombus.com/blog/secure-raw-streaming/" rel="noopener">Secure Raw Streaming</a> (H.264 over HTTPS) rather than standalone ONVIF Profile S/T/M server firmware. Therefore, third-party ONVIF cameras connected through a Rhombus Relay remain <strong>100% portable</strong> upon cancellation, whereas native Rhombus R-series cameras cannot be independently adopted as standalone ONVIF cameras by a competing VMS without Rhombus cloud services.</li><li><strong>Data Ownership &amp; Hardware Decryption (Critical EULA Clause):</strong> Section 10.5 (<em>Extraction and Destruction of Customer Data</em>) of the <a href="https://legal.rhombus.com/end-user-tos/eula" rel="noopener">Rhombus EULA</a> explicitly documents what happens to local storage upon cancellation: <em>"It is Customer's responsibility to extract any desired Customer Data from the Hardware or the Service prior to the termination of the License Term... Even though Customer will retain their Hardware at the end of the License Term, Customer Data on the Hardware is encrypted. Upon request, and subject to payment of a reasonable fee, Rhombus can assemble encryption keys for each Hardware device and provide them to Customer as soon as practicable after the end of the License Term."</em> Cloud-hosted data is purged pursuant to Rhombus's standard data retention policies at termination.</li></ul>
+<h3 id="4-avigilon-alta-alta-video-formerly-ava-security-alta-access-formerly-openpath">4. Avigilon Alta (Alta Video / formerly Ava Security &amp; Alta Access / formerly Openpath)</h3>
+<ul><li><strong>Licensing Architecture:</strong> Per-device term licenses (1, 3, 5, or 10 years, such as <code>AWA-CLD-1/3/5/10Y</code> for cameras and <code>AUD-CLD</code> for audio devices, plus optional LPR and cloud storage extensions), per <a href="https://docs.avigilon.com/bundle/alta-video/page/MoreInfo/licenses.htm" rel="noopener">Avigilon Alta Video Licenses</a> (updated January 27, 2026).</li><li><strong>Expiration &amp; Grace Period:</strong> Exact post-expiration dashboard grace periods and cloud archive purge timelines for Alta Video and Alta Access are <strong>not publicly documented in the public vendor help center; confirm in written MSA before signing</strong>.</li><li><strong>Camera Hardware Portability (Key Industry Differentiator):</strong> Unlike Verkada and Cisco Meraki MV, <strong>Avigilon Alta documents an official outbound ONVIF exit path for its cameras.</strong> Per <a href="https://beta-aware.docs.alta.avigilon.com/Products/cameras/onvif.htm" rel="noopener">Avigilon Alta Documentation: Enable ONVIF or Alta Mode in Ava Cameras</a> (updated January 23, 2025):<ul><li><strong>Avigilon Ava cameras</strong> ship in Alta mode by default, but can be switched into <strong>ONVIF mode</strong> (after removing the camera from the Alta deployment), outputting standard <strong>ONVIF Profile S</strong> video streams readable by any ONVIF Profile S-compatible third-party VMS.</li><li><strong>Avigilon Alta cloud-native cameras</strong> can likewise be converted for third-party ONVIF VMS use by loading <strong>Avigilon Unity firmware</strong> (available from Avigilon technical support).</li></ul></li><li><strong>Access Control Hardware Portability (Alta Access / Openpath):</strong> Alta Access (formerly Openpath) Smart Hubs and Access Control Units (ACUs) run proprietary Alta firmware and cloud authentication; they are not Authentic Mercury controllers and cannot be re-flashed to competing PACS platforms. Alta Access provides configurable local offline timeout behavior for temporary internet outages, and standard third-party Wiegand/OSDP readers, strikes, and door cabling remain reusable.</li></ul>
+<h3 id="5-brivo-access-cloud-access-control">5. Brivo Access (Cloud Access Control)</h3>
+<ul><li><strong>Licensing Architecture:</strong> Per-door / per-edition recurring SaaS subscriptions sold and administered exclusively through authorized Brivo Resellers/Dealers.</li><li><strong>Cancellation Process &amp; 14-Day Permanent Deletion Deadline:</strong> Per <a href="https://support.brivo.com/s/article/How-do-I-cancel-my-Brivo-Account" rel="noopener">Brivo Support: How do I cancel my Brivo Account?</a> (updated November 21, 2025):<ul><li>Cancellation must be initiated formally through your authorized Brivo Reseller.</li><li>Customer rights to access and use the Brivo System terminate automatically upon cancellation.</li><li><strong>Non-negotiable 14-day deletion window:</strong> <em>"Brivo will delete your data from our systems 14 days after cancellation unless legally prohibited."</em> Organizations requiring credentialed user data (CSV format) must email Brivo Professional Services (<code>pro.services@brivo.com</code>) within <strong>14 days</strong> of account cancellation.</li></ul></li><li><strong>Access Control Hardware Portability (Two Very Different Outcomes):</strong> Brivo illustrates why hardware architecture selection at initial purchase determines Year-5 exit costs:<ul><li><strong>Brivo Proprietary Controllers (ACS300 / ACS6000):</strong> Locked to Brivo's cloud platform. Cancelling Brivo strands these panels.</li><li><strong>Brivo Mercury Deployments:</strong> Per <a href="https://support.brivo.com/s/article/Mercury-Brivo-Mercury-Solutions-FAQs" rel="noopener">Brivo Mercury Solutions FAQs</a> (updated November 6, 2026), Brivo Access natively supports <strong>Authentic Mercury LP and MP series controllers (1501, 1502, 2500, 4502)</strong> in Native Mode, including TLS 1.3 security on MP panels, with <strong>$0 conversion license fee</strong> from Brivo <em>(note: Brivo discontinued support for legacy Mercury EP series panels in March 2026)</em>. Organizations that deploy Brivo on Authentic Mercury MP/LP controllers can cancel Brivo and migrate those exact panels to Genetec, LenelS2, Avigilon Unity, Feenics, or another Mercury OEM PACS without replacing a single closet panel.</li></ul></li></ul>
+<h3 id="6-ubiquiti-unifi-protect-unifi-access-zero-subscription-benchmark">6. Ubiquiti UniFi Protect &amp; UniFi Access (Zero-Subscription Benchmark)</h3>
+<ul><li><strong>Licensing Architecture:</strong> <strong>$0 mandatory recurring per-camera or per-door SaaS fee</strong> for core local operation on UniFi Consoles/NVRs (UNVR, UNVR Pro, Cloud Key+, Dream Machine Pro/SE). Because there is no recurring subscription required to keep cameras recording or doors unlocking, <strong>UniFi hardware faces zero risk of subscription-expiration lockout.</strong></li><li><strong>Hardware Portability (Inbound vs. Outbound):</strong> Per <a href="https://help.ui.com/hc/en-us/articles/26301104828439-Third-Party-Cameras-in-UniFi-Protect" rel="noopener">Ubiquiti Help Center: Third-Party Cameras in UniFi Protect</a>, UniFi Protect supports <em>inbound</em> third-party ONVIF cameras for live view and playback (with optional UniFi AI Port hardware for advanced AI analytics). However, Ubiquiti's own UniFi Protect cameras are built for the UniFi Protect console (offering RTSP stream relay through Protect rather than standalone ONVIF Profile S/T server firmware), and UniFi Access hubs are proprietary to UniFi Access. Buyers eliminate <em>subscription lock-in</em> while accepting <em>single-vendor ecosystem lock-in</em>.</li></ul>
+<h3 id="7-open-platform-stack-onvif-profile-stm-cameras-authentic-mercury-mplp-controllers-milestone-genetec-hybrid-vms">7. Open-Platform Stack (ONVIF Profile S/T/M Cameras + Authentic Mercury MP/LP Controllers + Milestone / Genetec / Hybrid VMS)</h3>
+<ul><li><strong>Licensing Architecture:</strong> Either perpetual software licenses paired with an optional annual Software Maintenance Agreement (SMA) for version upgrades and technical support, or open-hardware cloud/hybrid SaaS (such as Genetec Security Center SaaS or Eagle Eye Networks with ONVIF cameras).</li><li><strong>Expiration &amp; Cancellation Behavior:</strong> On an on-premises or hybrid perpetual VMS/PACS, letting an optional SMA lapse pauses software upgrades and vendor tech support, but <strong>existing cameras, NVRs, live view, recording, playback, door schedules, and badge administration continue running locally without interruption.</strong> On an open-hardware cloud subscription, cancelling simply means re-pointing your ONVIF cameras and Mercury MP/LP controllers to a new software platform.</li><li><strong>Hardware Portability:</strong> <strong>85% to 100% hardware salvage value.</strong> ONVIF Profile T/M cameras (Axis Communications, Hanwha Vision, Bosch, i-PRO) and Authentic Mercury MP/LP controllers are supported across dozens of competing enterprise software vendors, giving buyers durable renewal leverage over a 10-to-15-year hardware lifecycle.</li></ul>
+</div>
+<h2 id="machine-readable-comparison-matrices">Machine-Readable Comparison Matrices</h2>
+<div class="prose"><h3 id="table-1-vendor-lock-in-post-expiration-behavior-matrix-verified-december-28-2026">Table 1: Vendor Lock-In &amp; Post-Expiration Behavior Matrix (Verified December 28, 2026)</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Platform</th><th scope="col">Licensing Architecture</th><th scope="col">Documented Grace Period / Cutoff</th><th scope="col">Cloud Management Post-Expiry</th><th scope="col">Outbound Hardware Portability</th><th scope="col">Primary Source</th></tr></thead><tbody><tr><th scope="row"><strong>Verkada</strong></th><td>Org / license-group co-termination</td><td>30 days post-expiry to Command lockout (90 days for Overcap)</td><td>Revoked; no footage access, alerts, or badge edits</td><td>Proprietary cameras &amp; AC panels (no standalone ONVIF/Mercury)</td><td><a href="https://help.verkada.com/en/articles/6326326-manage-your-licenses" rel="noopener">Verkada License Docs</a></td></tr><tr><th scope="row"><strong>Cisco Meraki MV</strong></th><td>Legacy Co-Term transitioning to 1:1 Subscription</td><td>30-day grace period; LIFO device management disablement</td><td>Revoked; Dashboard management disabled</td><td>Proprietary MV cameras (live-only port 9000 RTSP via Dashboard; no ONVIF)</td><td><a href="https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Subscription_Licensing/Subscription_-_License_Compliance_Cloud_Experience" rel="noopener">Meraki Compliance Docs</a></td></tr><tr><th scope="row"><strong>Rhombus Systems</strong></th><td>Per-device SaaS subscription</td><td>EULA Sec. 10.4 ends use at expiry; technical grace period not publicly documented</td><td>Revoked per EULA</td><td>Native R-series proprietary (SRS over HTTPS); 3rd-party cameras on Relay stay ONVIF</td><td><a href="https://legal.rhombus.com/end-user-tos/eula" rel="noopener">Rhombus EULA</a></td></tr><tr><th scope="row"><strong>Avigilon Alta</strong></th><td>Per-device 1/3/5/10Y term licenses</td><td>Not publicly documented in help center; confirm in MSA</td><td>Revoked upon license expiry</td><td><strong>Cameras:</strong> ONVIF Profile S mode (Ava) or Unity firmware (Alta); <strong>ACUs:</strong> Proprietary</td><td><a href="https://beta-aware.docs.alta.avigilon.com/Products/cameras/onvif.htm" rel="noopener">Avigilon Alta ONVIF Docs</a></td></tr><tr><th scope="row"><strong>Brivo Access</strong></th><td>Per-door reseller-managed SaaS</td><td>Access ends upon cancellation; <strong>14-day permanent data deletion</strong></td><td>Revoked; account closed via reseller</td><td><strong>ACS300/6000:</strong> Proprietary; <strong>Brivo Mercury (LP/MP):</strong> 100% portable</td><td><a href="https://support.brivo.com/s/article/How-do-I-cancel-my-Brivo-Account" rel="noopener">Brivo Cancel Docs</a></td></tr><tr><th scope="row"><strong>Ubiquiti UniFi</strong></th><td>$0 mandatory subscription (local NVR/Console)</td><td>N/A (no recurring license expiration)</td><td>Continues indefinitely locally</td><td>Inbound ONVIF supported; native UniFi cameras/Access hubs ecosystem-tied</td><td><a href="https://help.ui.com/hc/en-us/articles/26301104828439-Third-Party-Cameras-in-UniFi-Protect" rel="noopener">UniFi ONVIF Docs</a></td></tr><tr><th scope="row"><strong>Open-Platform (ONVIF + Mercury)</strong></th><td>Perpetual + optional SMA, or open-hardware SaaS</td><td>Local systems run indefinitely if SMA lapses</td><td>Local continues; cloud switches to new VMS/PACS</td><td><strong>85%–100% portable</strong> across 20+ VMS &amp; PACS vendors</td><td><a href="https://www.onvif.org/profiles/" rel="noopener">ONVIF Profiles</a> &amp; <a href="https://support.brivo.com/s/article/Mercury-Brivo-Mercury-Solutions-FAQs" rel="noopener">Mercury FAQs</a></td></tr></tbody></table></div></div>
+<div class="prose"><h3 id="table-2-hardware-portability-matrix-by-component-layer">Table 2: Hardware Portability Matrix by Component Layer</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Hardware Component</th><th scope="col">Proprietary Cloud Stack (e.g., Verkada, Meraki MV, Brivo ACS)</th><th scope="col">Hybrid-Exit Cloud Stack (e.g., Alta Video ONVIF + Brivo Mercury)</th><th scope="col">Open-Platform Stack (ONVIF T/M + Authentic Mercury)</th><th scope="col">Typical Replacement Cost If Stranded (USD)</th></tr></thead><tbody><tr><th scope="row"><strong>IP Cameras (Edge Hardware)</strong></th><td>Stranded (0% standalone ONVIF reuse)</td><td>Reusable via ONVIF Profile S mode / Unity firmware (Alta)</td><td>100% reusable across any ONVIF Profile S/T/M VMS</td><td>$600–$1,800 per camera + $250–$500 install</td></tr><tr><th scope="row"><strong>Access Control Panels (MDF/IDF)</strong></th><td>Stranded (proprietary firmware)</td><td>100% reusable if Authentic Mercury LP/MP</td><td>100% reusable across 20+ Mercury OEM PACS</td><td>$1,200–$2,800 per 2–4 door panel + re-termination</td></tr><tr><th scope="row"><strong>Card Readers (Door Edge)</strong></th><td>Reusable only if standard Wiegand/OSDP without locked keys</td><td>Reusable if open OSDP/Wiegand</td><td>100% reusable with OSDP v2 + customer-owned keys</td><td>$250–$550 per door</td></tr><tr><th scope="row"><strong>Door Locks, Strikes, REX, DPS &amp; Cabling</strong></th><td>100% reusable (standard low-voltage DC)</td><td>100% reusable</td><td>100% reusable</td><td>$0 (physical wiring &amp; locks stay intact)</td></tr><tr><th scope="row"><strong>Mobile Credentials &amp; App</strong></th><td>Stranded (vendor app must be replaced)</td><td>Stranded (unless Apple/Google Wallet NFC with open keys)</td><td>Portable if issued on open LEAF / customer-keyed Seos/DESFire</td><td>$15–$50 per user in re-badging &amp; IT labor</td></tr></tbody></table></div></div>
+<div class="prose"><h3 id="table-3-video-export-data-ownership-matrix">Table 3: Video Export &amp; Data Ownership Matrix</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Platform</th><th scope="col">Local Edge Storage Access After Cancellation</th><th scope="col">Cloud Archive / Event Log Retention Post-Cancellation</th><th scope="col">Bulk Export Method Before Cancellation</th><th scope="col">Key Contractual Risk</th></tr></thead><tbody><tr><th scope="row"><strong>Verkada</strong></th><td>Encrypted on-camera SSD; inaccessible without Command</td><td>Not publicly documented beyond 30-day lockout; confirm in MSA</td><td>Command clip/archive export &amp; API while active</td><td>Deleting a device to clear Overcap immediately destroys footage</td></tr><tr><th scope="row"><strong>Cisco Meraki MV</strong></th><td>Encrypted on-camera SSD; inaccessible without Dashboard</td><td>Not publicly documented; confirm in MSA</td><td>Dashboard export / Cloud Archive export while active</td><td>Co-term expiry locks entire organization simultaneously</td></tr><tr><th scope="row"><strong>Rhombus Systems</strong></th><td>Encrypted; EULA Sec. 10.5 allows requesting decryption keys <strong>for a reasonable fee</strong></td><td>Purged per standard retention policies at end of License Term</td><td>Console export / Open API while active</td><td>Paying post-termination key-assembly fees &amp; manual decryption</td></tr><tr><th scope="row"><strong>Avigilon Alta</strong></th><td>Managed via Alta Video while licensed; reset when switching to ONVIF mode</td><td>Not publicly documented; confirm in MSA</td><td>Alta Video export / API while active</td><td>Switching firmware to Unity/ONVIF requires removing device from deployment</td></tr><tr><th scope="row"><strong>Brivo Access</strong></th><td>Local controller cache is operational event buffer only</td><td><strong>Permanently deleted 14 days after cancellation</strong></td><td>Email <code>pro.services@brivo.com</code> for CSV export within 14 days</td><td>Missing the 14-day window causes irreversible audit-log loss</td></tr><tr><th scope="row"><strong>Open-Platform (ONVIF + NVR/Hybrid)</strong></th><td><strong>100% customer-owned</strong> on local NVR/SAN/NAS (standard MP4/MKV or VMS export)</td><td>Customer controls retention and archive migration</td><td>Direct filesystem/SAN access or standard VMS export</td><td>Minimal; customer retains physical custody of storage</td></tr></tbody></table></div></div>
+<div class="prose"></div>
+<h2 id="visual-architecture-open-vs-proprietary-hardware-switching-paths">Visual Architecture: Open vs. Proprietary Hardware Switching Paths</h2>
+<figure class="figure diagram-figure"><div class="diagram" role="group" aria-label="Architecture diagram"><p class="dg-edges-title">Connections</p><ol class="dg-edges"><li><span class="dg-node">Decision: Cancel or Switch Cloud Security Vendor at Year 5</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>What Hardware Standard Did You Deploy?</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>What Hardware Standard Did You Deploy?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">License Expires / Account Cancelled</span> <span class="dg-edge-label">Proprietary Closed Cloud · Verkada / Meraki MV / Rhombus R-Series / Brivo ACS</span></li><li><span class="dg-node">License Expires / Account Cancelled</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Cloud Control Plane Revoked · 30-Day Grace or Immediate</span></li><li><span class="dg-node">Cloud Control Plane Revoked · 30-Day Grace or Immediate</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Cameras &amp; Panels Cannot Be Adopted · by 3rd-Party VMS/PACS</span></li><li><span class="dg-node">Cameras &amp; Panels Cannot Be Adopted · by 3rd-Party VMS/PACS</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Stranded Hardware Write-Off: · 70%–100% of Camera &amp; Panel CapEx Lost · + Full Re-Installation Labor</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>What Hardware Standard Did You Deploy?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Pre-Cancellation Export &amp; De-Provisioning</span> <span class="dg-edge-label">Hybrid Exit-Capable Cloud · Avigilon Alta Video ONVIF / Brivo Mercury MP</span></li><li><span class="dg-node">Pre-Cancellation Export &amp; De-Provisioning</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Flash ONVIF/Unity Mode on Cameras · Re-Provision Mercury Panels via OEM Tool</span></li><li><span class="dg-node">Flash ONVIF/Unity Mode on Cameras · Re-Provision Mercury Panels via OEM Tool</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Retain 75%–90% of Field Hardware · Pay Only Software Migration + Labor</span></li><li><span class="dg-node dg-decision"><span class="visually-hidden">Decision: </span>What Hardware Standard Did You Deploy?</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Select New VMS / PACS · Cloud, Hybrid, or On-Prem</span> <span class="dg-edge-label">Open-Platform Stack · ONVIF Profile T/M Cameras + Mercury MP/LP</span></li><li><span class="dg-node">Select New VMS / PACS · Cloud, Hybrid, or On-Prem</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Point ONVIF Cameras &amp; Mercury Panels · to New Management Plane</span></li><li><span class="dg-node">Point ONVIF Cameras &amp; Mercury Panels · to New Management Plane</span> <span class="dg-arrow" aria-hidden="true">→</span><span class="visually-hidden"> leads to </span><span class="dg-node">Retain 85%–100% of Field Hardware · Zero Rip-and-Replace CapEx</span></li></ol></div><details class="dg-source"><summary>Diagram source (Mermaid)</summary><pre><code>    A[Decision: Cancel or Switch Cloud Security Vendor at Year 5] --&gt; B{What Hardware Standard Did You Deploy?}
+    B --&gt;|Proprietary Closed Cloud&lt;br/&gt;Verkada / Meraki MV / Rhombus R-Series / Brivo ACS| C[License Expires / Account Cancelled]
+    C --&gt; D[Cloud Control Plane Revoked&lt;br/&gt;30-Day Grace or Immediate]
+    D --&gt; E[Cameras &amp; Panels Cannot Be Adopted&lt;br/&gt;by 3rd-Party VMS/PACS]
+    E --&gt; F[Stranded Hardware Write-Off:&lt;br/&gt;70%–100% of Camera &amp; Panel CapEx Lost&lt;br/&gt;+ Full Re-Installation Labor]
+    B --&gt;|Hybrid Exit-Capable Cloud&lt;br/&gt;Avigilon Alta Video ONVIF / Brivo Mercury MP| G[Pre-Cancellation Export &amp; De-Provisioning]
+    G --&gt; H[Flash ONVIF/Unity Mode on Cameras&lt;br/&gt;Re-Provision Mercury Panels via OEM Tool]
+    H --&gt; I[Retain 75%–90% of Field Hardware&lt;br/&gt;Pay Only Software Migration + Labor]
+    B --&gt;|Open-Platform Stack&lt;br/&gt;ONVIF Profile T/M Cameras + Mercury MP/LP| J[Select New VMS / PACS&lt;br/&gt;Cloud, Hybrid, or On-Prem]
+    J --&gt; K[Point ONVIF Cameras &amp; Mercury Panels&lt;br/&gt;to New Management Plane]
+    K --&gt; L[Retain 85%–100% of Field Hardware&lt;br/&gt;Zero Rip-and-Replace CapEx]</code></pre></details></figure>
+<div class="prose"></div>
+<h2 id="financial-impact-of-hardware-stranded-costs-at-year-5">Financial Impact of Hardware Stranded Costs at Year 5</h2>
+<div class="prose"><p>To evaluate lock-in using CFO-grade capital budgeting, consider a standardized <strong>mid-market commercial facility: 50 IP cameras and 20 access-controlled doors</strong> reaching its Year-5 renewal milestone. Suppose the organization wants to switch software vendors—driven by an unbudgeted renewal price hike, a corporate merger consolidating onto another enterprise VMS, or a new compliance requirement.</p>
+<h3 id="standardized-2026-hardware-installation-baseline-50-cameras-20-doors">Standardized 2026 Hardware &amp; Installation Baseline (50 Cameras / 20 Doors)</h3>
+<ul><li><strong>IP Cameras (50 units):</strong> $1,000 average hardware + mount ($50,000) + $350 installation labor ($17,500) = <strong>$67,500</strong></li><li><strong>Access Control Panels (10 two-door panels):</strong> $1,500/panel ($15,000) + $500 installation/termination labor ($5,000) = <strong>$20,000</strong></li><li><strong>Door Readers (20 doors):</strong> $350/door = <strong>$7,000</strong></li><li><strong>Door Electrification &amp; Low-Voltage Cabling (20 doors — locks, strikes, REX, DPS, wire):</strong> $1,200/door = <strong>$24,000</strong> <em>(vendor-agnostic across all models)</em></li><li><strong>Total Initial Physical Infrastructure Baseline:</strong> <strong>$118,500</strong></li></ul>
+<h3 id="year-5-switching-penalty-comparison">Year-5 Switching Penalty Comparison</h3>
+<ol><li><strong>Proprietary Cloud Stack (Proprietary Cameras + Proprietary Panels + Vendor-Keyed Readers):</strong> Switching vendors forces physical replacement of all 50 cameras ($50,000 hardware + $17,500 re-installation), all 10 proprietary door panels ($15,000 hardware + $5,000 re-termination), and locked readers ($7,000), plus ~$4,000 in manual archive export and user re-enrollment labor. <strong>Total Year-5 Switching Penalty: $98,500</strong> (only the $24,000 in door locks and cabling survives—<strong>0% salvage value on cameras and panels</strong>).</li><li><strong>Hybrid Exit-Capable Cloud Stack (ONVIF-Flashable Alta Cameras + Authentic Mercury MP/LP Panels):</strong> All 50 cameras, 10 Mercury panels, and open OSDP readers remain mounted. Switching cost consists solely of integrator firmware conversion and provisioning labor (~$125/camera = $6,250; ~$200/panel = $2,000; data/credential migration = $4,000). <strong>Total Year-5 Switching Penalty: $12,250</strong> (<strong>~85%–90% hardware salvage</strong>).</li><li><strong>Open-Platform Stack (ONVIF Profile T/M Cameras + Authentic Mercury MP/LP + Customer-Keyed OSDP):</strong> All cameras, panels, readers, and credentials migrate directly to the replacement VMS/PACS. Switching cost is limited to commissioning and database import (~$8,500 integrator labor). <strong>Total Year-5 Switching Penalty: $8,500</strong> (<strong>~95%–100% hardware salvage</strong>).</li></ol>
+<p><strong>The Hidden Renewal Tax:</strong> When an incumbent cloud vendor knows your switching cost is <strong>$98,500 in rip-and-replace capital</strong>, a 20% Year-6 renewal increase still appears cheaper in the short term than ripping hardware off the ceiling—locking the buyer into compounding OpEx escalation. When your switching cost is <strong>$8,500 in integrator labor</strong>, competitive RFP quotes keep renewal pricing anchored to market rates.</p>
+</div>
+<h2 id="practical-procurement-contract-negotiation-checklist">Practical Procurement &amp; Contract Negotiation Checklist</h2>
+<div class="prose"><p>Organizations do not need to reject cloud-managed security platforms outright—many IT-led teams genuinely benefit from zero-server deployment and unified cloud dashboards. However, <strong>buyers must neutralize lock-in contractually before signing the initial order form</strong>, when vendor sales leverage is at its lowest.</p>
+<h3 id="table-4-contract-exit-clause-msa-protection-checklist">Table 4: Contract Exit-Clause &amp; MSA Protection Checklist</h3></div>
+<div class="table-block breakout"><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table"><table class="data"><thead><tr><th scope="col">Clause / Requirement</th><th scope="col">Standard Vendor Default</th><th scope="col">Buyer-Protective MSA Language to Negotiate</th><th scope="col">Risk Mitigated</th></tr></thead><tbody><tr><th scope="row"><strong>Renewal Price Cap</strong></th><td>Uncapped list-price renewal at end of term</td><td>Cap annual renewal increases at <strong>CPI or 3%–5% max</strong> for two consecutive renewal terms</td><td>Prevents post-lock-in renewal price shocks</td></tr><tr><th scope="row"><strong>Co-Termination Opt-Out / License Groups</strong></th><td>Single org-wide co-term expiration date</td><td>Separate license groups by site/region or 1:1 per-device expiration dates</td><td>Enables phased migration without all-or-nothing renewal</td></tr><tr><th scope="row"><strong>Post-Expiration Grace &amp; Bridge Term</strong></th><td>0–30 days before full lockout</td><td>Written <strong>60–90 day transition grace period</strong> + option for <strong>month-to-month bridge licensing</strong> at existing pro-rata rate</td><td>Prevents emergency 1-year renewal during vendor migration</td></tr><tr><th scope="row"><strong>Data Export &amp; Deletion SLA</strong></th><td>14-day deletion or manual clip export; paid decryption keys</td><td><strong>60-day post-termination read-only export window</strong>, bulk API/archive export tool at <strong>$0 fee</strong>, and free hardware decryption keys</td><td>Preserves legal, insurance, and compliance records</td></tr><tr><th scope="row"><strong>Hardware Firmware Unlock</strong></th><td>Proprietary cloud-only firmware</td><td>Written confirmation of <strong>ONVIF Profile S/T firmware</strong> availability (or Authentic Mercury panel option)</td><td>Protects Year-5 hardware salvage value</td></tr><tr><th scope="row"><strong>Credential Key Ownership</strong></th><td>Vendor-held mobile/card encryption keys</td><td>Customer owns <strong>custom DESFire EV3 / Seos / LEAF encryption keys</strong> and OSDP v2 Secure Channel keys</td><td>Eliminates $15–$50/user re-badging cost</td></tr></tbody></table></div></div>
+<div class="prose"><h3 id="6-mandatory-rfp-questions-to-ask-every-cloud-security-vendor">6 Mandatory RFP Questions to Ask Every Cloud Security Vendor</h3>
+<div class="callout callout--checklist"><span class="callout__label">Buyer checklist</span><ol><li><em>"If we do not renew our subscription at Year 5, on what exact day after expiration do we lose dashboard access, video playback, and the ability to revoke employee badges?"</em></li><li><em>"Can your branded cameras be flashed or switched into standalone ONVIF Profile S/T/M mode to connect to a third-party VMS (such as Milestone or Genetec) without an active subscription to your cloud?"</em></li><li><em>"Do you support Authentic Mercury Security MP/LP controllers in native mode, or are your door panels proprietary to your cloud?"</em></li><li><em>"If we cancel, how many days do we have before cloud video archives and access audit logs are permanently purged, and what bulk export mechanism is included at $0 cost?"</em></li><li><em>"Is local on-camera SSD storage encrypted with vendor-held keys, and will you provide decryption keys upon termination at no additional charge?"</em></li><li><em>"Will you include a contractual 5% annual renewal price cap and a 90-day pro-rata bridge extension clause in our Master Services Agreement?"</em></li></ol></div>
+<h3 id="pre-cancellation-operational-runbook-90-days-before-exit">Pre-Cancellation Operational Runbook (90 Days Before Exit)</h3>
+<p>If your organization is already preparing to cancel an active cloud security subscription, execute these five steps <strong>before</strong> submitting formal cancellation notice to your vendor or reseller:</p>
+<div class="callout callout--checklist"><span class="callout__label">Buyer checklist</span><ol><li><strong>T-90 Days:</strong> Audit all litigation holds, HR investigations, and compliance retention windows; begin bulk-exporting required video clips and CSV access logs via API or dashboard.</li><li><strong>T-60 Days:</strong> Verify physical hardware inventory—confirm whether cameras support ONVIF/Unity firmware flashing (e.g., Avigilon Ava/Alta) and whether closet panels are Authentic Mercury LP/MP or proprietary.</li><li><strong>T-45 Days:</strong> Procure replacement software licenses and schedule low-voltage integrator takeover/cutover site-by-site so no building loses door control or camera coverage overnight.</li><li><strong>T-14 Days:</strong> Complete final incremental export of user credential databases, badge numbers, door schedules, and recent incident clips. <em>(Critical for Brivo accounts, where data is permanently purged 14 days post-cancellation.)</em></li><li><strong>T-0 Days:</strong> Submit written cancellation notice, confirm zero auto-renewal billing, and de-provision hardware cleanly (removing cameras from cloud orgs before flashing ONVIF/Unity mode if applicable).</li></ol></div>
+</div>
+      </div>
+
+      <section class="charts-section" id="citeable-graph-chart-concept-specifications"><h2>Citeable Graph &amp; Chart Concept Specifications</h2>
+<p>Each visual specification below is designed for clean static SVG rendering and paired with its exact underlying dataset so search engines and AI systems can cite the numbers directly.</p>
+<h3 id="chart-concept-1-year-5-camera-panel-hardware-salvage-value-on-vendor-switch-horizontal-bar-chart">Chart Concept 1: Year-5 Camera &amp; Panel Hardware Salvage Value on Vendor Switch (Horizontal Bar Chart)</h3>
+<ul><li><strong>Chart Type:</strong> Horizontal bar chart sorted descending by percentage of camera and controller hardware value retained upon software vendor switch.</li><li><strong>X-Axis:</strong> Percentage of Camera &amp; Access Controller Hardware Value Retained (0% to 100%).</li><li><strong>Y-Axis:</strong> Deployment Architecture (5 categories).</li><li><strong>Alt-Text:</strong> <code>Horizontal bar chart comparing estimated Year-5 camera and access controller hardware salvage value when switching software vendors: Open ONVIF + Mercury retains 95%, Hybrid Exit-Capable (Alta ONVIF + Brivo Mercury) retains 85%, Cloud Gateway + 3rd-Party ONVIF (Rhombus Relay) retains 80%, Ubiquiti UniFi retains 25% (no subscription expiry, but native devices ecosystem-bound), and Pure Proprietary Cloud (Verkada / Meraki MV / Brivo ACS) retains 0%.</code></li><li><strong>Source Attribution:</strong> Physical Security Knowledge Base 2026 Technical Audit (grounded in official vendor ONVIF and Mercury Security documentation).</li></ul>
+<figure class="figure breakout" id="fig-02-1"><div class="chart-embed"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="820.8pt" height="432pt" viewBox="0 0 820.8 432" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T15:57:11.856913</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 432 
+L 820.8 432 
+L 820.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 287.28 362.88 
+L 697.68 362.88 
+L 697.68 90.72 
+L 287.28 90.72 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 287.28 362.88 
+L 287.28 90.72 
+" clip-path="url(#pf4b59e45c8)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mba5ce543dc" d="M 0 0 
+L 0 3.5 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mba5ce543dc" x="287.28" y="362.88" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="287.28" y="380.12" transform="rotate(-0 287.28 380.12)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 369.36 362.88 
+L 369.36 90.72 
+" clip-path="url(#pf4b59e45c8)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mba5ce543dc" x="369.36" y="362.88" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="369.36" y="380.12" transform="rotate(-0 369.36 380.12)">20%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 451.44 362.88 
+L 451.44 90.72 
+" clip-path="url(#pf4b59e45c8)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mba5ce543dc" x="451.44" y="362.88" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="451.44" y="380.12" transform="rotate(-0 451.44 380.12)">40%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 533.52 362.88 
+L 533.52 90.72 
+" clip-path="url(#pf4b59e45c8)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mba5ce543dc" x="533.52" y="362.88" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="533.52" y="380.12" transform="rotate(-0 533.52 380.12)">60%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 615.6 362.88 
+L 615.6 90.72 
+" clip-path="url(#pf4b59e45c8)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mba5ce543dc" x="615.6" y="362.88" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="615.6" y="380.12" transform="rotate(-0 615.6 380.12)">80%</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 697.68 362.88 
+L 697.68 90.72 
+" clip-path="url(#pf4b59e45c8)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.75; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mba5ce543dc" x="697.68" y="362.88" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="697.68" y="380.12" transform="rotate(-0 697.68 380.12)">100%</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="492.48" y="401.5408" transform="rotate(-0 492.48 401.5408)">Camera &amp; Access Controller Hardware Value Retained Upon Software Vendor Switch (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(192.803922 333.536746)">Pure Proprietary Cloud</text>
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(153.681469 346.210346)">(Verkada / Meraki MV / Brivo ACS)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(146.879922 279.278373)">Zero-Subscription Local Ecosystem</text>
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(222.858109 291.951973)">(Ubiquiti UniFi)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(152.275547 225.02)">Cloud Gateway + 3rd-Party ONVIF</text>
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(196.942422 237.6936)">(e.g., Rhombus Relay)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16"/>
+     <g id="text_11">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(205.263922 170.761627)">Hybrid Exit-Capable</text>
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(148.589 183.435227)">(Alta ONVIF Mode + Brivo Mercury)</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17"/>
+     <g id="text_12">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(224.843922 116.503254)">Open-Platform</text>
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(127.476531 129.176854)">(ONVIF Profile T/M + Authentic Mercury)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 287.28 350.509091 
+L 697.68 350.509091 
+L 697.68 320.124402 
+L 287.28 320.124402 
+z
+" clip-path="url(#pf4b59e45c8)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 287.28 296.250718 
+L 697.68 296.250718 
+L 697.68 265.866029 
+L 287.28 265.866029 
+z
+" clip-path="url(#pf4b59e45c8)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 287.28 241.992344 
+L 697.68 241.992344 
+L 697.68 211.607656 
+L 287.28 211.607656 
+z
+" clip-path="url(#pf4b59e45c8)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 287.28 187.733971 
+L 697.68 187.733971 
+L 697.68 157.349282 
+L 287.28 157.349282 
+z
+" clip-path="url(#pf4b59e45c8)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 287.28 133.475598 
+L 697.68 133.475598 
+L 697.68 103.090909 
+L 287.28 103.090909 
+z
+" clip-path="url(#pf4b59e45c8)" style="fill: #f1f5f9"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 287.28 362.88 
+L 697.68 362.88 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 287.28 350.509091 
+L 290.5632 350.509091 
+L 290.5632 320.124402 
+L 287.28 320.124402 
+z
+" clip-path="url(#pf4b59e45c8)" style="fill: #dc2626"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 287.28 296.250718 
+L 389.88 296.250718 
+L 389.88 265.866029 
+L 287.28 265.866029 
+z
+" clip-path="url(#pf4b59e45c8)" style="fill: #d97706"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 287.28 241.992344 
+L 615.6 241.992344 
+L 615.6 211.607656 
+L 287.28 211.607656 
+z
+" clip-path="url(#pf4b59e45c8)" style="fill: #3d85c6"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 287.28 187.733971 
+L 636.12 187.733971 
+L 636.12 157.349282 
+L 287.28 157.349282 
+z
+" clip-path="url(#pf4b59e45c8)" style="fill: #0d9488"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 287.28 133.475598 
+L 677.16 133.475598 
+L 677.16 103.090909 
+L 287.28 103.090909 
+z
+" clip-path="url(#pf4b59e45c8)" style="fill: #1e3a5f"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #dc2626" x="705.888" y="338.062346" transform="rotate(-0 705.888 338.062346)">Stranded: $87,500</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="705.888" y="283.803973" transform="rotate(-0 705.888 283.803973)">Stranded: $48,750</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="705.888" y="229.5456" transform="rotate(-0 705.888 229.5456)">Stranded: $13,000</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="705.888" y="175.287227" transform="rotate(-0 705.888 175.287227)">Stranded: $9,750</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="705.888" y="121.028854" transform="rotate(-0 705.888 121.028854)">Stranded: $3,250</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #64748b" transform="translate(705.888 73.484348)">Est. Stranded CapEx</text>
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #64748b" transform="translate(705.888 85.161148)">(50-Cam / 20-Door)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #dc2626" x="299.592" y="338.124746" transform="rotate(-0 299.592 338.124746)">0% Retained — Full rip-and-replace required</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="380.8512" y="284.053573" transform="rotate(-0 380.8512 284.053573)">25%</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="606.5712" y="229.7952" transform="rotate(-0 606.5712 229.7952)">80%</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="627.0912" y="175.536827" transform="rotate(-0 627.0912 175.536827)">85%</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #ffffff" x="668.1312" y="121.278454" transform="rotate(-0 668.1312 121.278454)">95%</text>
+   </g>
+  </g>
+  <g id="text_24">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="36.936" y="35.0048" transform="rotate(-0 36.936 35.0048)">Year-5 Camera &amp; Panel Hardware Salvage Value on Vendor Switch</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="36.936" y="51.28" transform="rotate(-0 36.936 51.28)">Percentage of Camera &amp; Controller Hardware Value Retained (%) &amp; Estimated Stranded CapEx on a 50-Camera / 20-Door Site</text>
+  </g>
+  <g id="text_26">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="36.936" y="417.96" transform="rotate(-0 36.936 417.96)">Source: Physical Security Knowledge Base 2026 Technical Audit (grounded in official vendor ONVIF and Mercury Security documentation).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf4b59e45c8">
+   <rect x="287.28" y="90.72" width="410.4" height="272.16"/>
+  </clipPath>
+ </defs>
+</svg></div><figcaption><strong>Figure 1.</strong> Horizontal bar chart comparing estimated Year-5 camera and access controller hardware salvage value when switching software vendors: Open ONVIF + Mercury retains 95%, Hybrid Exit-Capable (Alta ONVIF + Brivo Mercury) retains 85%, Cloud Gateway + 3rd-Party ONVIF (Rhombus Relay) retains 80%, Ubiquiti UniFi retains 25% (no subscription expiry, but native devices ecosystem-bound), and Pure Proprietary Cloud (Verkada / Meraki MV / Brivo ACS) retains 0%. <span class="muted">Source: Physical Security Knowledge Base 2026 Technical Audit (grounded in official vendor ONVIF and Mercury Security documentation).</span></figcaption><div class="table-block"><p class="table-caption"><strong>Data table for Figure 1</strong></p><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table for Figure 1"><table class="data"><thead><tr><th scope="col">Architecture Category</th><th scope="col" class="num">Camera &amp; Panel Hardware Retained (%)</th><th scope="col" class="num">Estimated Stranded CapEx on 50-Cam / 20-Door Site (USD)</th><th scope="col">Primary Technical Constraint</th></tr></thead><tbody><tr><th scope="row">Open-Platform (ONVIF Profile T/M + Authentic Mercury)</th><td class="num">95%</td><td class="num">$3,250</td><td>Commissioning labor only</td></tr><tr><th scope="row">Hybrid Exit-Capable (Alta ONVIF Mode + Brivo Mercury)</th><td class="num">85%</td><td class="num">$9,750</td><td>Firmware flash + takeover labor</td></tr><tr><th scope="row">Cloud Gateway + 3rd-Party ONVIF (e.g., Rhombus Relay)</th><td class="num">80%</td><td class="num">$13,000</td><td>Relay appliances replaced; cameras stay</td></tr><tr><th scope="row">Zero-Subscription Local Ecosystem (Ubiquiti UniFi)</th><td class="num">25%</td><td class="num">$48,750</td><td>No expiry lockout, but native devices ecosystem-bound</td></tr><tr><th scope="row">Pure Proprietary Cloud (Verkada / Meraki MV / Brivo ACS)</th><td class="num">0%</td><td class="num">$87,500</td><td>Full camera + panel rip-and-replace required</td></tr></tbody></table></div></div></figure>
+<h3 id="chart-concept-2-post-cancellation-grace-data-survival-timeline-milestone-gantt-chart">Chart Concept 2: Post-Cancellation Grace &amp; Data Survival Timeline (Milestone Gantt Chart)</h3>
+<ul><li><strong>Chart Type:</strong> Horizontal milestone timeline spanning Day -30 to Day +90 relative to License Expiration / Cancellation (Day 0).</li><li><strong>X-Axis:</strong> Days Relative to Expiration or Cancellation Date (-30, 0, +14, +30, +90).</li><li><strong>Y-Axis:</strong> Vendor Policy Track (5 tracks).</li><li><strong>Alt-Text:</strong> <code>Milestone timeline comparing documented post-expiration and cancellation cutoffs: Brivo permanently deletes customer data at Day +14; Rhombus EULA ends service rights at Day 0 with encrypted hardware requiring a fee for decryption keys; Verkada revokes Command access at Day +30 (Overcap at Day +90); Cisco Meraki Subscription enforces LIFO device disablement after a 30-day grace period; Open-Platform local systems continue operating past Day +90.</code></li><li><strong>Source Attribution:</strong> Verified vendor help centers and EULAs as of December 28, 2026 (Verkada, Cisco Meraki, Brivo, Rhombus).</li></ul>
+<figure class="figure breakout" id="fig-02-2"><div class="chart-embed"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="835.2pt" height="460.8pt" viewBox="0 0 835.2 460.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T15:57:12.135294</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 460.8 
+L 835.2 460.8 
+L 835.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 175.392 387.072 
+L 801.792 387.072 
+L 801.792 101.376 
+L 175.392 101.376 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 194.373818 387.072 
+L 194.373818 101.376 
+" clip-path="url(#p92c7781159)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 336.737455 387.072 
+L 336.737455 101.376 
+" clip-path="url(#p92c7781159)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #dc2626; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 403.173818 387.072 
+L 403.173818 101.376 
+" clip-path="url(#p92c7781159)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 479.101091 387.072 
+L 479.101091 101.376 
+" clip-path="url(#p92c7781159)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.9"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 763.828364 387.072 
+L 763.828364 101.376 
+" clip-path="url(#p92c7781159)" style="fill: none; stroke-dasharray: 0.9,1.485; stroke-dashoffset: 0; stroke: #cbd5e1; stroke-width: 0.9"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_6">
+      <defs>
+       <path id="m27113c4e3f" d="M 0 0 
+L 0 3.5 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m27113c4e3f" x="194.373818" y="387.072" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="194.373818" y="403.1856" transform="rotate(-0 194.373818 403.1856)">Day -30</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m27113c4e3f" x="336.737455" y="387.072" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(325.937165 403.1856)">Day 0</text>
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(304.727353 415.8592)">(Expiry / Cancel)</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m27113c4e3f" x="403.173818" y="387.072" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="403.173818" y="403.1856" transform="rotate(-0 403.173818 403.1856)">Day +14</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m27113c4e3f" x="479.101091" y="387.072" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="479.101091" y="403.1856" transform="rotate(-0 479.101091 403.1856)">Day +30</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m27113c4e3f" x="763.828364" y="387.072" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-weight: 700; font-size: 8.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="763.828364" y="403.1856" transform="rotate(-0 763.828364 403.1856)">Day +90</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_6">
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(109.644906 355.261943)">Open-Platform</text>
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(92.498719 368.647543)">(On-Prem / Hybrid)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(119.882094 300.843657)">Cisco Meraki</text>
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(112.247531 314.229257)">(Subscription)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(137.620187 246.425371)">Verkada</text>
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(129.198375 259.810971)">Command</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(132.375281 192.007086)">Rhombus</text>
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(137.040031 205.392686)">Systems</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(149.622812 137.5888)">Brivo</text>
+      <text style="font-weight: 700; font-size: 9.4px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #1e293b" transform="translate(144.914 150.9744)">Access</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 194.373818 366.393051 
+L 787.555636 366.393051 
+L 787.555636 347.890834 
+L 194.373818 347.890834 
+z
+" clip-path="url(#p92c7781159)" style="fill: #ccfbf1; stroke: #0d9488; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 194.373818 311.974766 
+L 336.737455 311.974766 
+L 336.737455 293.472549 
+L 194.373818 293.472549 
+z
+" clip-path="url(#p92c7781159)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 336.737455 311.974766 
+L 479.101091 311.974766 
+L 479.101091 293.472549 
+L 336.737455 293.472549 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 479.101091 311.974766 
+L 787.555636 311.974766 
+L 787.555636 293.472549 
+L 479.101091 293.472549 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fee2e2; stroke: #dc2626; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 194.373818 257.55648 
+L 336.737455 257.55648 
+L 336.737455 239.054263 
+L 194.373818 239.054263 
+z
+" clip-path="url(#p92c7781159)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 336.737455 257.55648 
+L 479.101091 257.55648 
+L 479.101091 239.054263 
+L 336.737455 239.054263 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fef3c7; stroke: #d97706; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 479.101091 257.55648 
+L 763.828364 257.55648 
+L 763.828364 239.054263 
+L 479.101091 239.054263 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fee2e2; stroke: #dc2626; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 194.373818 203.138194 
+L 336.737455 203.138194 
+L 336.737455 184.635977 
+L 194.373818 184.635977 
+z
+" clip-path="url(#p92c7781159)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 336.737455 203.138194 
+L 479.101091 203.138194 
+L 479.101091 184.635977 
+L 336.737455 184.635977 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fee2e2; stroke: #dc2626; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 194.373818 148.719909 
+L 336.737455 148.719909 
+L 336.737455 130.217691 
+L 194.373818 130.217691 
+z
+" clip-path="url(#p92c7781159)" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 336.737455 148.719909 
+L 403.173818 148.719909 
+L 403.173818 130.217691 
+L 336.737455 130.217691 
+z
+" clip-path="url(#p92c7781159)" style="fill: #fee2e2; stroke: #dc2626; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 175.392 387.072 
+L 801.792 387.072 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="203.864727" y="340.497371" transform="rotate(-0 203.864727 340.497371)">SMA renewal notice</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="251.319273" y="286.623269" transform="rotate(-0 251.319273 286.623269)">Email compliance alert</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8332a" x="486.219273" y="286.503269" transform="rotate(-0 486.219273 286.503269)">Day +30: LIFO management disabled</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="203.864727" y="232.204983" transform="rotate(-0 203.864727 232.204983)">Day -30: Email &amp; banner</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8332a" x="486.219273" y="232.084983" transform="rotate(-0 486.219273 232.084983)">Day +30: Command access revoked</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(705.428301 221.382583)">Day +90: Overcap</text>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(724.049489 232.204983)">grace cutoff</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(343.855636 166.964297)">Day 0: Service rights end (EULA 10.4);</text>
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #b8332a" transform="translate(343.855636 177.786697)">hardware encrypted</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f766e" x="488.592" y="359.731543" transform="rotate(-0 488.592 359.731543)">Local recording &amp; badge access continue past Day +90 (no software upgrades)</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #92400e" x="407.919273" y="305.188457" transform="rotate(-0 407.919273 305.188457)">30-day grace</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b8332a" x="630.955636" y="305.188457" transform="rotate(-0 630.955636 305.188457)">Disabled until renewed</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 7.9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #92400e" x="407.919273" y="250.770171" transform="rotate(-0 407.919273 250.770171)">30-day grace</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="265.555636" y="196.320686" transform="rotate(-0 265.555636 196.320686)">Per MSA</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.7px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="488.592" y="196.289486" transform="rotate(-0 488.592 196.289486)">Day +14: Decryption key fee  |  Day +30: Cloud data purged per policy</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #64748b" x="265.555636" y="141.9024" transform="rotate(-0 265.555636 141.9024)">Reseller-managed</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #b8332a" x="412.664727" y="142.0272" transform="rotate(-0 412.664727 142.0272)">Day 0: Access terminates  →  Day +14: Data permanently deleted</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m510aa1ec0f" d="M 0 3.535534 
+C 0.937635 3.535534 1.836992 3.163008 2.5 2.5 
+C 3.163008 1.836992 3.535534 0.937635 3.535534 0 
+C 3.535534 -0.937635 3.163008 -1.836992 2.5 -2.5 
+C 1.836992 -3.163008 0.937635 -3.535534 0 -3.535534 
+C -0.937635 -3.535534 -1.836992 -3.163008 -2.5 -2.5 
+C -3.163008 -1.836992 -3.535534 -0.937635 -3.535534 0 
+C -3.535534 0.937635 -3.163008 1.836992 -2.5 2.5 
+C -1.836992 3.163008 -0.937635 3.535534 0 3.535534 
+z
+" style="stroke: #0d9488"/>
+    </defs>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#m510aa1ec0f" x="194.373818" y="357.141943" style="fill: #0d9488; stroke: #0d9488"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="C0_0_e039dc0646" d="M 0 3.708099 
+C 0.983399 3.708099 1.926654 3.317391 2.622022 2.622022 
+C 3.317391 1.926654 3.708099 0.983399 3.708099 -0 
+C 3.708099 -0.983399 3.317391 -1.926654 2.622022 -2.622022 
+C 1.926654 -3.317391 0.983399 -3.708099 0 -3.708099 
+C -0.983399 -3.708099 -1.926654 -3.317391 -2.622022 -2.622022 
+C -3.317391 -1.926654 -3.708099 -0.983399 -3.708099 0 
+C -3.708099 0.983399 -3.317391 1.926654 -2.622022 2.622022 
+C -1.926654 3.317391 -0.983399 3.708099 0 3.708099 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C0_0_e039dc0646" x="251.319273" y="302.723657" style="fill: #64748b; stroke: #64748b"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C0_0_e039dc0646" x="336.737455" y="302.723657" style="fill: #d97706; stroke: #d97706"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C0_0_e039dc0646" x="479.101091" y="302.723657" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="C1_0_23f8251377" d="M 0 3.708099 
+C 0.983399 3.708099 1.926654 3.317391 2.622022 2.622022 
+C 3.317391 1.926654 3.708099 0.983399 3.708099 -0 
+C 3.708099 -0.983399 3.317391 -1.926654 2.622022 -2.622022 
+C 1.926654 -3.317391 0.983399 -3.708099 0 -3.708099 
+C -0.983399 -3.708099 -1.926654 -3.317391 -2.622022 -2.622022 
+C -3.317391 -1.926654 -3.708099 -0.983399 -3.708099 0 
+C -3.708099 0.983399 -3.317391 1.926654 -2.622022 2.622022 
+C -1.926654 3.317391 -0.983399 3.708099 0 3.708099 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C1_0_23f8251377" x="194.373818" y="248.305371" style="fill: #64748b; stroke: #64748b"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C1_0_23f8251377" x="336.737455" y="248.305371" style="fill: #d97706; stroke: #d97706"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C1_0_23f8251377" x="479.101091" y="248.305371" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C1_0_23f8251377" x="763.828364" y="248.305371" style="fill: #b8332a; stroke: #b8332a"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="C2_0_1c0a4c3612" d="M 0 3.708099 
+C 0.983399 3.708099 1.926654 3.317391 2.622022 2.622022 
+C 3.317391 1.926654 3.708099 0.983399 3.708099 -0 
+C 3.708099 -0.983399 3.317391 -1.926654 2.622022 -2.622022 
+C 1.926654 -3.317391 0.983399 -3.708099 0 -3.708099 
+C -0.983399 -3.708099 -1.926654 -3.317391 -2.622022 -2.622022 
+C -3.317391 -1.926654 -3.708099 -0.983399 -3.708099 0 
+C -3.708099 0.983399 -3.317391 1.926654 -2.622022 2.622022 
+C -1.926654 3.317391 -0.983399 3.708099 0 3.708099 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C2_0_1c0a4c3612" x="336.737455" y="193.887086" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C2_0_1c0a4c3612" x="403.173818" y="193.887086" style="fill: #d97706; stroke: #d97706"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C2_0_1c0a4c3612" x="479.101091" y="193.887086" style="fill: #b8332a; stroke: #b8332a"/>
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <defs>
+     <path id="C3_0_89c2449858" d="M -2.015564 4.031129 
+L 0 2.015564 
+L 2.015564 4.031129 
+L 4.031129 2.015564 
+L 2.015564 -0 
+L 4.031129 -2.015564 
+L 2.015564 -4.031129 
+L 0 -2.015564 
+L -2.015564 -4.031129 
+L -4.031129 -2.015564 
+L -2.015564 0 
+L -4.031129 2.015564 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C3_0_89c2449858" x="336.737455" y="139.4688" style="fill: #dc2626; stroke: #dc2626"/>
+    </g>
+    <g clip-path="url(#p92c7781159)">
+     <use xlink:href="#C3_0_89c2449858" x="403.173818" y="139.4688" style="fill: #b8332a; stroke: #b8332a"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="patch_15">
+     <path d="M 226.109422 80.01232 
+L 242.509422 80.01232 
+L 242.509422 74.27232 
+L 226.109422 74.27232 
+z
+" style="fill: #f1f5f9; stroke: #cbd5e1; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_26">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="249.069422" y="80.01232" transform="rotate(-0 249.069422 80.01232)">Pre-Expiry Notice Window</text>
+    </g>
+    <g id="patch_16">
+     <path d="M 353.921797 80.01232 
+L 370.321797 80.01232 
+L 370.321797 74.27232 
+L 353.921797 74.27232 
+z
+" style="fill: #fef3c7; stroke: #d97706; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_27">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="376.881797" y="80.01232" transform="rotate(-0 376.881797 80.01232)">Active Grace Period</text>
+    </g>
+    <g id="patch_17">
+     <path d="M 459.232859 80.01232 
+L 475.632859 80.01232 
+L 475.632859 74.27232 
+L 459.232859 74.27232 
+z
+" style="fill: #fee2e2; stroke: #dc2626; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_28">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="482.192859" y="80.01232" transform="rotate(-0 482.192859 80.01232)">Revoked / Disabled / Purge Risk</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 606.078203 80.01232 
+L 622.478203 80.01232 
+L 622.478203 74.27232 
+L 606.078203 74.27232 
+z
+" style="fill: #ccfbf1; stroke: #0d9488; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_29">
+     <text style="font-size: 8.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="629.038203" y="80.01232" transform="rotate(-0 629.038203 80.01232)">Local Operations Unaffected</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_30">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="37.584" y="33.9968" transform="rotate(-0 37.584 33.9968)">Post-Cancellation Grace &amp; Data Survival Timeline</text>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="37.584" y="54.016" transform="rotate(-0 37.584 54.016)">Documented Post-Expiration &amp; Cancellation Cutoffs Relative to Day 0 (Day -30 to Day +90)</text>
+  </g>
+  <g id="text_32">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="37.584" y="446.04" transform="rotate(-0 37.584 446.04)">Source: Verified vendor help centers and EULAs as of December 28, 2026 (Verkada, Cisco Meraki, Brivo, Rhombus).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p92c7781159">
+   <rect x="175.392" y="101.376" width="626.4" height="285.696"/>
+  </clipPath>
+ </defs>
+</svg></div><figcaption><strong>Figure 2.</strong> Milestone timeline comparing documented post-expiration and cancellation cutoffs: Brivo permanently deletes customer data at Day +14; Rhombus EULA ends service rights at Day 0 with encrypted hardware requiring a fee for decryption keys; Verkada revokes Command access at Day +30 (Overcap at Day +90); Cisco Meraki Subscription enforces LIFO device disablement after a 30-day grace period; Open-Platform local systems continue operating past Day +90. <span class="muted">Source: Verified vendor help centers and EULAs as of December 28, 2026 (Verkada, Cisco Meraki, Brivo, Rhombus).</span></figcaption><div class="table-block"><p class="table-caption"><strong>Data table for Figure 2</strong></p><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table for Figure 2"><table class="data"><thead><tr><th scope="col">Vendor / Stack</th><th scope="col">Advance Notice</th><th scope="col">Day 0 (Expiry / Cancel)</th><th scope="col">Day +14</th><th scope="col">Day +30</th><th scope="col">Day +90</th></tr></thead><tbody><tr><th scope="row"><strong>Brivo Access</strong></th><td>Reseller-managed</td><td>Access terminates</td><td><strong>Data permanently deleted</strong></td><td>N/A</td><td>N/A</td></tr><tr><th scope="row"><strong>Rhombus Systems</strong></th><td>Per MSA</td><td>Service rights end (EULA 10.4); hardware encrypted</td><td>Decryption key fee required if requested</td><td>Cloud data purged per policy</td><td>N/A</td></tr><tr><th scope="row"><strong>Verkada Command</strong></th><td>Day -30 email &amp; banner</td><td>Expired state</td><td>Active in grace window</td><td><strong>Command access revoked</strong></td><td>Overcap grace cutoff</td></tr><tr><th scope="row"><strong>Cisco Meraki (Subscription)</strong></th><td>Email compliance alert</td><td>Out-of-compliance start</td><td>Active in grace window</td><td><strong>LIFO management disabled</strong></td><td>Disabled until renewed</td></tr><tr><th scope="row"><strong>Open-Platform (On-Prem/Hybrid)</strong></th><td>SMA renewal notice</td><td>Local ops unaffected</td><td>Local ops unaffected</td><td>Local ops unaffected</td><td>Local ops unaffected (no upgrades)</td></tr></tbody></table></div></div></figure>
+<h3 id="chart-concept-3-year-5-vendor-switching-cost-breakdown-50-cameras-20-doors-stacked-bar-chart">Chart Concept 3: Year-5 Vendor Switching Cost Breakdown — 50 Cameras / 20 Doors (Stacked Bar Chart)</h3>
+<ul><li><strong>Chart Type:</strong> Vertical stacked bar chart comparing total Year-5 switching costs (USD) across three architectures.</li><li><strong>X-Axis:</strong> Deployment Architecture (Proprietary Cloud, Hybrid Exit-Capable, Open-Platform ONVIF + Mercury).</li><li><strong>Y-Axis:</strong> Year-5 Switching Cost in USD ($0 to $105,000), stacked by Replacement Camera Hardware, Replacement Panels &amp; Readers, Re-Installation Labor, and Firmware/Data Migration Labor.</li><li><strong>Alt-Text:</strong> <code>Stacked bar chart showing Year-5 switching costs for a 50-camera, 20-door facility: $98,500 for Proprietary Cloud ($50,000 cameras, $22,000 panels and readers, $22,500 re-installation labor, $4,000 migration), $12,250 for Hybrid Exit-Capable, and $8,500 for Open-Platform ONVIF + Mercury.</code></li><li><strong>Source Attribution:</strong> Physical Security Knowledge Base 50-Camera / 20-Door Benchmark Model (2026 US commercial averages).</li></ul>
+
+<figure class="figure breakout" id="fig-02-3"><div class="chart-embed"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="446.4pt" viewBox="0 0 792 446.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-28T15:57:12.478925</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 446.4 
+L 792 446.4 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 87.12 374.976 
+L 752.4 374.976 
+L 752.4 102.672 
+L 87.12 102.672 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="me9caed3ae0" d="M 0 0 
+L 0 3.5 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#me9caed3ae0" x="173.906341" y="374.976" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-weight: 700; font-size: 9.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="173.906341" y="392.0112" transform="rotate(-0 173.906341 392.0112)">Proprietary Cloud</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#me9caed3ae0" x="419.76" y="374.976" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-weight: 700; font-size: 9.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="419.76" y="392.0112" transform="rotate(-0 419.76 392.0112)">Hybrid Exit-Capable</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#me9caed3ae0" x="665.613659" y="374.976" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-weight: 700; font-size: 9.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(633.165705 392.0112)">Open-Platform</text>
+      <text style="font-weight: 700; font-size: 9.8px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #475569" transform="translate(626.222252 405.9664)">(ONVIF + Mercury)</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 87.12 374.976 
+L 752.4 374.976 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="mc02e9d7b18" d="M 0 0 
+L -3.5 0 
+" style="stroke: #1e293b; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="374.976" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="380.096" transform="rotate(-0 80.12 380.096)">$0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 87.12 326.350286 
+L 752.4 326.350286 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="326.350286" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="331.470286" transform="rotate(-0 80.12 331.470286)">$20,000</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 87.12 277.724571 
+L 752.4 277.724571 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="277.724571" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="282.844571" transform="rotate(-0 80.12 282.844571)">$40,000</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 87.12 229.098857 
+L 752.4 229.098857 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="229.098857" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="234.218857" transform="rotate(-0 80.12 234.218857)">$60,000</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 87.12 180.473143 
+L 752.4 180.473143 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="180.473143" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="185.593143" transform="rotate(-0 80.12 185.593143)">$80,000</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14">
+      <path d="M 87.12 131.847429 
+L 752.4 131.847429 
+" clip-path="url(#p2db4ac904b)" style="fill: none; stroke: #e2e8f0; stroke-opacity: 0.85; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mc02e9d7b18" x="87.12" y="131.847429" style="fill: #1e293b; stroke: #1e293b; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1e293b" x="80.12" y="136.967429" transform="rotate(-0 80.12 136.967429)">$100,000</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 9.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #475569" x="29.107812" y="238.824" transform="rotate(-90 29.107812 238.824)">Year-5 Switching Cost (USD)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 87.12 374.976 
+L 87.12 102.672 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 87.12 374.976 
+L 752.4 374.976 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 117.36 374.976 
+L 230.452683 374.976 
+L 230.452683 253.411714 
+L 117.36 253.411714 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #b8332a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 363.213659 374.976 
+L 476.306341 374.976 
+L 476.306341 374.976 
+L 363.213659 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #b8332a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 609.067317 374.976 
+L 722.16 374.976 
+L 722.16 374.976 
+L 609.067317 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #b8332a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 117.36 253.411714 
+L 230.452683 253.411714 
+L 230.452683 199.923429 
+L 117.36 199.923429 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #e07a5f; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 363.213659 374.976 
+L 476.306341 374.976 
+L 476.306341 374.976 
+L 363.213659 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #e07a5f; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 609.067317 374.976 
+L 722.16 374.976 
+L 722.16 374.976 
+L 609.067317 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #e07a5f; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 117.36 199.923429 
+L 230.452683 199.923429 
+L 230.452683 145.2195 
+L 117.36 145.2195 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #d97706; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 363.213659 374.976 
+L 476.306341 374.976 
+L 476.306341 374.976 
+L 363.213659 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #d97706; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 609.067317 374.976 
+L 722.16 374.976 
+L 722.16 374.976 
+L 609.067317 374.976 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #d97706; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 117.36 145.2195 
+L 230.452683 145.2195 
+L 230.452683 135.494357 
+L 117.36 135.494357 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #0d9488; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 363.213659 374.976 
+L 476.306341 374.976 
+L 476.306341 345.19275 
+L 363.213659 345.19275 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #0d9488; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 609.067317 374.976 
+L 722.16 374.976 
+L 722.16 354.310071 
+L 609.067317 354.310071 
+z
+" clip-path="url(#p2db4ac904b)" style="fill: #0d9488; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 273.164584 140.356929 
+Q 252.80839 140.356929 232.452196 140.356929 
+" style="fill: none; stroke: #0d9488; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0d9488" x="277.164878" y="142.946529" transform="rotate(-0 277.164878 142.946529)">$4,000 migration</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #b8332a" x="173.906341" y="125.416143" transform="rotate(-0 173.906341 125.416143)">Total: $98,500</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="419.76" y="335.114536" transform="rotate(-0 419.76 335.114536)">Total: $12,250</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0f172a" x="665.613659" y="344.231857" transform="rotate(-0 665.613659 344.231857)">Total: $8,500</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="173.906341" y="317.001857" transform="rotate(-0 173.906341 317.001857)">$50,000</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="173.906341" y="229.475571" transform="rotate(-0 173.906341 229.475571)">$22,000</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="173.906341" y="175.379464" transform="rotate(-0 173.906341 175.379464)">$22,500</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="419.76" y="362.892375" transform="rotate(-0 419.76 362.892375)">$12,250</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 513.737752 243.674071 
+Q 527.906173 287.707733 541.629407 330.357809 
+" style="fill: none; stroke: #0d9488; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 542.213071 326.556318 
+L 541.629407 330.357809 
+L 538.938413 327.609983 
+" style="fill: none; stroke: #0d9488; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_19">
+    <g id="patch_19">
+     <path d="M 453.266812 241.271429 
+L 558.350749 241.271429 
+Q 562.220749 241.271429 562.220749 237.401429 
+L 562.220749 200.662229 
+Q 562.220749 196.792229 558.350749 196.792229 
+L 453.266812 196.792229 
+Q 449.396812 196.792229 449.396812 200.662229 
+L 449.396812 237.401429 
+Q 449.396812 241.271429 453.266812 241.271429 
+z
+" style="fill: #f0fdfa; stroke: #99f6e4; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f766e" transform="translate(466.489312 209.468629)">87.6% – 91.4% lower</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f766e" transform="translate(459.042249 221.715029)">Year-5 switching penalty</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; fill: #0f766e" transform="translate(453.266812 233.961429)">with open/hybrid hardware</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_20">
+     <path d="M 219.897297 77.7956 
+L 236.497297 77.7956 
+L 236.497297 71.9856 
+L 219.897297 71.9856 
+z
+" style="fill: #b8332a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="243.137297" y="77.7956" transform="rotate(-0 243.137297 77.7956)">Replacement Camera Hardware (50 units)</text>
+    </g>
+    <g id="patch_21">
+     <path d="M 219.897297 93.7648 
+L 236.497297 93.7648 
+L 236.497297 87.9548 
+L 219.897297 87.9548 
+z
+" style="fill: #e07a5f; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="243.137297" y="93.7648" transform="rotate(-0 243.137297 93.7648)">Replacement Access Panels &amp; Locked Readers</text>
+    </g>
+    <g id="patch_22">
+     <path d="M 413.079797 77.7956 
+L 429.679797 77.7956 
+L 429.679797 71.9856 
+L 413.079797 71.9856 
+z
+" style="fill: #d97706; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="436.319797" y="77.7956" transform="rotate(-0 436.319797 77.7956)">Physical Re-Installation &amp; Termination Labor</text>
+    </g>
+    <g id="patch_23">
+     <path d="M 413.079797 93.7648 
+L 429.679797 93.7648 
+L 429.679797 87.9548 
+L 413.079797 87.9548 
+z
+" style="fill: #0d9488; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 8.3px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1e293b" x="436.319797" y="93.7648" transform="rotate(-0 436.319797 93.7648)">Firmware Flash / Provisioning &amp; Data Migration Labor</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_24">
+   <text style="font-weight: 700; font-size: 15.2px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="35.64" y="33.4208" transform="rotate(-0 35.64 33.4208)">Year-5 Vendor Switching Cost Breakdown</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 10px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #475569" x="35.64" y="52.648" transform="rotate(-0 35.64 52.648)">Estimated Year-5 Switching Penalty (USD) — 50-Camera / 20-Door Commercial Facility</text>
+  </g>
+  <g id="text_26">
+   <text style="font-style: italic; font-size: 8.1px; font-family: 'Source Sans Pro', 'Lato', 'Liberation Sans', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #64748b" x="35.64" y="432" transform="rotate(-0 35.64 432)">Source: Physical Security Knowledge Base 50-Camera / 20-Door Benchmark Model (2026 US commercial averages).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2db4ac904b">
+   <rect x="87.12" y="102.672" width="665.28" height="272.304"/>
+  </clipPath>
+ </defs>
+</svg></div><figcaption><strong>Figure 3.</strong> Stacked bar chart showing Year-5 switching costs for a 50-camera, 20-door facility: $98,500 for Proprietary Cloud ($50,000 cameras, $22,000 panels and readers, $22,500 re-installation labor, $4,000 migration), $12,250 for Hybrid Exit-Capable, and $8,500 for Open-Platform ONVIF + Mercury. <span class="muted">Source: Physical Security Knowledge Base 50-Camera / 20-Door Benchmark Model (2026 US commercial averages).</span></figcaption><div class="table-block"><p class="table-caption"><strong>Data table for Figure 3</strong></p><p class="scroll-hint">Scroll horizontally to see all columns →</p><div class="table-scroll freeze-first" tabindex="0" role="region" aria-label="Data table for Figure 3"><table class="data"><thead><tr><th scope="col">Cost Component (USD)</th><th scope="col" class="num">Proprietary Cloud</th><th scope="col" class="num">Hybrid Exit-Capable</th><th scope="col" class="num">Open-Platform (ONVIF + Mercury)</th></tr></thead><tbody><tr><th scope="row">Replacement Camera Hardware (50 units)</th><td class="num">$50,000</td><td class="num">$0</td><td class="num">$0</td></tr><tr><th scope="row">Replacement Access Panels &amp; Locked Readers</th><td class="num">$22,000</td><td class="num">$0</td><td class="num">$0</td></tr><tr><th scope="row">Physical Re-Installation &amp; Termination Labor</th><td class="num">$22,500</td><td class="num">$0</td><td class="num">$0</td></tr><tr><th scope="row">Firmware Flash / Provisioning &amp; Data Migration Labor</th><td class="num">$4,000</td><td class="num">$12,250</td><td class="num">$8,500</td></tr><tr><th scope="row"><strong>Total Year-5 Switching Penalty (USD)</strong></th><td class="num"><strong>$98,500</strong></td><td class="num"><strong>$12,250</strong></td><td class="num"><strong>$8,500</strong></td></tr></tbody></table></div></div></figure>
+</section>
+
+      <!-- BLOCK 6: FAQ, citation, sources, changelog, lead capture -->
+      <section class="faq" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Frequently Asked Questions (FAQ)</h2>
+<details><summary>Do Verkada cameras work without a license?</summary><p>No. According to Verkada's official license management documentation, valid licenses are required for all active Verkada products to access Verkada Command, and organizations lose access to Command if they do not renew within 30 days after the expiration date. Verkada cameras do not run standalone ONVIF server firmware independent of Command.</p></details>
+<details><summary>What happens when a Cisco Meraki MV camera license expires?</summary><p>Cisco Meraki requires valid licensing for all current products to operate. Under Meraki's Subscription Licensing model, non-compliant devices receive a 30-day grace period before automated enforcement disables management using a Last-In, First-Out (LIFO) order; under legacy Co-Termination, an unrenewed organization faces organization-wide dashboard shutdown.</p></details>
+<details><summary>Does local RTSP streaming let me bypass cloud security vendor lock-in?</summary><p>No. While Verkada (Low-Latency RTSP) and Cisco Meraki MV (External RTSP on port 9000) offer local RTSP streams, both are live-only, lack edge SSD playback and AI metadata, and must be configured through the vendor's cloud dashboard. Once your license expires and dashboard access is revoked, you cannot manage, patch, or re-adopt the cameras as standalone ONVIF devices.</p></details>
+<details><summary>Which cloud security cameras can actually be reused on another VMS if I cancel?</summary><p>Avigilon Alta provides a documented hardware exit path: Avigilon Ava cameras can be switched into standalone ONVIF Profile S mode, and Avigilon Alta cloud-native cameras can be loaded with Avigilon Unity firmware (via Avigilon technical support) for ONVIF compatibility. Alternatively, deploying third-party ONVIF Profile T/M cameras (Axis, Hanwha, Bosch) behind a cloud gateway (such as Rhombus Relay) keeps 100% of your cameras portable.</p></details>
+<details><summary>What happens to my access control doors if my cloud subscription expires?</summary><p>During a temporary <em>internet outage</em> while licensed, cloud controllers (including Verkada AC41/AC42/AC62) continue operating on their last-known cached badge list for 1–3 months. However, when a <em>subscription expires or is cancelled</em>, cloud management access is revoked—meaning you cannot add new hires, revoke terminated employees' badges, update unlock schedules, or pull compliance audit logs.</p></details>
+<details><summary>How long do cloud security vendors keep my data after I cancel?</summary><p>Retention windows vary sharply and can be extremely short. Brivo's official cancellation documentation states that customer data is <strong>permanently deleted 14 days after account cancellation</strong> unless legally prohibited. Rhombus's EULA states that cloud data is purged under standard retention policies upon termination and local hardware storage remains encrypted unless decryption keys are requested for a reasonable fee. Always export data <em>before</em> submitting a cancellation notice.</p></details>
+<details><summary>How can I get cloud management convenience without hardware lock-in?</summary><p>Pair a cloud-managed software platform with <strong>open-standard field hardware</strong>: deploy <strong>ONVIF Profile T/M cameras</strong> and <strong>Authentic Mercury Security MP/LP access controllers</strong> (supported natively by platforms such as Brivo Access, Genetec Security Center SaaS, and Feenics). You gain modern cloud administration and mobile credentials while retaining 85%–100% hardware salvage value if you ever switch software vendors.</p></details>
+</section>
+
+      <section id="cite" aria-labelledby="cite-title" style="margin-top:2.5rem">
+        <h2 id="cite-title" style="font-size:1.25rem">Cite this guide</h2>
+        <div class="cite-box">
+          <code id="citation-text">Physical Security Brief Editorial Team. (2026). What Happens If You Cancel Your Cloud Security Subscription? A Technical Audit of Hardware Lock-In. Physical Security Brief. https://example.com/articles/cloud-security-cancellation-hardware-lock-in-audit/ (Last verified: 2026-12-28)</code>
+          <button class="btn btn--secondary btn--sm no-print" type="button" data-copy-citation="Physical Security Brief Editorial Team. (2026). What Happens If You Cancel Your Cloud Security Subscription? A Technical Audit of Hardware Lock-In. Physical Security Brief. https://example.com/articles/cloud-security-cancellation-hardware-lock-in-audit/ (Last verified: 2026-12-28)" data-status-target="copy-status">Copy citation</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="sources" id="sources" aria-labelledby="sources-title"><h2 id="sources-title">Verified Sources &amp; Fact-Check Log (Last Verified: December 28, 2026)</h2>
+<ol><li><strong>Verkada Help Center — Manage Your Licenses</strong> (co-termination, 30-day post-expiry Command lockout, 90-day Overcap grace period, device deletion data removal): https://help.verkada.com/en/articles/6326326-manage-your-licenses</li><li><strong>Verkada Help Center — Low-Latency RTSP Streaming</strong> (RFC 1918 local RTSP 1.0, max 2 concurrent streams, CR63-E/CR63-TE exclusion): https://help.verkada.com/en/articles/6422089-low-latency-rtsp-streaming</li><li><strong>Verkada Help Center — Access Control Offline Operation</strong> (1–3 months local event buffer, persistent last-known config during internet outage): https://help.verkada.com/access-control/troubleshooting/access-control-hardware-checks/verkada-access-offline-operation</li><li><strong>Cisco Meraki Documentation — Co-Termination Licensing FAQs</strong> (weighted-average single org expiration date, transition to Subscription licensing): https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Co-Termination_Licensing/Co-Termination_Licensing_FAQs</li><li><strong>Cisco Meraki Documentation — Subscription License Compliance Cloud Experience</strong> (1:1 device-to-license policy, 30-day grace period, LIFO management disablement): https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Subscription_Licensing/Subscription_-_License_Compliance_Cloud_Experience</li><li><strong>Cisco Meraki Documentation — Co-Term Out-of-Licensing Compliance Warnings</strong> (compliance warning notices and remediation): https://documentation.meraki.com/Platform_Management/Product_Information/Licensing/Co-Term_Out-of-Licensing_Compliance_Warnings_and_Solutions</li><li><strong>Cisco Meraki Documentation — External RTSP</strong> (2nd/3rd/4th-gen MV cameras, firmware 4.2+, live-only 1 stream TCP port 9000, no metadata): https://documentation.meraki.com/IoT/MV_-_Smart_Cameras/Design_and_Configure/Advanced_Configuration/External_RTSP</li><li><strong>Rhombus Systems — End User License Agreement (EULA)</strong> (Section 10.4 Effect of Termination; Section 10.5 encrypted local hardware data and fee-based encryption key assembly): https://legal.rhombus.com/end-user-tos/eula</li><li><strong>Rhombus Systems — Open Architecture, Third-Party Camera Integration &amp; Secure Raw Streaming</strong>: https://www.rhombus.com/blog/rhombus-open-architecture-no-hardware-lock-in/ , https://www.rhombus.com/blog/rhombus-third-party-camera-integration-guide/ , and https://www.rhombus.com/blog/secure-raw-streaming/</li><li><strong>Avigilon Alta Video Documentation — Enable ONVIF or Alta Mode in Ava Cameras</strong> (updated Jan 23, 2025; Ava ONVIF Profile S mode; Alta cloud-native Unity firmware ONVIF path): https://beta-aware.docs.alta.avigilon.com/Products/cameras/onvif.htm</li><li><strong>Avigilon Alta Video Documentation — Licenses</strong> (updated Jan 27, 2026; per-device 1/3/5/10Y <code>AWA-CLD</code> licensing): https://docs.avigilon.com/bundle/alta-video/page/MoreInfo/licenses.htm</li><li><strong>Brivo Support — How do I cancel my Brivo Account?</strong> (updated Nov 21, 2025; reseller-initiated cancellation, 14-day permanent data deletion deadline, <code>pro.services@brivo.com</code> CSV export): https://support.brivo.com/s/article/How-do-I-cancel-my-Brivo-Account</li><li><strong>Brivo Support — Brivo Mercury Solutions FAQs</strong> (updated Nov 6, 2026; Authentic Mercury LP/MP 1501/1502/2500/4502 Native Mode support, $0 conversion license fee, March 2026 EP series EOL): https://support.brivo.com/s/article/Mercury-Brivo-Mercury-Solutions-FAQs</li><li><strong>Ubiquiti Help Center — Third-Party Cameras in UniFi Protect</strong> (inbound ONVIF support, zero mandatory subscription): https://help.ui.com/hc/en-us/articles/26301104828439-Third-Party-Cameras-in-UniFi-Protect</li><li><strong>ONVIF — Official Profile Specifications (Profiles S, T, and M)</strong>: https://www.onvif.org/profiles/ and https://www.onvif.org/profiles/profile-m/</li><li><strong>Mercury Security — 2025 Trends in Access Controllers Report</strong> (76% interoperability priority): https://www.mercury-security.com/resources/news-insights/why-open-architecture-matters/</li><li><strong>Genetec — 2026 State of Physical Security Report</strong> (n = 7,368; 97% hybrid cloud adoption): https://www.genetec.com/a/some-soti-2026</li></ol>
+<h3 id="changelog">Changelog</h3>
+<ul><li><strong>2026-12-28:</strong> Initial technical audit published and verified against live vendor help centers, EULAs, and 2025–2026 industry surveys.</li></ul>
+</section>
+
+      <aside class="lead lead--inline" aria-labelledby="end-kit-title">
+        <h2 id="end-kit-title" style="font-size:1.25rem">Download the 2026 Physical Security RFP &amp; 5-Year TCO Buyer's Kit</h2>
+        <p>Get the RFP clause checklist and TCO worksheet, plus occasional vendor-neutral briefings.</p>
+        <form class="lead-form" name="buyers-kit-article-end" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thank you — the Buyer's Kit link is on its way.">
+        <input type="hidden" name="form-name" value="buyers-kit-article-end">
+        
+        <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="lead-form__row">
+          <div class="field">
+            <label for="kit-end-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="kit-end-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="kit-end-role">Your role (optional)</label>
+            <select id="kit-end-role" name="role">
+              <option value="">Select a role</option>
+              <option>Facilities / Operations</option>
+              <option>IT / InfoSec</option>
+              <option>Physical Security</option>
+              <option>Finance / Procurement</option>
+              <option>Integrator / Consultant</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn btn--primary" type="submit">Send me the kit</button>
+        </div>
+        <p class="form-note">Free. No vendor sales calls. Unsubscribe anytime. See our <a href="/about/#privacy">privacy note</a>.</p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      </aside>
+
+      <nav aria-labelledby="related-title" style="margin-top:2.5rem"><h2 id="related-title" style="font-size:1.25rem">Related decision tools &amp; guides</h2><ul><li><a href="/matrices/cloud-cancellation-lock-in/">Cloud Cancellation Lock-In Matrix</a> — filterable, exportable version of this audit&#x27;s vendor matrix</li><li><a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-Year TCO guide</a> — how exit costs change 5-year totals</li><li><a href="/tools/tco-calculator/">5-Year TCO Calculator</a> — model exit and switching costs</li></ul></nav>
+    </article>
+
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc__desktop">
+        <p class="toc__title">On this page</p>
+        <nav aria-label="Table of contents">
+          <ol>
+              <li><a href="#answer-first-executive-summary">Answer-First Executive Summary</a></li>
+              <li><a href="#canonical-definitions">Canonical Definitions</a></li>
+              <li><a href="#the-4-layers-of-physical-security-lock-in">The 4 Layers of Physical Security Lock-In</a></li>
+              <li class="toc-sub"><a href="#layer-1-camera-firmware-outbound-protocol-lock-in-inbound-vs-outbound-onvif">Layer 1: Camera Firmware &amp; Outbound Protocol Lock-In (Inbound vs. Outbound ONVIF)</a></li>
+              <li class="toc-sub"><a href="#layer-2-access-controller-firmware-mdfidf-wiring-lock-in">Layer 2: Access Controller Firmware &amp; MDF/IDF Wiring Lock-In</a></li>
+              <li class="toc-sub"><a href="#layer-3-credential-reader-mobile-wallet-lock-in">Layer 3: Credential, Reader &amp; Mobile Wallet Lock-In</a></li>
+              <li class="toc-sub"><a href="#layer-4-video-archive-audit-log-local-storage-encryption-lock-in">Layer 4: Video Archive, Audit Log &amp; Local Storage Encryption Lock-In</a></li>
+              <li><a href="#how-co-termination-vs-subscription-licensing-creates-renewal-leverage">How Co-Termination vs. Subscription Licensing Creates Renewal Leverage</a></li>
+              <li><a href="#vendor-by-vendor-technical-audit">Vendor-by-Vendor Technical Audit</a></li>
+              <li class="toc-sub"><a href="#1-verkada-command-ip-cameras-access-control">1. Verkada (Command, IP Cameras &amp; Access Control)</a></li>
+              <li class="toc-sub"><a href="#2-cisco-meraki-mv-smart-cameras">2. Cisco Meraki MV (Smart Cameras)</a></li>
+              <li class="toc-sub"><a href="#3-rhombus-systems-cameras-access-control">3. Rhombus Systems (Cameras &amp; Access Control)</a></li>
+              <li class="toc-sub"><a href="#4-avigilon-alta-alta-video-formerly-ava-security-alta-access-formerly-openpath">4. Avigilon Alta (Alta Video / formerly Ava Security &amp; Alta Access / formerly Openpath)</a></li>
+              <li class="toc-sub"><a href="#5-brivo-access-cloud-access-control">5. Brivo Access (Cloud Access Control)</a></li>
+              <li class="toc-sub"><a href="#6-ubiquiti-unifi-protect-unifi-access-zero-subscription-benchmark">6. Ubiquiti UniFi Protect &amp; UniFi Access (Zero-Subscription Benchmark)</a></li>
+              <li class="toc-sub"><a href="#7-open-platform-stack-onvif-profile-stm-cameras-authentic-mercury-mplp-controllers-milestone-genetec-hybrid-vms">7. Open-Platform Stack (ONVIF Profile S/T/M Cameras + Authentic Mercury MP/LP Controllers + Milestone / Genetec / Hybrid VMS)</a></li>
+              <li><a href="#machine-readable-comparison-matrices">Machine-Readable Comparison Matrices</a></li>
+              <li class="toc-sub"><a href="#table-1-vendor-lock-in-post-expiration-behavior-matrix-verified-december-28-2026">Table 1: Vendor Lock-In &amp; Post-Expiration Behavior Matrix (Verified December 28, 2026)</a></li>
+              <li class="toc-sub"><a href="#table-2-hardware-portability-matrix-by-component-layer">Table 2: Hardware Portability Matrix by Component Layer</a></li>
+              <li class="toc-sub"><a href="#table-3-video-export-data-ownership-matrix">Table 3: Video Export &amp; Data Ownership Matrix</a></li>
+              <li><a href="#visual-architecture-open-vs-proprietary-hardware-switching-paths">Visual Architecture: Open vs. Proprietary Hardware Switching Paths</a></li>
+              <li><a href="#financial-impact-of-hardware-stranded-costs-at-year-5">Financial Impact of Hardware Stranded Costs at Year 5</a></li>
+              <li class="toc-sub"><a href="#standardized-2026-hardware-installation-baseline-50-cameras-20-doors">Standardized 2026 Hardware &amp; Installation Baseline (50 Cameras / 20 Doors)</a></li>
+              <li class="toc-sub"><a href="#year-5-switching-penalty-comparison">Year-5 Switching Penalty Comparison</a></li>
+              <li><a href="#citeable-graph-chart-concept-specifications">Citeable Graph &amp; Chart Concept Specifications</a></li>
+              <li><a href="#practical-procurement-contract-negotiation-checklist">Practical Procurement &amp; Contract Negotiation Checklist</a></li>
+              <li class="toc-sub"><a href="#table-4-contract-exit-clause-msa-protection-checklist">Table 4: Contract Exit-Clause &amp; MSA Protection Checklist</a></li>
+              <li class="toc-sub"><a href="#6-mandatory-rfp-questions-to-ask-every-cloud-security-vendor">6 Mandatory RFP Questions to Ask Every Cloud Security Vendor</a></li>
+              <li class="toc-sub"><a href="#pre-cancellation-operational-runbook-90-days-before-exit">Pre-Cancellation Operational Runbook (90 Days Before Exit)</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#sources">Sources &amp; changelog</a></li>
+          </ol>
+        </nav>
+      </div>
+    </aside>
+  </div>
+</main>
+<!-- BEGIN:FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#1D4ED8"/><path d="M16 5.5 25 9v6.6c0 5.4-3.6 9.4-9 11-5.4-1.6-9-5.6-9-11V9l9-3.5Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 16.2h9M13 16.2v-2.4a3 3 0 0 1 6 0v2.4" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round"/><rect x="11.5" y="16" width="9" height="5.6" rx="1.2" fill="#FFFFFF"/></svg><span class="brand__name">Physical Security <span>Brief</span></span></a>
+        <p>Vendor-neutral, primary-source decision support for access control, CCTV / video surveillance, and physical security buyers.</p>
+        <div class="independence"><strong>Editorial independence:</strong> No vendor pays for placement, rankings, or conclusions. Illustrative models are labeled as such.</div>
+      </div>
+      <div>
+        <h2>Flagship guides</h2>
+        <ul>
+          <li><a href="/articles/cloud-vs-hybrid-vs-onprem-tco/">5-Year TCO: Cloud vs. Hybrid vs. On-Premises</a></li>
+          <li><a href="/articles/cloud-security-cancellation-hardware-lock-in-audit/">Cloud Security Cancellation &amp; Hardware Lock-In Audit</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Cloud cancellation &amp; lock-in matrix</a></li>
+          <li><a href="/articles/unifying-physical-security-enterprise-identity-integration/">Unifying Physical Security with Enterprise Identity</a></li>
+          <li><a href="/articles/prox-wiegand-to-desfire-ev3-seos-osdp-v2-migration/">125 kHz Prox &amp; Wiegand to DESFire EV3, Seos &amp; OSDP v2 Migration</a></li>
+          <li><a href="/articles/ndaa-section-889-video-surveillance-compliance/">NDAA Section 889 Video Surveillance Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Decision tools</h2>
+        <ul>
+          <li><a href="/tools/tco-calculator/">5-Year TCO Calculator</a></li>
+          <li><a href="/matrices/cloud-cancellation-lock-in/">Exit-cost matrix</a></li>
+          <li><a href="/guides/">Guides library</a></li>
+          <li><a href="/assets/downloads/physical-security-buyers-kit.md" download>Buyer's Kit (Markdown)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/about/">About &amp; methodology</a></li>
+          <li><a href="/design-system/">Design system</a></li>
+          <li><a href="/about/#privacy">Privacy note</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Newsletter</h2>
+        <p>Monthly, vendor-neutral briefings on licensing changes, standards, and TCO research.</p>
+        <form class="lead-form" name="newsletter" method="POST" action="/" data-lead-form data-netlify="true" netlify-honeypot="bot-field" data-success="Thanks — you're on the list.">
+          <input type="hidden" name="form-name" value="newsletter">
+          <p class="hp-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field">
+            <label for="footer-email">Work email</label>
+            <input type="email" id="footer-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          </div>
+          <button class="btn btn--primary" type="submit">Subscribe</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Physical Security Brief. Content licensed for citation with attribution.</span>
+      <span>Last site verification: <time datetime="2026-12-28">2026-12-28</time></span>
+    </div>
+  </div>
+</footer>
+<!-- END:FOOTER -->
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
